@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ω = 9/4: how OpenAI’s AI solved a 57-year-old math problem, pictured | Hitesh Dua</title>
+<meta name="description" content="The speed limit of the math inside every AI, pictured: how OpenAI’s model pushed the matrix multiplication exponent ω from 2.371 to 9/4, the 111-page proof that nothing goes lower, what is verified and what is still being checked, and what it touches.">
+<link rel="canonical" href="https://hiteshdua.com/papers/omega">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="modulepreload" href="/assets/hairline.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="ω = 9/4, pictured">
+<meta property="og:description" content="The speed limit of the math inside every AI, pictured: how OpenAI’s model pushed the matrix multiplication exponent ω from 2.371 to 9/4, the 111-page proof that nothing goes lower, what is verified and what is still being checked, and what it touches.">
+<meta property="og:url" content="https://hiteshdua.com/papers/omega">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-omega.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ω = 9/4, pictured">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-27">
+<style>
+/* The 9/4 Connection Map, scoped under .om: a transit map from your question, through both halves of the proof,
+   out to what omega touches. White and black ink, concrete planes, safety yellow marks the answer. */
+/* VOICE   everyday ELI5 with a hook: big pictures, very few words, every claim marked checked or claimed
+   IDEA    a transit map: each piece of the story is a station, and 9/4 is the interchange where the two proof lines meet
+   PICTURE a speedometer for omega whose needle runs out of road at 9/4, then a metro map with trains running from your question, through both proofs, out to what it touches
+   COLOUR  white (night #1a1a19), black ink, concrete #d8d8d4 planes, safety yellow #ffe600 marks the answer
+   TYPE    Hanken Grotesk 800 display / 17 body / 14 small, STIX Two italic for math letters
+   LAYOUT  laptop: hook across the top, dial + readout below; map rail hangs above the stations, tracks run down the margins. phone: one rail down the left edge, splitting into two tracks */
+:root{--bg:var(--hd-canvas);--ink:light-dark(#111111,#f1f1ec);--mute:light-dark(#55554f,#a9a9a2);--plane:light-dark(#d8d8d4,#262624);--card:light-dark(#ffffff,#1d1d1c);--rule:light-dark(#c4c4bf,#45453f);--yel:#ffe600;--deep:#0f0f0e;--fd:clamp(40px,7vw,80px);--fh:clamp(28px,4.2vw,46px);--fb:17px;--fs:14px}
+.om,.om *{box-sizing:border-box;min-width:0}
+body.hd-paperpage{margin:0;background:var(--hd-canvas)}
+.om{display:block;background:var(--bg);color:var(--ink);font:400 var(--fb)/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.om h1,.om h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance;margin:0 0 14px}
+.om h1{font-size:var(--fd);line-height:1.02}
+.om h2{font-size:var(--fh);line-height:1.06}
+.om p{margin:0 0 12px;max-width:62ch}
+.om a{color:inherit;text-underline-offset:3px}
+.om sup{line-height:0;font-size:.7em}
+.m{font-family:"STIX Two Text",Georgia,serif;font-style:italic;font-weight:500}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.plane{background:var(--plane)}
+.deep{background:var(--deep);color:#f1f1ec;--ink:#f1f1ec;--mute:#a9a9a2;--rule:#3d3d39;--card:#191918}
+.wrap{max-width:1240px;margin-inline:auto}
+.hl{background:var(--yel);color:#111;padding:0 .18em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kick{font-size:var(--fs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.kick::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--yel);margin-right:9px;vertical-align:-1px;box-shadow:0 0 0 1.5px #111}
+.lede{max-width:52ch;margin:4px 0 0}
+/* hero */
+.hook{max-width:1000px}
+.dash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.dial svg{display:block;width:100%;height:auto;overflow:visible}
+.big{font-size:var(--fd);font-weight:800;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.who{font-weight:700;margin:10px 0 0;min-height:1.5em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.stats .n{font-size:var(--fh);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.stats .s{font-size:var(--fs);color:var(--mute);margin:0}
+.stats>div{border-top:4px solid var(--rule);padding-top:12px}
+.stats>div.ai{border-top-color:var(--yel)}
+.impact{font-size:var(--fh);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:6px 0 16px;max-width:24ch;text-wrap:balance}
+.howk{font-size:var(--fs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 10px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 14px;border-radius:14px;background:var(--plane);transition:opacity .25s,box-shadow .25s}
+.how li b{font-size:var(--fs);font-weight:800}
+.how li span{font-size:var(--fs);line-height:1.45}
+.how li.fut{opacity:.42}
+.how li.on{box-shadow:inset 5px 0 0 var(--yel),0 0 0 2px var(--ink)}
+.how em{font-style:normal;font-weight:800;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:999px}
+.how em.ok{background:var(--ink);color:var(--bg)}
+.how em.wait{box-shadow:inset 0 0 0 2px var(--ink)}
+.after{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(24px,3vw,40px)}
+.after .stats{margin-top:0}
+@media(max-width:900px){.after{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;font-size:var(--fs);font-weight:700;border:1.5px solid var(--ink);text-decoration:none}
+.chip.y{background:var(--yel);color:#111;border-color:var(--yel)}
+/* map */
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:var(--fs);font-weight:700;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.map{position:relative;margin-top:22px}
+.map svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.row{position:relative;z-index:1;display:grid;gap:clamp(18px,2.4vw,30px)}
+.trunk{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:58px}
+.split{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(70px,7vw,96px)}
+.split .col{display:grid;gap:clamp(18px,2.4vw,30px);align-content:start}
+.split .col:last-child .lane{text-align:right}
+.lane{font-size:var(--fs);font-weight:800;margin:0;max-width:none}
+.xrow{position:relative;z-index:1;margin-top:clamp(56px,6vw,80px);display:flex;justify-content:center}
+.ripples{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(70px,7vw,96px)}
+.st{position:relative;background:var(--card);border-radius:20px;padding:18px 18px 20px}
+.st .ic{display:block;width:52px;height:52px;margin-bottom:10px}
+.st h3{font-size:var(--fb);font-weight:800;line-height:1.25;margin:0 0 4px}
+.st p{font-size:var(--fs);line-height:1.45;color:var(--mute);margin:0}
+.tag{display:inline-block;white-space:nowrap;margin-top:10px;font-size:var(--fs);font-weight:800;padding:2px 10px;border-radius:999px}
+.tag.ok{background:var(--ink);color:var(--card)}
+.tag.wait{box-shadow:inset 0 0 0 2px var(--ink)}
+.x{background:#111;color:#f1f1ec;border-radius:26px;padding:24px 28px 26px;max-width:640px;width:100%;text-align:center;box-shadow:0 0 0 6px var(--yel)}
+.x p{margin-inline:auto;color:#d8d7d0;max-width:46ch}
+.x .xk{font-size:var(--fs);font-weight:800;color:#ffe600;margin-bottom:2px}
+.x .eq{font-size:var(--fd);font-weight:800;letter-spacing:-.04em;line-height:1;color:#f1f1ec;margin:0 auto 12px}
+.x .eq .m{color:#ffe600}
+@media(max-width:900px){
+.dash{grid-template-columns:minmax(0,1fr)}
+.trunk,.ripples{grid-template-columns:minmax(0,1fr)}
+.trunk{margin-top:0}
+.row .st{padding:16px 72px 18px 52px}
+.row .st .ic{position:absolute;right:16px;top:16px;width:44px;height:44px;margin:0}
+.split{gap:10px}
+.split .st{padding:58px 12px 16px 40px}
+.split .st .ic{right:12px;top:12px;width:38px;height:38px}
+.split .col:last-child .lane{text-align:left}
+.lane{padding-left:40px}
+.x{text-align:left;padding:20px 18px 22px 52px}
+.x p,.x .eq{margin-left:0}
+}
+/* checking board */
+.board{display:grid;gap:18px;margin-top:26px}
+.claim{background:var(--card);border-radius:22px;padding:22px 22px 20px}
+.claim h3{font-size:var(--fh);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 18px}
+.claim .when{font-size:var(--fs);font-weight:700;color:var(--mute);letter-spacing:0;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{display:grid;align-content:start;gap:6px;font-size:var(--fs);color:var(--mute)}
+.step .bar{height:14px;border-radius:7px;background:var(--rule);overflow:hidden;position:relative;margin-bottom:4px}
+.step .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yel);border-radius:7px}
+.step b{color:var(--ink);font-size:var(--fb);line-height:1.25}
+.note{font-size:var(--fs);color:#a9a9a2;margin:22px 0 0}
+.src{columns:2 320px;column-gap:36px;font-size:var(--fs);padding-left:18px;margin:12px 0 0}
+.src li{margin-bottom:8px;break-inside:avoid}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="hd-paperpage" style="--hd-col:calc(1240px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/#tools">Tools</a>
+    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main class="om" id="main">
+<header class="band">
+  <div class="wrap">
+    <div class="hook">
+      <p class="kick">ELI5 · explained in pictures</p>
+      <h1>OpenAI's AI just solved a <span class="hl" style="white-space:nowrap">57-year-old</span> math problem.</h1>
+      <p class="impact">It found the speed limit of the math inside every AI: <span class="m">ω</span>&nbsp;=&nbsp;<span class="hl">9/4</span></p>
+      <p class="lede">Multiplying two grids of numbers costs about <span class="m">n</span><sup class="m">ω</sup> steps. Nobody knew <span class="m">ω</span> since 1969, and many experts bet it was 2.</p>
+    </div>
+    <div class="dash">
+      <div class="dial" id="dial" role="img" aria-label="A speedometer for omega. Human records push the needle from 3 to 2.371 by 2024. OpenAI then pushes it below 2.258 in September and to 2.25 in October 2026, and in November a claimed floor walls off everything below 2.25.">
+        <svg id="dialSvg" viewBox="0 0 640 396"></svg>
+      </div>
+      <div class="readout">
+        <p class="big"><span class="m">ω</span> = <span id="dv">2.250</span></p>
+        <p class="who" id="dw">Nov 24, 2026 · nothing goes lower (claimed)</p>
+        <p class="howk">How OpenAI did it</p>
+        <ol class="how">
+          <li id="h1"><b>Sep 24</b><span>Broke the 2024 record, then pushed below 2.258</span></li>
+          <li id="h2"><b>Oct</b><span>A faster recipe built from polynomials: <span class="m">ω</span> ≤ 2.25 <em class="ok">verified</em></span></li>
+          <li id="h3"><b>Nov 24</b><span>A 111-page proof that nothing beats 2.25 <em class="wait">being checked</em></span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="after">
+      <div class="stats">
+        <div><p class="n">−0.004</p><p class="s">34 years of human records, <span style="white-space:nowrap">1990–2024</span></p></div>
+        <div class="ai"><p class="n">−0.12</p><p class="s">7 weeks of AI records, <span style="white-space:nowrap">Aug–Oct 2026</span></p></div>
+      </div>
+      <div>
+        <p class="howk">Why it matters</p>
+        <div class="chips">
+          <span class="chip y">First proof that <span class="m">&nbsp;ω&nbsp;</span> &gt; 2, if it holds</span>
+          <span class="chip">Same <span class="m">&nbsp;ω&nbsp;</span> behind equations &amp; network math</span>
+          <span class="chip">Won't speed up your GPU tomorrow</span>
+          <a class="chip" href="#check">Half checked, half under review ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="om-body">
+<section class="band plane">
+  <div class="wrap">
+    <h2>How it's all hooked up</h2>
+    <p>Follow the line from your question to the proof, and out to everything it touches.</p>
+    <div class="legend" aria-hidden="true">
+      <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></svg>established</span>
+      <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--ink)" stroke-width="6" stroke-dasharray="9 6"/></svg>claimed, not yet checked</span>
+      <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/></svg>what it touches</span>
+    </div>
+    <div class="map" id="map">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="row trunk">
+        <div class="st" id="t1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="8" width="40" height="27" rx="9" fill="var(--yel)" stroke="#111" stroke-width="2"/><path d="M13 34 L11 45 L24 35" fill="var(--yel)" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="21.5" r="3" fill="#111"/><circle cx="24" cy="21.5" r="3" fill="#111"/><circle cx="32" cy="21.5" r="3" fill="#111"/></svg><h3>You ask an AI</h3><p>It answers in seconds.</p></div>
+        <div class="st" id="t2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g fill="var(--ink)"><rect x="2" y="10" width="8" height="8" rx="2"/><rect x="12" y="10" width="8" height="8" rx="2"/><rect x="2" y="20" width="8" height="8" rx="2"/><rect x="12" y="20" width="8" height="8" rx="2"/><rect x="32" y="10" width="8" height="8" rx="2"/><rect x="42" y="10" width="8" height="8" rx="2"/><rect x="32" y="20" width="8" height="8" rx="2"/><rect x="42" y="20" width="8" height="8" rx="2"/></g><path d="M22 15 L30 23 M30 15 L22 23" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="35" width="26" height="12" rx="3" fill="var(--yel)" stroke="#111" stroke-width="2"/></svg><h3>It multiplies giant grids</h3><p>Over 99% of its arithmetic</p></div>
+        <div class="st" id="t3"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g stroke="var(--mute)" stroke-width="3"><path d="M17 3 V10 M26 3 V10 M35 3 V10 M17 42 V49 M26 42 V49 M35 42 V49 M3 17 H10 M3 26 H10 M3 35 H10 M42 17 H49 M42 26 H49 M42 35 H49"/></g><rect x="10" y="10" width="32" height="32" rx="5" fill="var(--ink)"/><g fill="var(--yel)"><rect x="15" y="15" width="6" height="6"/><rect x="23" y="15" width="6" height="6"/><rect x="31" y="15" width="6" height="6"/><rect x="15" y="23" width="6" height="6"/><rect x="23" y="23" width="6" height="6"/><rect x="31" y="23" width="6" height="6"/><rect x="15" y="31" width="6" height="6"/><rect x="23" y="31" width="6" height="6"/><rect x="31" y="31" width="6" height="6"/></g></svg><h3>On chips built as grids</h3><p>Google's first TPU: 65,536 multipliers</p></div>
+        <div class="st" id="t4"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 46 H48 M6 46 V5" stroke="var(--mute)" stroke-width="3" fill="none"/><path d="M8 44 C26 43 36 30 46 6" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 44 C27 43 38 37 46 25" stroke="var(--yel)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h3>Cost ≈ <span class="m">n</span><sup class="m">ω</sup></h3><p>Double the grid, and the work grows 2<sup class="m">ω</sup> times</p></div>
+        <div class="st" id="t5"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 40 A20 20 0 0 1 46 40" stroke="var(--rule)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 40 A20 20 0 0 1 33 21.5" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 40 L37 23" stroke="var(--yel)" stroke-width="4.5" stroke-linecap="round"/><circle cx="26" cy="40" r="4.5" fill="var(--ink)"/></svg><h3>What is <span class="m">ω</span>?</h3><p>Nobody knew. Since 1969, records crept from 3 to 2.371.</p></div>
+      </div>
+      <div class="row split">
+        <div class="col">
+          <p class="lane">Ceiling line</p>
+          <div class="st" id="c1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g fill="var(--ink)"><circle cx="8" cy="11" r="5"/><circle cx="20" cy="11" r="5"/><circle cx="32" cy="11" r="5"/><circle cx="44" cy="11" r="5"/></g><path d="M26 19 V29" stroke="var(--mute)" stroke-width="3"/><path d="M21 25 L26 31 L31 25" stroke="var(--mute)" stroke-width="3" fill="none"/><g fill="var(--yel)" stroke="#111" stroke-width="1.5"><circle cx="6" cy="40" r="4"/><circle cx="13" cy="40" r="4"/><circle cx="20" cy="40" r="4"/><circle cx="27" cy="40" r="4"/><circle cx="34" cy="40" r="4"/><circle cx="41" cy="40" r="4"/><circle cx="48" cy="40" r="3.4"/></g></svg><h3>Oct: a faster recipe</h3><p>Built from multiplying polynomials. <span class="m">ω</span> ≤ 2.25</p></div>
+          <div class="st" id="c2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="var(--ink)"/><path d="M15 27 L23 35 L38 18" stroke="var(--yel)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Checked</h3><p>Lean, plus outside mathematicians re-proved it</p><span class="tag ok">solid</span></div>
+        </div>
+        <div class="col">
+          <p class="lane">Floor line</p>
+          <div class="st" id="f1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="3" width="36" height="9" rx="3" fill="var(--ink)"/><path d="M26 12 V19" stroke="var(--ink)" stroke-width="4"/><path d="M14 19 H38 L36 25 H16 Z" fill="var(--ink)"/><rect x="10" y="31" width="32" height="13" rx="4" fill="none" stroke="var(--mute)" stroke-width="3"/><path d="M3 37.5 H49" stroke="var(--yel)" stroke-width="3.5" stroke-dasharray="5 4"/></svg><h3>Nov 24: nothing can beat it</h3><p>Beat 2.25 and a word-checking machine would shrink below its proven minimum size. Impossible.</p></div>
+          <div class="st" id="f2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M14 5 H38 M14 47 H38" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M17 7 C17 21 25 22 25 26 C25 30 17 31 17 45 H35 C35 31 27 30 27 26 C27 22 35 21 35 7 Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M20 11 H32 L26 21 Z" fill="var(--yel)"/><path d="M26 33 L33 42 H19 Z" fill="var(--yel)"/></svg><h3>Pending</h3><p>111 pages, posted Nov 24, 2026. Lean covers only part.</p><span class="tag wait">unchecked</span></div>
+        </div>
+      </div>
+      <div class="xrow"><div class="x" id="x"><p class="xk">The interchange</p><p class="eq"><span class="m">ω</span> = 9/4</p><p>Ceiling meets floor. If both hold, the 57-year question is closed, and the dream of <span class="m">ω</span> = 2 is dead.</p><p class="xk" style="margin:12px auto 0">What it touches ↓</p></div></div>
+      <div class="row ripples">
+        <div class="st" id="r1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><text x="1" y="21" font-size="16" font-weight="800" fill="var(--ink)" font-family="Hanken Grotesk, sans-serif">2x+y</text><text x="1" y="43" font-size="16" font-weight="800" fill="var(--ink)" font-family="Hanken Grotesk, sans-serif">x−3y</text><rect x="43" y="7" width="8" height="40" rx="3" fill="var(--yel)" stroke="#111" stroke-width="1.5"/></svg><h3>Solving equations</h3><p>Inverting a grid runs on the same <span class="m">ω</span></p></div>
+        <div class="st" id="r2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 40 L4 22 M44 38 L48 17 M26 10 L41 5" stroke="var(--mute)" stroke-width="3"/><path d="M10 40 L26 10 L44 38 Z" fill="none" stroke="var(--yel)" stroke-width="5" stroke-linejoin="round"/><g fill="var(--ink)"><circle cx="10" cy="40" r="5"/><circle cx="26" cy="10" r="5"/><circle cx="44" cy="38" r="5"/><circle cx="4" cy="22" r="3.2"/><circle cx="48" cy="17" r="3.2"/><circle cx="41" cy="5" r="3.2"/></g></svg><h3>Finding triangles in networks</h3><p>The fastest known way uses the same <span class="m">ω</span></p></div>
+        <div class="st" id="r3"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 45 L8 15 L30 6 L46 26 L35 45 Z" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 39 L28 12" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="30" cy="6" r="5" fill="var(--yel)" stroke="#111" stroke-width="2"/></svg><h3>Linear programming</h3><p>About <span class="m">n</span><sup>2.25</sup> time, notes OpenAI's Bubeck</p></div>
+        <div class="st" id="r4"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="2" width="40" height="48" rx="6" fill="#f4f3ee" stroke="#111" stroke-width="3"/><g text-anchor="middle" font-weight="800" fill="#111" font-family="Hanken Grotesk, sans-serif"><text x="26" y="15" font-size="9">SPEED</text><text x="26" y="25" font-size="9">LIMIT</text><text x="26" y="43" font-size="15">9/4</text></g></svg><h3>Your AI chips</h3><p>No speedup: these recipes hide huge constants</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="check">
+  <div class="wrap">
+    <h2>How the AI found it, and who's checking</h2>
+    <p>After the October result, OpenAI's model kept going, this time on the floor. A claim counts once it passes three gates.</p>
+    <div class="board">
+      <div class="claim"><h3>Ceiling: <span class="m">ω</span> ≤ 9/4 &nbsp;<span class="when">Oct 2026</span></h3>
+        <div class="steps" data-f="1,1,1">
+          <div class="step"><div class="bar"><i></i></div><b>AI wrote it</b>✓ OpenAI's model</div>
+          <div class="step"><div class="bar"><i></i></div><b>Lean checked it</b>✓ every step</div>
+          <div class="step"><div class="bar"><i></i></div><b>Humans re-proved it</b>✓ 4 outside papers</div>
+        </div></div>
+      <div class="claim"><h3>Floor: <span class="m">ω</span> ≥ 9/4 &nbsp;<span class="when">Nov 24, 2026</span></h3>
+        <div class="steps" data-f="1,.45,0">
+          <div class="step"><div class="bar"><i></i></div><b>AI wrote it</b>✓ 111 pages</div>
+          <div class="step"><div class="bar"><i></i></div><b>Lean checked it</b>only a narrower version</div>
+          <div class="step"><div class="bar"><i></i></div><b>Humans re-proved it</b>not yet</div>
+        </div></div>
+    </div>
+    <p class="note">Lean is a program that checks a proof line by line, so nobody has to trust the writer.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol class="src">
+      <li><a href="https://www.alphaxiv.org/abs/2611.matrix-multiplication-exponent-lower-bound">OpenAI, "The matrix multiplication exponent is nine fourths" (Nov 24, 2026)</a></li>
+      <li><a href="https://i10x.ai/news/openai-matrix-multiplication-exponent-9-4-lower-bound-preprint">i10x: what the 111-page preprint proves, and what is still unchecked</a></li>
+      <li><a href="https://lilting.ch/en/articles/matrix-multiplication-exponent-nine-fourths-openai">Lilting: paper timeline and a rebuild of the Lean proof</a></li>
+      <li><a href="https://arxiv.org/abs/2610.30054">Amanov, van den Berg &amp; Zuiddam, "Multiplying matrices via polynomials"</a></li>
+      <li><a href="https://arxiv.org/abs/2611.09716">Doğan, Lysikov, Sakabe &amp; Walter, "Tensor value and the 9/4 bound for matrix multiplication"</a></li>
+      <li><a href="https://arxiv.org/abs/2611.04175">Baitian Li, "Semidirect sums of tensors and the matrix multiplication exponent"</a></li>
+      <li><a href="https://arxiv.org/abs/2610.28627">Rafael Pass, "Matrix multiplication from polynomial packings"</a></li>
+      <li><a href="https://arxiv.org/abs/2608.16884">Dupont et al., "Improving the matrix multiplication exponent with modern optimization and AlphaEvolve"</a></li>
+      <li><a href="https://arxiv.org/abs/2007.00072">Ivanov et al., "Data Movement Is All You Need" (matrix multiplies are over 99% of transformer FLOPs)</a></li>
+      <li><a href="https://arxiv.org/abs/1704.04760">Jouppi et al., "In-Datacenter Performance Analysis of a Tensor Processing Unit"</a></li>
+      <li><a href="https://arxiv.org/abs/2106.08090">arXiv 2106.08090</a> and <a href="https://arxiv.org/abs/2207.08769">arXiv 2207.08769</a>: inverses, determinants and linear systems share the same <span class="m">ω</span></li>
+      <li><a href="https://arxiv.org/abs/2610.22133">arXiv 2610.22133: triangle detection and the <span class="m">n</span><sup class="m">ω</sup> hypothesis</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication">Wikipedia: computational complexity of matrix multiplication</a></li>
+    </ol>
+  </div>
+</section>
+</div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NARROW=matchMedia('(max-width:900px)');
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const L=(a,b,x)=>a+(b-a)*x;
+const f1=v=>(+v).toFixed(1);
+const FONT='Hanken Grotesk, system-ui, sans-serif';
+const vis=new Map();
+const io=new IntersectionObserver(es=>{for(const e of es)vis.set(e.target,e.isIntersecting)},{rootMargin:'80px 0px'});
+
+/* ---------- the omega speedometer ---------- */
+const D={cx:320,cy:320,R:250};
+const th=w=>Math.PI-(3-w)*Math.PI;
+const P=(w,r)=>[D.cx+r*Math.cos(th(w)),D.cy-r*Math.sin(th(w))];
+const arc=(a,b,r)=>{const [x1,y1]=P(a,r),[x2,y2]=P(b,r);return 'M'+f1(x1)+','+f1(y1)+' A'+r+','+r+' 0 0 1 '+f1(x2)+','+f1(y2)};
+(()=>{
+  let o='<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#ffe600"/><rect width="6" height="14" fill="#111"/></pattern></defs>';
+  o+='<path d="'+arc(3,2,D.R)+'" fill="none" stroke="var(--rule)" stroke-width="34"/>';
+  o+='<path id="trav" d="'+arc(3,2,D.R)+'" fill="none" stroke="var(--ink)" stroke-width="34" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>';
+  o+='<path id="wall" d="'+arc(2.25,2,D.R)+'" fill="none" stroke="url(#hatch)" stroke-width="34" opacity="0"/>';
+  [[3,'3.00'],[2.75,'2.75'],[2.5,'2.50'],[2.25,'2.25'],[2,'2.00']].forEach(([w,t])=>{
+    const [a,b]=P(w,D.R-24),[c,d]=P(w,D.R+24),[lx,ly]=P(w,D.R+56),k=w===2.25;
+    o+='<path d="M'+f1(a)+','+f1(b)+' L'+f1(c)+','+f1(d)+'" stroke="'+(k?'#ffe600':'var(--bg)')+'" stroke-width="'+(k?7:4)+'"/>';
+    o+='<text x="'+f1(lx)+'" y="'+f1(ly+9)+'" text-anchor="middle" font-size="26" font-weight="800" fill="'+(k?'var(--ink)':'var(--mute)')+'" font-family="'+FONT+'">'+t+'</text>';
+  });
+  const [bx,by]=P(2,D.R+56);
+  o+='<text x="'+f1(bx-6)+'" y="'+f1(by+46)+'" text-anchor="end" font-size="24" font-weight="700" fill="var(--mute)" font-family="'+FONT+'">experts’ bet</text>';
+  o+='<path id="betx" d="M'+f1(bx-146)+','+f1(by+38)+' L'+f1(bx-2)+','+f1(by+38)+'" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>';
+  o+='<g id="walll" opacity="0" font-family="'+FONT+'" font-size="24" font-weight="800" fill="var(--ink)"><text x="410" y="258">no lower</text><text x="410" y="286">(claimed)</text></g>';
+  o+='<text x="320" y="390" text-anchor="middle" font-size="24" font-weight="700" fill="var(--mute)" font-family="'+FONT+'">lower <tspan font-family="STIX Two Text, Georgia, serif" font-style="italic">ω</tspan> = faster</text>';
+  o+='<g id="needle"><path d="M'+(D.cx-12)+','+D.cy+' L'+D.cx+','+(D.cy-D.R+40)+' L'+(D.cx+12)+','+D.cy+' Z" fill="var(--ink)"/><circle cx="'+D.cx+'" cy="'+(D.cy-D.R+52)+'" r="9" fill="#ffe600" stroke="#111" stroke-width="2"/><circle cx="'+D.cx+'" cy="'+D.cy+'" r="26" fill="var(--ink)"/><circle cx="'+D.cx+'" cy="'+D.cy+'" r="10" fill="#ffe600"/></g>';
+  $('#dialSvg').innerHTML=o;
+})();
+const REC=[[0,3,'Schoolbook method'],[1,2.807,'1969 · Strassen'],[2,2.522,'1981 · Schönhage'],[3,2.375,'1990 · Coppersmith & Winograd'],[4.2,2.371,'2024 · 34 years for 0.004'],[5.6,2.258,'Sep 2026 · OpenAI breaks the record'],[6.9,2.25,'Oct 2026 · OpenAI’s model: new recipe']];
+const FL=8.3,CYC=13.6,RW=12.8;const HS=[$('#h1'),$('#h2'),$('#h3')];
+const needle=$('#needle'),trav=$('#trav'),wall=$('#wall'),walll=$('#walll'),betx=$('#betx'),dv=$('#dv'),dw=$('#dw');
+let dt=RM?9.6:0,lastWho='';
+function dialAt(t){
+  let w=3,who=REC[0][2];
+  for(let i=1;i<REC.length;i++){const [t0,v,lab]=REC[i];if(t>=t0){w=L(REC[i-1][1],v,eo(lin(t,t0,t0+(i>=5?.9:.7))));who=lab}}
+  if(t>=FL)who='Nov 24, 2026 · nothing goes lower (claimed)';
+  if(t>=RW)who='Rewinding to 1969…';
+  const act=t<5.6||t>=RW?-1:t<6.9?0:t<FL?1:2;HS.forEach((h,k)=>{h.className=RM?'':(act<0?'fut':k<act?'':k===act?'on':'fut')});
+  w=L(w,3,eio(lin(t,RW,RW+.7)));
+  const bump=t>FL+.25&&t<FL+1.5?Math.abs(Math.sin((t-FL-.25)*24))*Math.exp(-(t-FL-.25)*4.5)*.018:0;
+  needle.setAttribute('transform','rotate('+((2.5-(w+bump))*180).toFixed(2)+' '+D.cx+' '+D.cy+')');
+  trav.setAttribute('stroke-dashoffset',(100*(1-(3-w))).toFixed(2));
+  const wo=lin(t,FL,FL+.35)*(1-lin(t,RW,RW+.3));
+  wall.setAttribute('opacity',wo.toFixed(3));walll.setAttribute('opacity',wo.toFixed(3));
+  betx.setAttribute('stroke-dashoffset',(100*(1-eo(lin(t,FL+.6,FL+1.1))*(1-lin(t,RW,RW+.3)))).toFixed(2));
+  dv.textContent=w.toFixed(3);
+  if(who!==lastWho){dw.textContent=who;lastWho=who}
+}
+const dialEl=$('#dial');dialAt(dt);io.observe(dialEl);
+
+/* ---------- the metro map ---------- */
+const map=$('#map'),wires=$('#wires');
+let RUNS=[],TR=[];
+function bx(el){const r=el.getBoundingClientRect(),m=map.getBoundingClientRect(),x=r.left-m.left,y=r.top-m.top;return{x,y,w:r.width,h:r.height,r:x+r.width,b:y+r.height,cx:x+r.width/2,cy:y+r.height/2}}
+function rounded(pts,RAD){
+  RAD=RAD||18;const q=[pts[0]];
+  for(let i=1;i<pts.length;i++){const a=q[q.length-1],b=pts[i];if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])>.5)q.push(b)}
+  let d='M'+f1(q[0][0])+','+f1(q[0][1]);
+  for(let i=1;i<q.length-1;i++){
+    const [x0,y0]=q[i-1],[x1,y1]=q[i],[x2,y2]=q[i+1];
+    const l1=Math.hypot(x1-x0,y1-y0),l2=Math.hypot(x2-x1,y2-y1),r=Math.min(RAD,l1/2,l2/2);
+    d+=' L'+f1(x1+(x0-x1)/l1*r)+','+f1(y1+(y0-y1)/l1*r)+' Q'+f1(x1)+','+f1(y1)+' '+f1(x1+(x2-x1)/l2*r)+','+f1(y1+(y2-y1)/l2*r);
+  }
+  const z=q[q.length-1];return d+' L'+f1(z[0])+','+f1(z[1]);
+}
+const STY={trunk:'stroke="var(--ink)" stroke-width="8" stroke-linecap="round"',ceil:'stroke="var(--ink)" stroke-width="8" stroke-linecap="round"',floor:'stroke="var(--ink)" stroke-width="8" stroke-dasharray="14 10"',rip:'stroke="var(--mute)" stroke-width="5" stroke-linecap="round"',stub:'stroke="var(--ink)" stroke-width="3"',over:'stroke="#ffe600" stroke-width="5" stroke-linecap="round"'};
+const seg=(s,k)=>'<path d="M'+f1(s[0][0])+','+f1(s[0][1])+' L'+f1(s[1][0])+','+f1(s[1][1])+'" fill="none" '+STY[k]+'/>';
+function draw(){
+  const T=[1,2,3,4,5].map(i=>bx($('#t'+i))),C=[bx($('#c1')),bx($('#c2'))],F=[bx($('#f1')),bx($('#f2'))],X=bx($('#x')),R=[1,2,3,4].map(i=>bx($('#r'+i)));
+  const rT=bx($('.trunk')),rS=bx($('.split')),rX=bx($('.xrow')),rR=bx($('.ripples'));
+  const lines=[],stubs=[],dots=[],over=[];
+  if(!NARROW.matches){
+    const ry=rT.y-30,xR=T[4].r+24,xL=-24,gY=(rT.b+rS.y)/2,g3=(rX.b+rR.y)/2,sy=b=>b.y+44;
+    lines.push({k:'trunk',p:[[T[0].cx,ry],[T[4].cx,ry]],n:2});
+    lines.push({k:'floor',p:[[T[4].cx,ry],[xR+7,ry],[xR+7,X.cy],[X.r,X.cy]],n:2});
+    lines.push({k:'ceil',p:[[T[4].cx,ry],[xR-7,ry],[xR-7,gY],[xL,gY],[xL,X.cy],[X.x,X.cy]],n:2});
+    const off=[-24,-8,8,24],ys=[g3-8,g3+8,g3+8,g3-8];
+    R.forEach((b,i)=>lines.push({k:'rip',p:[[X.cx+off[i],X.b],[X.cx+off[i],ys[i]],[b.cx,ys[i]],[b.cx,b.y]],n:1}));
+    T.forEach((b,i)=>{stubs.push([[b.cx,ry],[b.cx,b.y]]);dots.push({x:b.cx,y:ry,big:i===0})});
+    C.forEach(b=>{stubs.push([[xL,sy(b)],[b.x,sy(b)]]);dots.push({x:xL,y:sy(b)})});
+    F.forEach(b=>{stubs.push([[xR+7,sy(b)],[b.r,sy(b)]]);dots.push({x:xR+7,y:sy(b)})});
+    dots.push({x:X.x,y:X.cy,ic:1},{x:X.r,y:X.cy,ic:1});
+    R.forEach(b=>dots.push({x:b.cx,y:b.y,m:1}));
+  }else{
+    const rx=24,fx=F[0].x+24,gY=(T[4].b+rS.y)/2,g2=(rS.b+rX.y)/2,ty=b=>b.y+27,sy=b=>b.y+69,xy=X.y+31;
+    lines.push({k:'trunk',p:[[rx,ty(T[0])],[rx,ty(T[4])]],n:2});
+    lines.push({k:'floor',p:[[rx,ty(T[4])],[rx,gY],[fx,gY],[fx,g2],[rx,g2],[rx,xy]],n:2});
+    lines.push({k:'ceil',p:[[rx,ty(T[4])],[rx,xy]],n:2});
+    lines.push({k:'rip',p:[[rx,xy],[rx,ty(R[3])]],n:2});
+    over.push([[rx,xy],[rx,X.b+6]]);
+    T.forEach((b,i)=>dots.push({x:rx,y:ty(b),big:i===0}));
+    C.forEach(b=>dots.push({x:rx,y:sy(b)}));
+    F.forEach(b=>dots.push({x:fx,y:sy(b)}));
+    dots.push({x:rx,y:xy,ic:1,big:1});
+    R.forEach(b=>dots.push({x:rx,y:ty(b),m:1}));
+  }
+  let o='';
+  lines.forEach((l,i)=>{o+='<path id="ln'+i+'" d="'+rounded(l.p)+'" fill="none" stroke-linejoin="round" '+STY[l.k]+'/>'});
+  stubs.forEach(s=>o+=seg(s,'stub'));
+  over.forEach(s=>o+=seg(s,'over'));
+  dots.forEach(d=>{o+='<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="'+(d.big?11:8)+'" fill="'+(d.ic?'#ffe600':'var(--card)')+'" stroke="'+(d.ic?'#111':d.m?'var(--mute)':'var(--ink)')+'" stroke-width="'+(d.ic?3:4)+'"/>'});
+  lines.forEach((l,i)=>{for(let j=0;j<l.n;j++)o+='<circle class="tr" data-l="'+i+'" data-ph="'+((j/l.n+i*.17)%1).toFixed(3)+'" r="7" fill="#ffe600" stroke="#111" stroke-width="2.5"/>'});
+  wires.innerHTML=o;
+  RUNS=lines.map((l,i)=>{const el=$('#ln'+i);return{el,len:el.getTotalLength(),k:l.k}});
+  TR=$$('#wires .tr').map(c=>({c,l:+c.dataset.l,ph:+c.dataset.ph}));
+  trains(performance.now()/1000);
+}
+function trains(t){
+  for(const tr of TR){
+    const R=RUNS[tr.l];if(!R||!R.len)continue;
+    const dur=Math.max(1.6,R.len/(R.k==='rip'?110:140));
+    const u=RM?(.3+tr.ph*.4)%1:(t/dur+tr.ph)%1;
+    const p=R.el.getPointAtLength(u*R.len);
+    tr.c.setAttribute('cx',f1(p.x));tr.c.setAttribute('cy',f1(p.y));
+    tr.c.setAttribute('opacity',RM?'0':Math.min(1,u*8,(1-u)*8).toFixed(2));
+  }
+}
+new ResizeObserver(()=>draw()).observe(map);
+if(document.fonts)document.fonts.ready.then(draw);
+io.observe(map);
+
+/* ---------- the checking board ---------- */
+const boards=$$('.steps');
+function boardAt(t){boards.forEach(b=>{const f=b.dataset.f.split(',').map(Number);[...b.querySelectorAll('.bar i')].forEach((i,k)=>{const p=RM?1:eo(lin(t,.3+k*.5,1+k*.5));i.style.width=(f[k]*100*p).toFixed(1)+'%'})})}
+boardAt(RM?9:0);boards.forEach(b=>io.observe(b));
+let bt=0,boardOn=false,last=performance.now();
+function loop(now){
+  const d=Math.min(.05,(now-last)/1000);last=now;
+  if(!RM){
+    if(vis.get(dialEl)){dt=(dt+d)%CYC;dialAt(dt)}
+    if(vis.get(map))trains(now/1000);
+    if(!boardOn&&boards.some(b=>vis.get(b)))boardOn=true;
+    if(boardOn&&bt<3){bt+=d;boardAt(bt)}
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+
+<aside class="hd-chrome hd-wrap hd-series" aria-label="About this series">
+  <section class="hd-card" aria-labelledby="hd-part-h">
+    <p class="hd-label">AI papers, pictured</p>
+    <h2 class="hd-card-h" id="hd-part-h">A special edition of the series</h2>
+    <p class="hd-card-p">The research papers behind modern AI, one at a time, simplified into pictures. New parts land on
+      Instagram first.</p>
+    <div class="hd-actions">
+      <a class="hd-btn is-primary" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Follow on Instagram</a>
+      <a class="hd-btn" href="https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026">Read the original paper</a>
+    </div>
+  </section>
+  <nav class="hd-pager" aria-label="More parts">
+    <a href="/papers/"><span class="hd-label">The series</span><b>Every paper, pictured</b></a>
+    <p>Next up, Part 4: how AI taught itself to use tools. <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Follow @pragmaticcoder.ai</a> so you don’t miss it.</p>
+  </nav>
+</aside>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua</p>
+  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
