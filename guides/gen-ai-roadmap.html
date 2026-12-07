@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I’d learn Gen AI from zero in 2027: the complete roadmap | Hitesh Dua</title>
+<meta name="description" content="The Gen AI roadmap for 2027: 10 topics and 120 concepts in the order I’d learn them, each explained in one line, with a project to build and the best free resources for every topic.">
+<link rel="canonical" href="https://hiteshdua.com/guides/gen-ai-roadmap">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="The Gen AI roadmap for 2027">
+<meta property="og:description" content="The Gen AI roadmap for 2027: 10 topics and 120 concepts in the order I’d learn them, each explained in one line, with a project to build and the best free resources for every topic.">
+<meta property="og:url" content="https://hiteshdua.com/guides/gen-ai-roadmap">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-gen-ai-roadmap.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gen AI roadmap for 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 16ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(48px, 8vw, 72px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+.gd-num { display: inline-block; min-width: 2.2em; margin-right: 6px; font: 400 0.62em/1 var(--hd-mono); color: var(--hd-faint); vertical-align: 0.18em; }
+
+/* contents and progress */
+.gd-toc { padding: 18px 20px 20px; }
+.gd-toc ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 24px; margin: 10px 0 0; counter-reset: gd; padding-left: 0; list-style: none; }
+.gd-toc li { counter-increment: gd; font-size: 14.5px; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); margin-right: 10px; font: 400 11.5px/1 var(--hd-mono); color: var(--hd-faint); }
+.gd-toc a { text-decoration-color: transparent; }
+.gd-prog { display: flex; align-items: center; gap: 14px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--hd-line); }
+.gd-prog p { margin: 0; font: 400 12.5px/1.4 var(--hd-mono); color: var(--hd-muted); white-space: nowrap; }
+.gd-bar { flex: 1; height: 6px; border-radius: 99px; background: var(--hd-line); overflow: hidden; }
+.gd-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--hd-ink); transition: width .4s var(--hd-ease, ease); }
+
+/* the concepts: a checklist that remembers what you ticked */
+.gd-check { padding-left: 0 !important; list-style: none; gap: 2px !important; }
+.gd-check label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 9px 12px; margin-inline: -12px;
+  border-radius: 10px; cursor: pointer; }
+@media (hover: hover) { .gd-check label:hover { background: var(--hd-ring); } }
+.gd-check input { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--hd-ink); }
+.gd-n { display: block; }
+.gd-l { display: block; margin-top: 3px; font-size: 14px; line-height: 1.5; }
+.gd-lk { margin-right: 8px; font: 400 10.5px/1 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-faint); }
+.gd-l a::after { content: ' ↗'; font-size: 0.85em; color: var(--hd-faint); }
+.gd-ls { color: var(--hd-muted); }
+.gd-t { display: block; }
+.gd-check input:checked + span { color: var(--hd-faint); }
+.gd-check input:checked + span .gd-n { color: var(--hd-faint); text-decoration: line-through; }
+@media print { .gd-l a::after { content: none; } .gd-l { font-size: 10px; } .gd-lk { font-size: 8px; } }
+
+/* build and resources */
+.gd-build { margin: 18px 0 6px; padding: 16px 20px 18px; }
+.gd-build p { margin: 6px 0 0; }
+.gd-build .hd-label { margin: 0; }
+.gd-rh { margin: 20px 0 0 !important; font: 400 11.5px/1.4 var(--hd-mono) !important; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted) !important; }
+.gd-res { gap: 6px !important; }
+.gd-res li { font-size: 14.5px; }
+.gd-rn { color: var(--hd-muted); }
+
+/* the closing card */
+.gd-end { margin-top: clamp(48px, 8vw, 72px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .gd .hd-actions, .gd-toc, .gd-end { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 26px; font-size: 19px; break-after: avoid; }
+  .gd-body p, .gd-body li { font-size: 10.5px; line-height: 1.42; }
+  .gd-check label { padding: 1px 0; margin: 0; gap: 8px; grid-template-columns: 12px minmax(0, 1fr); }
+  .gd-check { gap: 3px !important; }
+  .gd-check input { width: 11px; height: 11px; margin-top: 3px; }
+  .gd-check li, .gd-build, .gd-res li { break-inside: avoid; }
+  .gd-build { box-shadow: 0 0 0 1px #0000001f; padding: 10px 14px; }
+  .gd-res li { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-res a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How I’d learn Gen AI from zero in 2027", "description": "The Gen AI roadmap for 2027: 10 topics and 120 concepts in the order I’d learn them, each explained in one line, with a project to build and the best free resources for every topic.", "url": "https://hiteshdua.com/guides/gen-ai-roadmap", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://hiteshdua.com/assets/og-gen-ai-roadmap.png", "author": {"@type": "Person", "name": "Hitesh Dua", "url": "https://hiteshdua.com/"}}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/#tools">Tools</a>
+    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · Updated Dec 7, 2026</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">How I’d learn Gen AI from <em>zero</em> in 2027</h1>
+    <p class="hd-sub" style="--i:2">10 topics and 120 concepts, in the order I’d learn them. Every concept explained in one line, with a link to the best free resource for learning it, plus a project to build for each topic. Tick them off as you go.</p>
+    <div class="hd-actions" style="--i:3"><a class="hd-btn is-primary" href="/assets/gen-ai-roadmap.pdf" download>Download the PDF</a><a class="hd-btn" href="#python">Start with topic 1</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/gen-ai-roadmap · by Hitesh Dua, @pragmaticcoder.ai · updated December 7, 2026</p>
+
+  <nav class="hd-card gd-toc" aria-label="On this page">
+    <p class="hd-label">The 10 topics</p>
+    <ol>
+      <li><a href="#python">Python &amp; Backend</a></li>
+      <li><a href="#llms">How LLMs Work</a></li>
+      <li><a href="#apis">LLM APIs &amp; Context</a></li>
+      <li><a href="#rag">RAG</a></li>
+      <li><a href="#agents">AI Agents</a></li>
+      <li><a href="#multi">Multi-Agent Systems</a></li>
+      <li><a href="#mcp">MCP</a></li>
+      <li><a href="#evals">Evals &amp; Observability</a></li>
+      <li><a href="#security">Security &amp; Guardrails</a></li>
+      <li><a href="#tuning">Fine-tuning &amp; Serving</a></li>
+    </ol>
+    <div class="gd-prog"><div class="gd-bar"><i></i></div><p><span id="gd-count">0</span> of 120 learned</p></div>
+  </nav>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to use it</h2>
+    <ul>
+      <li><strong>Go in order.</strong> Each topic leans on the one before it, and the builds reuse each other.</li>
+      <li><strong>Read the line, then build the thing.</strong> You know a topic when its build works, not when the video ends.</li>
+      <li><strong>Follow the “Learn it” link.</strong> Under every concept is the best free resource I found for it: the official docs, the original paper, or the clearest explainer. Links open in a new tab.</li>
+      <li><strong>Want the bigger picture first?</strong> Every topic also lists a few free resources that cover it end to end; start with the first.</li>
+      <li><strong>Tick as you learn.</strong> Your progress saves in this browser only. Nothing is sent anywhere.</li>
+    </ul>
+  </section>
+
+  <section class="gd-topic" aria-labelledby="python">
+    <h2 id="python"><span class="gd-num">01</span>Python &amp; Backend</h2>
+    <p>Every AI product is a normal web app with a model call in the middle. If you can’t ship an API, you can’t ship AI.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Python basics</b><span class="gd-t">Functions, classes, dicts and comprehensions: the language almost every AI library is written for.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">The Python Tutorial</a><span class="gd-ls"> · Python docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Type hints</b><span class="gd-t">Label inputs and outputs so your editor, Pydantic and FastAPI can catch mistakes for you.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html" target="_blank" rel="noopener">Type hints cheat sheet</a><span class="gd-ls"> · mypy docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">uv &amp; venvs</b><span class="gd-t">Give each project its own environment; uv creates it, installs packages and locks versions in seconds.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.astral.sh/uv/guides/projects/" target="_blank" rel="noopener">Working on projects</a><span class="gd-ls"> · uv docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">async / await</b><span class="gd-t">Let one server wait on many slow model calls at once instead of one after another.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://fastapi.tiangolo.com/async/" target="_blank" rel="noopener">Concurrency and async / await</a><span class="gd-ls"> · FastAPI docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Pydantic</b><span class="gd-t">Describe your data once and get validation plus JSON in and out for free.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://pydantic.dev/docs/validation/latest/concepts/models/" target="_blank" rel="noopener">Models</a><span class="gd-ls"> · Pydantic docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">FastAPI</b><span class="gd-t">Turn typed Python functions into a web API with docs generated for you.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">Tutorial: User Guide</a><span class="gd-ls"> · FastAPI docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">REST &amp; JSON</b><span class="gd-t">Endpoints, methods, status codes and JSON bodies: the contract every frontend and model API speaks.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">Overview of HTTP</a><span class="gd-ls"> · MDN</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">SSE streaming</b><span class="gd-t">Push tokens to the browser as they arrive with Server-Sent Events, so the answer types itself out.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" target="_blank" rel="noopener">Using server-sent events</a><span class="gd-ls"> · MDN</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">SQL &amp; Postgres</b><span class="gd-t">Keep users, chats and documents in a real database. Postgres does vectors too (topic 4).</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">The PostgreSQL Tutorial</a><span class="gd-ls"> · PostgreSQL docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Git &amp; GitHub</b><span class="gd-t">Version every change so a bad prompt edit is one revert away.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git, the free book</a><span class="gd-ls"> · git-scm.com</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Docker</b><span class="gd-t">Package the app and everything it needs into one image that runs the same everywhere.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.docker.com/learn/" target="_blank" rel="noopener">Learn Docker</a><span class="gd-ls"> · Docker docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Secrets &amp; env vars</b><span class="gd-t">Keep API keys out of your code and out of Git; load them from the environment.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://12factor.net/config" target="_blank" rel="noopener">The Twelve-Factor App: Config</a><span class="gd-ls"> · 12factor.net</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>A FastAPI endpoint that streams a model’s reply over SSE and saves every chat to Postgres.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">The Python tutorial</a><span class="gd-rn"> · The official tour of the language.</span></li>
+        <li><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI tutorial</a><span class="gd-rn"> · Builds an API step by step, with Pydantic and async.</span></li>
+        <li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv documentation</a><span class="gd-rn"> · Projects, environments and lockfiles in one fast tool.</span></li>
+        <li><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">PostgreSQL tutorial</a><span class="gd-rn"> · Tables, queries and joins, from the source.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="llms">
+    <h2 id="llms"><span class="gd-num">02</span>How LLMs Work</h2>
+    <p>You don’t need the math to build, but you need the mental model: it predicts tokens, it sees a fixed window, and it can be confidently wrong.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Tokenizers</b><span class="gd-t">Text is cut into tokens, word pieces with ID numbers. You pay, wait and run out of room in tokens.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/learn/llm-course/chapter2/4" target="_blank" rel="noopener">Tokenizers</a><span class="gd-ls"> · Hugging Face LLM Course</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Next-token prediction</b><span class="gd-t">The model scores every possible next token, picks one, adds it, and repeats.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.3blue1brown.com/lessons/gpt" target="_blank" rel="noopener">Transformers, the tech behind LLMs</a><span class="gd-ls"> · 3Blue1Brown</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Embeddings</b><span class="gd-t">Each token becomes a list of numbers where similar meanings sit close together.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" rel="noopener">The Illustrated Word2vec</a><span class="gd-ls"> · Jay Alammar</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Attention</b><span class="gd-t">Every token looks at the others in the window to decide which ones matter for what comes next.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.3blue1brown.com/lessons/attention" target="_blank" rel="noopener">Attention in transformers, step by step</a><span class="gd-ls"> · 3Blue1Brown</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Transformers</b><span class="gd-t">Stacks of attention and feed-forward layers: the architecture behind every modern LLM.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer</a><span class="gd-ls"> · Jay Alammar</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Context windows</b><span class="gd-t">The most tokens the model can see at once, your prompt and its answer together.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Temperature &amp; top-p</b><span class="gd-t">Dials for randomness: low for facts and code, higher for brainstorming.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/blog/how-to-generate" target="_blank" rel="noopener">How to generate text: decoding methods</a><span class="gd-ls"> · Hugging Face</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Pretraining</b><span class="gd-t">Learning to predict the next token across a huge slice of text. Where the knowledge comes from.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Deep Dive into LLMs like ChatGPT</a><span class="gd-ls"> · Andrej Karpathy, YouTube</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Instruction tuning</b><span class="gd-t">More training on examples and human feedback (RLHF) that turns a text predictor into an assistant.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://hiteshdua.com/papers/instructgpt">InstructGPT on one page</a><span class="gd-ls"> · hiteshdua.com</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Reasoning models</b><span class="gd-t">Models trained to work through steps before answering: slower and pricier, better on hard problems.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1: reasoning through reinforcement learning</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Hallucinations</b><span class="gd-t">Fluent, confident, wrong answers. The reason you ground outputs in sources and check them.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">Why language models hallucinate</a><span class="gd-ls"> · OpenAI</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">KV cache</b><span class="gd-t">Saved attention data from earlier tokens, so each new token doesn’t redo the whole prompt.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/docs/transformers/en/cache_explanation" target="_blank" rel="noopener">How caching works</a><span class="gd-ls"> · Hugging Face docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>Tokenize your own writing, count tokens and cost, then ask the same question at temperature 0 and 1 and compare.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">3Blue1Brown: Neural networks</a><span class="gd-rn"> · The clearest visual intro; the transformer and attention chapters are the ones to watch.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Andrej Karpathy: Let’s build GPT</a><span class="gd-rn"> · Two hours, one small GPT, written from scratch.</span></li>
+        <li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">Jay Alammar: The Illustrated Transformer</a><span class="gd-rn"> · The diagrams most people learn attention from.</span></li>
+        <li><a href="https://hiteshdua.com/papers/attention-is-all-you-need">My one-pager: Attention Is All You Need</a><span class="gd-rn"> · The paper that started it, pictured.</span></li>
+        <li><a href="https://hiteshdua.com/papers/instructgpt">My one-pager: InstructGPT</a><span class="gd-rn"> · How human feedback turned GPT into ChatGPT.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="apis">
+    <h2 id="apis"><span class="gd-num">03</span>LLM APIs &amp; Context</h2>
+    <p>Most of the craft is deciding what goes into the window and what shape comes back out.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Messages &amp; roles</b><span class="gd-t">Chat APIs take a list of system, user and assistant messages, not one long string.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages" target="_blank" rel="noopener">Using the Messages API</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">System prompts</b><span class="gd-t">Standing instructions: who the model is, the rules it follows, the format it answers in.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role" target="_blank" rel="noopener">Prompting best practices: give Claude a role</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Streaming</b><span class="gd-t">Get the reply token by token instead of waiting for the whole thing.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/streaming" target="_blank" rel="noopener">Streaming messages</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Structured output</b><span class="gd-t">Make replies follow a JSON schema your code can trust.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">Structured model outputs</a><span class="gd-ls"> · OpenAI docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Tool calling</b><span class="gd-t">The model asks your code to run a function with arguments; you run it and send back the result.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Tool use with Claude</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Prompt caching</b><span class="gd-t">Reuse a long prompt prefix that doesn’t change, so repeat calls cost less and return faster.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Token costs</b><span class="gd-t">Input and output tokens are priced separately. Count them before you scale.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" target="_blank" rel="noopener">Token counting</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Retries &amp; backoff</b><span class="gd-t">Rate limits and timeouts will happen. Retry with growing waits, and make requests safe to repeat.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener">Timeouts, retries and backoff with jitter</a><span class="gd-ls"> · AWS</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Few-shot examples</b><span class="gd-t">Show two or three ideal input and output pairs. Often beats a page of instructions.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively" target="_blank" rel="noopener">Prompting best practices: use examples</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Context engineering</b><span class="gd-t">Choosing what earns a place in the window: instructions, history, documents, tool results.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Model fallbacks</b><span class="gd-t">Switch to a backup model or provider when one fails or is overloaded.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.litellm.ai/docs/proxy/reliability" target="_blank" rel="noopener">Fallbacks and provider failover</a><span class="gd-ls"> · LiteLLM docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Local models</b><span class="gd-t">Run open models on your own machine with Ollama for privacy, offline work and no API bill.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a><span class="gd-ls"> · ollama.com</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>A script that pulls fields from an invoice into a JSON schema, uses one tool call, retries on errors, and prints what each call cost.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Claude docs: prompt engineering</a><span class="gd-rn"> · Techniques that carry over to any model.</span></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">OpenAI docs: structured outputs</a><span class="gd-rn"> · JSON schemas, function calling and when to use which.</span></li>
+        <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic: Effective context engineering for AI agents</a><span class="gd-rn"> · Why the window is a budget, and how to spend it.</span></li>
+        <li><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a><span class="gd-rn"> · Run open models locally with one command.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="rag">
+    <h2 id="rag"><span class="gd-num">04</span>RAG</h2>
+    <p>The model never saw your documents. RAG finds the right passages and puts them in the prompt, so answers come from your data, with sources.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Parsing PDFs</b><span class="gd-t">Get clean text, tables and headings out of files. Bad parsing is the most common RAG failure.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://pymupdf.readthedocs.io/en/latest/" target="_blank" rel="noopener">PyMuPDF documentation</a><span class="gd-ls"> · PyMuPDF</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Chunking</b><span class="gd-t">Split documents into passages small enough to find and big enough to make sense alone.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.pinecone.io/learn/chunking-strategies/" target="_blank" rel="noopener">Chunking strategies for LLM applications</a><span class="gd-ls"> · Pinecone</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Embedding models</b><span class="gd-t">Turn every chunk and every question into vectors, so meaning can be compared.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank" rel="noopener">MTEB embedding leaderboard</a><span class="gd-ls"> · Hugging Face</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Vector databases</b><span class="gd-t">Store vectors and find the nearest ones fast. pgvector adds this to Postgres.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a><span class="gd-ls"> · GitHub</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Similarity search</b><span class="gd-t">Rank chunks by how close their vectors are to the question’s (cosine similarity).</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html" target="_blank" rel="noopener">Semantic search</a><span class="gd-ls"> · Sentence Transformers docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Hybrid search</b><span class="gd-t">Mix keyword search (BM25) with vector search, so exact names and codes still match.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://weaviate.io/blog/hybrid-search-explained" target="_blank" rel="noopener">Hybrid search explained</a><span class="gd-ls"> · Weaviate</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Reranking</b><span class="gd-t">Re-score the top results with a cross-encoder so the best passages go first.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://sbert.net/docs/cross_encoder/usage/usage.html" target="_blank" rel="noopener">Cross-encoder rerankers</a><span class="gd-ls"> · Sentence Transformers docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Metadata filters</b><span class="gd-t">Narrow the search by user, date, source or permissions before ranking.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.pinecone.io/guides/search/filter-by-metadata" target="_blank" rel="noopener">Filter by metadata</a><span class="gd-ls"> · Pinecone docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Contextual retrieval</b><span class="gd-t">Add a line about the whole document to each chunk before indexing, so chunks keep their meaning.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener">Contextual retrieval</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Query rewriting</b><span class="gd-t">Turn a vague or follow-up question into a better search query first.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener">HyDE: zero-shot dense retrieval</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Citations</b><span class="gd-t">Return the source of every claim so people can check it.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/build-with-claude/citations" target="_blank" rel="noopener">Citations</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">RAG evals</b><span class="gd-t">Test retrieval (did we find the right chunk?) separately from the answer (did it use it?).</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.ragas.io/en/stable/" target="_blank" rel="noopener">Ragas</a><span class="gd-ls"> · Ragas docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>Chat with your own PDFs: Postgres with pgvector, hybrid search, a reranker, and a citation on every answer.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://hiteshdua.com/papers/rag">My one-pager: Retrieval-Augmented Generation</a><span class="gd-rn"> · The 2020 paper that named it, pictured.</span></li>
+        <li><a href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener">Anthropic: Introducing Contextual Retrieval</a><span class="gd-rn"> · Context per chunk plus hybrid search and reranking, with results.</span></li>
+        <li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a><span class="gd-rn"> · Vector search inside the Postgres you already run.</span></li>
+        <li><a href="https://sbert.net/docs/quickstart.html" target="_blank" rel="noopener">Sentence Transformers quickstart</a><span class="gd-rn"> · Embedding models and rerankers in a few lines of Python.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="agents">
+    <h2 id="agents"><span class="gd-num">05</span>AI Agents</h2>
+    <p>An agent is an LLM using tools in a loop. Most agent failures are loop failures: no limits, vague tools, no way to recover.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Agent vs workflow</b><span class="gd-t">Workflows follow steps you wrote; agents pick their own next step. Use the simplest one that works.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective AI agents</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">The agent loop</b><span class="gd-t">Think, call a tool, read the result, repeat until the job is done or the budget runs out.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://code.claude.com/docs/en/agent-sdk/agent-loop" target="_blank" rel="noopener">How the agent loop works</a><span class="gd-ls"> · Claude Agent SDK docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Tool design</b><span class="gd-t">Clear names, tight inputs and helpful errors. An agent is only as good as its tools.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/writing-tools-for-agents" target="_blank" rel="noopener">Writing effective tools for AI agents</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">ReAct</b><span class="gd-t">The reason-then-act pattern that most agent loops still follow.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: reasoning and acting in language models</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Planning</b><span class="gd-t">Have the agent write a plan first, then follow it and revise it as results come in.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2305.04091" target="_blank" rel="noopener">Plan-and-Solve prompting</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Memory</b><span class="gd-t">Short-term is the conversation; long-term is notes and files it can search later.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener">MemGPT: LLMs as operating systems</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Step &amp; cost limits</b><span class="gd-t">Cap steps, tokens and dollars per run, so a stuck agent stops instead of looping.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noopener">Running agents (turn limits)</a><span class="gd-ls"> · OpenAI Agents SDK</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Error recovery</b><span class="gd-t">Feed errors back to the model and let it try a different way.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion: agents that learn from their mistakes</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Human-in-the-loop</b><span class="gd-t">Pause for a person before anything risky, permanent or expensive.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">Human-in-the-loop</a><span class="gd-ls"> · OpenAI Agents SDK</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Code sandboxes</b><span class="gd-t">Run code the agent writes in an isolated container, never on your own machine.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.e2b.dev/" target="_blank" rel="noopener">E2B documentation</a><span class="gd-ls"> · E2B</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Computer use</b><span class="gd-t">Agents that work a browser or desktop by reading the screen and clicking.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool" target="_blank" rel="noopener">Computer use tool</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Agent SDKs</b><span class="gd-t">Frameworks that run the loop, tools and tracing so you write only the logic.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK overview</a><span class="gd-ls"> · Claude docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>A research agent with search and fetch tools, a 10-step cap, and your approval required before it sends anything.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a><span class="gd-rn"> · Workflows vs agents, and when you need neither.</span></li>
+        <li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct (Yao et al., 2022)</a><span class="gd-rn"> · The paper behind the think, act, observe loop.</span></li>
+        <li><a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Claude Agent SDK</a><span class="gd-rn"> · The loop that powers Claude Code, as a library.</span></li>
+        <li><a href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener">Hugging Face Agents Course</a><span class="gd-rn"> · Free and hands-on, with a certificate.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="multi">
+    <h2 id="multi"><span class="gd-num">06</span>Multi-Agent Systems</h2>
+    <p>Split work across agents when one context window can’t hold it all, or when parts can run in parallel. Not before.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">When to split</b><span class="gd-t">Split for parallel work or separate expertise. One well-equipped agent beats a crowd for most jobs.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://cognition.com/blog/dont-build-multi-agents" target="_blank" rel="noopener">Don’t build multi-agents</a><span class="gd-ls"> · Cognition</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Orchestrator–workers</b><span class="gd-t">A lead agent breaks the job down and hands the pieces to worker agents.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective AI agents</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Planner–executor</b><span class="gd-t">A strong model writes the plan; a cheaper one carries out the steps.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.langchain.com/blog/planning-agents" target="_blank" rel="noopener">Plan-and-execute agents</a><span class="gd-ls"> · LangChain</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Routing</b><span class="gd-t">Classify each request first and send it to the right specialist.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://openai.github.io/openai-agents-python/multi_agent/" target="_blank" rel="noopener">Agent orchestration</a><span class="gd-ls"> · OpenAI Agents SDK</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Parallel agents</b><span class="gd-t">Run independent subtasks at the same time, then merge the results.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Handoffs</b><span class="gd-t">Pass control, and the context that goes with it, from one agent to another.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://openai.github.io/openai-agents-python/handoffs/" target="_blank" rel="noopener">Handoffs</a><span class="gd-ls"> · OpenAI Agents SDK</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Shared state</b><span class="gd-t">One place every agent reads and writes: a file, a table or a scratchpad.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">Graph API: state</a><span class="gd-ls"> · LangGraph docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Evaluator–optimizer</b><span class="gd-t">One agent drafts, another critiques, and they loop until it passes.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine: iterative refinement with self-feedback</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Subagents</b><span class="gd-t">Give a subtask its own fresh context window so the main agent stays focused.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://code.claude.com/docs/en/agent-sdk/subagents" target="_blank" rel="noopener">Subagents in the SDK</a><span class="gd-ls"> · Claude Agent SDK docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Approval gates</b><span class="gd-t">A human signs off where it matters: spending, sending, deleting, deploying.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">Configure permissions</a><span class="gd-ls"> · Claude Agent SDK docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Long-running tasks</b><span class="gd-t">Jobs that take hours need progress notes, queues and timeouts.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Checkpoints</b><span class="gd-t">Save state after each step, so a crash resumes instead of starting over.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener">Persistence and checkpoints</a><span class="gd-ls"> · LangGraph docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>An orchestrator that splits one research question across three parallel subagents, merges their notes, and asks you before it publishes.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener">Anthropic: How we built our multi-agent research system</a><span class="gd-rn"> · A lead agent, parallel subagents, real costs and lessons.</span></li>
+        <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a><span class="gd-rn"> · Routing, parallelization, orchestrator–workers and evaluator–optimizer, side by side.</span></li>
+        <li><a href="https://openai.github.io/openai-agents-python/handoffs/" target="_blank" rel="noopener">OpenAI Agents SDK: Handoffs</a><span class="gd-rn"> · Passing control between agents, in code.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="mcp">
+    <h2 id="mcp"><span class="gd-num">07</span>MCP</h2>
+    <p>MCP is a standard plug between AI apps and tools. Build a tool once and every MCP-capable app can use it.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Why MCP: N × M</b><span class="gd-t">Without a standard, every app needs custom code for every tool. MCP turns N × M into N + M.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Introducing the Model Context Protocol</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Hosts &amp; clients</b><span class="gd-t">The host is the AI app; inside it, each client connects to exactly one server.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture" target="_blank" rel="noopener">Architecture</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Servers</b><span class="gd-t">Programs that offer tools, resources and prompts to any MCP client.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">Understanding MCP servers</a><span class="gd-ls"> · MCP docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Tools</b><span class="gd-t">Functions the model can call, like create_issue or run_query.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">Tools</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Resources</b><span class="gd-t">Data the app can read into context, like files or database rows.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources" target="_blank" rel="noopener">Resources</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Prompts</b><span class="gd-t">Reusable prompt templates a server offers to its users.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener">Prompts</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">stdio transport</b><span class="gd-t">Run a server as a local process that talks over standard input and output.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio" target="_blank" rel="noopener">stdio transport</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Streamable HTTP</b><span class="gd-t">Run a server remotely over HTTP, for many users at once.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http" target="_blank" rel="noopener">Streamable HTTP transport</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Stateless core</b><span class="gd-t">Since the July 2026 spec, every request carries its own version and capabilities, with no session handshake.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">The 2026-07-28 specification</a><span class="gd-ls"> · MCP blog</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">OAuth</b><span class="gd-t">How remote servers let people sign in and grant limited access.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">Authorization</a><span class="gd-ls"> · MCP specification</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Tool permissions</b><span class="gd-t">Decide which tools run on their own and which need a click first.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">Configure permissions</a><span class="gd-ls"> · Claude Agent SDK docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Build a server</b><span class="gd-t">A short Python or TypeScript file with the official SDK.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://modelcontextprotocol.io/docs/develop/build-server" target="_blank" rel="noopener">Build an MCP server</a><span class="gd-ls"> · MCP docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>An MCP server that exposes your Postgres from topic 1 as read-only tools, then use it from Claude Desktop or your editor.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">MCP: Server concepts</a><span class="gd-rn"> · Tools, resources and prompts, explained.</span></li>
+        <li><a href="https://modelcontextprotocol.io/docs/develop/build-server" target="_blank" rel="noopener">MCP: Build an MCP server</a><span class="gd-rn"> · The official quickstart, in Python or TypeScript.</span></li>
+        <li><a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener">MCP specification (latest)</a><span class="gd-rn"> · The protocol itself.</span></li>
+        <li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">What changed in the 2026-07-28 spec</a><span class="gd-rn"> · Stateless requests, new auth rules, Tasks and MCP Apps.</span></li>
+        <li><a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">Reference servers</a><span class="gd-rn"> · Working servers to read and copy from.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="evals">
+    <h2 id="evals"><span class="gd-num">08</span>Evals &amp; Observability</h2>
+    <p>You can’t fix what you don’t measure. Evals tell you whether a change helped; traces tell you why something broke.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">Golden datasets</b><span class="gd-t">A set of real inputs with known good answers. Start with 50 and grow it.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Your AI product needs evals</a><span class="gd-ls"> · Hamel Husain</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Code-based checks</b><span class="gd-t">Plain assertions: valid JSON, includes the order ID, under 100 words.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.promptfoo.dev/docs/configuration/expected-outputs/" target="_blank" rel="noopener">Assertions and metrics</a><span class="gd-ls"> · promptfoo docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">LLM-as-judge</b><span class="gd-t">A model grades answers against a rubric, for what code can’t check.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://hamel.dev/blog/posts/llm-judge/" target="_blank" rel="noopener">Using LLM-as-a-judge for evaluation</a><span class="gd-ls"> · Hamel Husain</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Judge calibration</b><span class="gd-t">Compare the judge with human grades and fix the rubric until they agree.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://eugeneyan.com/writing/llm-evaluators/" target="_blank" rel="noopener">Evaluating the effectiveness of LLM-evaluators</a><span class="gd-ls"> · Eugene Yan</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Human review</b><span class="gd-t">Read real outputs every week. It finds failures no metric names.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://hamel.dev/blog/posts/field-guide/" target="_blank" rel="noopener">A field guide to rapidly improving AI products</a><span class="gd-ls"> · Hamel Husain</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Regression tests</b><span class="gd-t">Re-run the golden set after every prompt or model change.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.promptfoo.dev/docs/getting-started/" target="_blank" rel="noopener">Getting started</a><span class="gd-ls"> · promptfoo docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Evals in CI</b><span class="gd-t">Block a merge when scores drop, like a failing unit test.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.promptfoo.dev/docs/integrations/ci-cd/" target="_blank" rel="noopener">CI/CD integration</a><span class="gd-ls"> · promptfoo docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Faithfulness</b><span class="gd-t">For RAG: is every claim backed by the retrieved text?</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/" target="_blank" rel="noopener">Faithfulness</a><span class="gd-ls"> · Ragas docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Tracing</b><span class="gd-t">Record every step of a request: prompts, tool calls, outputs and timings.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener">LLM observability and tracing</a><span class="gd-ls"> · Langfuse docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">OpenTelemetry</b><span class="gd-t">The open standard for traces, with conventions for GenAI calls.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">GenAI semantic conventions</a><span class="gd-ls"> · OpenTelemetry, GitHub</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Cost &amp; latency</b><span class="gd-t">Track tokens, dollars and seconds per request and per user.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://langfuse.com/docs/observability/features/token-and-cost-tracking" target="_blank" rel="noopener">Token and cost tracking</a><span class="gd-ls"> · Langfuse docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">User feedback</b><span class="gd-t">Thumbs, edits and retries from real users become your next test cases.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://langfuse.com/docs/observability/features/user-feedback" target="_blank" rel="noopener">User feedback</a><span class="gd-ls"> · Langfuse docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>A golden set of 50 cases for your RAG app, scored in CI with code checks and an LLM judge, with every request traced.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Hamel Husain: Your AI product needs evals</a><span class="gd-rn"> · The essay that made evals a habit.</span></li>
+        <li><a href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noopener">promptfoo docs</a><span class="gd-rn"> · Evals from the command line, and in CI.</span></li>
+        <li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">OpenTelemetry GenAI conventions</a><span class="gd-rn"> · Standard names for model, tool and agent spans.</span></li>
+        <li><a href="https://github.com/Arize-ai/phoenix" target="_blank" rel="noopener">Arize Phoenix</a><span class="gd-rn"> · Open-source tracing and evals you can run locally.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="security">
+    <h2 id="security"><span class="gd-num">09</span>Security &amp; Guardrails</h2>
+    <p>An LLM can’t reliably tell your instructions apart from text it reads. Design as if any input can give it orders.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">OWASP LLM Top 10</b><span class="gd-t">The industry list of the biggest risks in LLM apps. Prompt injection is still No. 1 in 2026.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">Top 10 for LLM Applications 2026</a><span class="gd-ls"> · OWASP</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Prompt injection</b><span class="gd-t">Text that tells the model to ignore its instructions and do something else.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://simonwillison.net/series/prompt-injection/" target="_blank" rel="noopener">Prompt injection, the series</a><span class="gd-ls"> · Simon Willison</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Indirect injection</b><span class="gd-t">The same attack hidden in a web page, email or file the model reads.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Not what you’ve signed up for: indirect prompt injection</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Lethal trifecta</b><span class="gd-t">Private data, untrusted content and a way to send data out, together. Remove one of the three.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta for AI agents</a><span class="gd-ls"> · Simon Willison</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Least privilege</b><span class="gd-t">Give each agent and tool only the access its task needs.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design patterns for securing LLM agents</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Excessive agency</b><span class="gd-t">Too many tools, permissions or autonomy for what the app actually does.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">LLM06: Excessive agency</a><span class="gd-ls"> · OWASP</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Output validation</b><span class="gd-t">Treat model output as untrusted: check it before you run, show or store it.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener">LLM05: Improper output handling</a><span class="gd-ls"> · OWASP</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">PII redaction</b><span class="gd-t">Find and mask personal data before it reaches prompts, logs or traces.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://github.com/microsoft/presidio" target="_blank" rel="noopener">Microsoft Presidio</a><span class="gd-ls"> · GitHub</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Secrets handling</b><span class="gd-t">Never put keys in prompts; a model can be talked into repeating them.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">Secrets management cheat sheet</a><span class="gd-ls"> · OWASP</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Sandboxing</b><span class="gd-t">Run tools and code in isolated environments, with no network unless needed.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener">Making Claude Code safer with sandboxing</a><span class="gd-ls"> · Anthropic</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Rate limits &amp; abuse</b><span class="gd-t">Cap usage per user to stop runaway bills and scraping.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener">LLM10: Unbounded consumption</a><span class="gd-ls"> · OWASP</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Red teaming</b><span class="gd-t">Attack your own app before someone else does, and turn every hit into a test.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.promptfoo.dev/docs/red-team/" target="_blank" rel="noopener">LLM red teaming guide</a><span class="gd-ls"> · promptfoo docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>Hide 20 injection attempts in documents your agent reads, record what gets through, then remove one leg of the trifecta and run them again.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026</a><span class="gd-rn"> · The current list, with examples and fixes.</span></li>
+        <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Simon Willison: The lethal trifecta for AI agents</a><span class="gd-rn"> · The three ingredients of data theft, and why you cut one.</span></li>
+        <li><a href="https://www.promptfoo.dev/docs/red-team/" target="_blank" rel="noopener">promptfoo: red teaming</a><span class="gd-rn"> · Automated injection and jailbreak testing.</span></li>
+        <li><a href="https://github.com/microsoft/presidio" target="_blank" rel="noopener">Microsoft Presidio</a><span class="gd-rn"> · Find and mask personal data in text.</span></li>
+    </ul>
+  </section>
+  <section class="gd-topic" aria-labelledby="tuning">
+    <h2 id="tuning"><span class="gd-num">10</span>Fine-tuning &amp; Serving</h2>
+    <p>Fine-tune last. Prompting and RAG solve most problems; fine-tuning is for style, format and cost at scale.</p>
+    <ul class="gd-check">
+        <li><label><input type="checkbox"><span><b class="gd-n">When to fine-tune</b><span class="gd-t">When prompts and RAG can’t fix style, format or cost, and you have hundreds of good examples.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://developers.openai.com/api/docs/guides/model-optimization" target="_blank" rel="noopener">Model optimization</a><span class="gd-ls"> · OpenAI docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Training data</b><span class="gd-t">A few hundred clean input and output pairs beat a million messy ones.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/datasets-guide" target="_blank" rel="noopener">Datasets guide</a><span class="gd-ls"> · Unsloth docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">LoRA &amp; QLoRA</b><span class="gd-t">Train small adapter matrices instead of the whole model; QLoRA does it on a 4-bit model to fit one GPU.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA: efficient fine-tuning of quantized LLMs</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">PEFT &amp; TRL</b><span class="gd-t">Hugging Face libraries: PEFT trains adapters; TRL runs supervised and preference training.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener">PEFT</a><span class="gd-ls"> · Hugging Face docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">DPO</b><span class="gd-t">Teach preferences from chosen-versus-rejected answer pairs, without a separate reward model.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Distillation</b><span class="gd-t">Train a small, cheap model on a big model’s outputs.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">Distilling the knowledge in a neural network</a><span class="gd-ls"> · arXiv</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Quantization</b><span class="gd-t">Store weights in 8 or 4 bits to cut memory and cost, with little loss in quality.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization" target="_blank" rel="noopener">A visual guide to quantization</a><span class="gd-ls"> · Maarten Grootendorst</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">vLLM</b><span class="gd-t">The open-source inference server built on PagedAttention for high throughput.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM documentation</a><span class="gd-ls"> · vLLM docs</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Continuous batching</b><span class="gd-t">Slot new requests into a running batch so the GPU never sits idle.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" target="_blank" rel="noopener">Continuous batching for LLM inference</a><span class="gd-ls"> · Anyscale</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Latency vs throughput</b><span class="gd-t">Fast for one user, or the most tokens per second for everyone. Tune for the one you sell.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices" target="_blank" rel="noopener">LLM inference performance engineering</a><span class="gd-ls"> · Databricks</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">GPU sizing</b><span class="gd-t">Weights plus KV cache must fit in GPU memory: about 2 bytes per parameter at 16-bit.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://huggingface.co/spaces/hf-accelerate/model-memory-usage" target="_blank" rel="noopener">Model memory estimator</a><span class="gd-ls"> · Hugging Face</span></span></span></label></li>
+        <li><label><input type="checkbox"><span><b class="gd-n">Self-host vs API</b><span class="gd-t">Self-host for privacy, control and scale; use an API to move fast.</span><span class="gd-l"><span class="gd-lk">Learn it</span><a href="https://docs.vllm.ai/en/latest/serving/online_serving/" target="_blank" rel="noopener">Online serving with an OpenAI-compatible API</a><span class="gd-ls"> · vLLM docs</span></span></span></label></li>
+    </ul>
+    <div class="hd-card gd-build">
+      <p class="hd-label">Build it</p>
+      <p>QLoRA-tune a small open model on 500 of your best support replies, serve it with vLLM, and compare it with an API model on your evals.</p>
+    </div>
+    <p class="gd-rh">Free resources</p>
+    <ul class="gd-res">
+        <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA (Hu et al., 2021)</a><span class="gd-rn"> · The adapter idea.</span></li>
+        <li><a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA (Dettmers et al., 2023)</a><span class="gd-rn"> · Fine-tuning a quantized model on one GPU.</span></li>
+        <li><a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener">Hugging Face PEFT</a><span class="gd-rn"> · LoRA and other adapters, in code.</span></li>
+        <li><a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">Hugging Face TRL</a><span class="gd-rn"> · Supervised fine-tuning, DPO and more.</span></li>
+        <li><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM documentation</a><span class="gd-rn"> · Serve open models fast.</span></li>
+    </ul>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">This guide goes with the roadmap reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Follow for AI you can use, explained in plain words. More papers, pictured, are on <a href="/papers/">the papers page</a>.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  var KEY = 'gd-gen-ai-roadmap', boxes = document.querySelectorAll('.gd-check input'), saved = [];
+  var count = document.getElementById('gd-count'), bar = document.querySelector('.gd-bar i');
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  function show() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    if (count) count.textContent = n;
+    if (bar) bar.style.width = (100 * n / boxes.length) + '%';
+  }
+  boxes.forEach(function (b, i) {
+    b.checked = !!saved[i];
+    b.addEventListener('change', function () {
+      try { localStorage.setItem(KEY, JSON.stringify(Array.prototype.map.call(boxes, function (x) { return x.checked ? 1 : 0; }))); } catch (e) {}
+      show();
+    });
+  });
+  show();
+})();
+</script>
+</main>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua</p>
+  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
