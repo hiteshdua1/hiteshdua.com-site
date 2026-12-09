@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The BANANA playbook: 10 Nano Banana 3 prompts | Hitesh Dua</title>
+<meta name="description" content="The ten Nano Banana 3 prompts behind the reel: split a flat image into layers, export live text as SVG, move objects, relight scenes, swap reflections, rebrand, cut out products and turn one photo into a campaign, plus 8K upscaling.">
+<link rel="canonical" href="https://hiteshdua.com/guides/banana-playbook">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="The BANANA playbook: 10 Nano Banana 3 prompts">
+<meta property="og:description" content="The ten prompts behind the reel: layers, live-text SVG, moving objects, relighting, reflections, rebranding, cutouts, a luxury ad and 8K.">
+<meta property="og:url" content="https://hiteshdua.com/guides/banana-playbook">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-banana-playbook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The BANANA playbook: 10 Nano Banana 3 prompts">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 16ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(44px, 7vw, 64px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+
+/* contents */
+.gd-toc { padding: 18px 20px 20px; }
+.gd-toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; margin: 10px 0 0; counter-reset: gd; padding-left: 0; list-style: none; }
+.gd-toc li { counter-increment: gd; font-size: 14.5px; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); margin-right: 10px; font: 400 11.5px/1 var(--hd-mono); color: var(--hd-faint); }
+.gd-toc a { text-decoration-color: transparent; }
+
+/* tables */
+.gd-table { margin: 18px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gd-table table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.gd-table th, .gd-table td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.gd-table thead th { font: 400 11.5px/1.4 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-table tbody tr { border-top: 1px solid var(--hd-line); }
+.gd-table tbody th { width: 28%; font-weight: 500; color: var(--hd-ink); }
+.gd-table td { font-size: 14.5px; }
+
+/* one prompt */
+.gd-body .gd-num { margin: clamp(48px, 7.5vw, 72px) 0 0; font: 400 12px/1 var(--hd-mono); letter-spacing: 0.08em; color: var(--hd-faint); }
+.gd-body .gd-num + h2 { margin-top: 8px; }
+.gd-meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; margin: 6px 0 !important; }
+.gd-meta span { font: 400 11.5px/2.15 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-prompt { margin: 16px 0 14px; padding: 14px 18px 18px; }
+.gd-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-prompt-top .hd-label { margin: 0; }
+.gd-copy { appearance: none; border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: var(--hd-surface);
+  box-shadow: var(--hd-card); font: 500 12.5px/1 var(--hd-mono); color: var(--hd-ink); }
+@media (hover: hover) { .gd-copy:hover { background: var(--hd-ring); } }
+.gd-copy.is-done { color: var(--hd-muted); }
+.gd-body .gd-prompt-text { margin: 12px 0 0; font: 400 14px/1.7 var(--hd-mono); color: var(--hd-ink); white-space: pre-wrap; word-break: break-word; }
+.gd-fill { padding: 1px 4px; border-radius: 5px; background: var(--hd-ring); color: var(--hd-ink); }
+.gd-body .gd-then { margin: -2px 0 10px; }
+.gd-tip { padding-left: 14px; border-left: 2px solid var(--hd-line); }
+
+/* sources and the closing card */
+.gd-src li, .gd-src p { font-size: 14px; }
+.gd-end { margin-top: clamp(44px, 7vw, 64px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .gd .hd-actions, .gd-toc, .gd-end, .gd-copy { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 22px; font-size: 19px; break-after: avoid; }
+  .gd-body .gd-num { margin-top: 24px; font-size: 10px; break-after: avoid; }
+  .gd-body section[aria-labelledby^="p"], .gd-body section[aria-labelledby="bonus"] { break-inside: avoid; }
+  .gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 11.5px; line-height: 1.55; }
+  .gd-meta span { font-size: 9.5px; line-height: 1.9; }
+  .gd-prompt { break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; padding: 10px 12px 12px; }
+  .gd-body .gd-prompt-text { font-size: 10.5px; line-height: 1.55; }
+  .gd-fill { background: #0000000d; }
+  .gd-table { overflow: visible; break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; }
+  .gd-table table { min-width: 0; }
+  .gd-table th, .gd-table td { padding: 7px 10px; }
+  .gd-table td { font-size: 11px; }
+  .gd-src li, .gd-src p { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-src a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The BANANA playbook: 10 Nano Banana 3 prompts","description":"The ten Nano Banana 3 prompts behind the reel: split a flat image into layers, export live text as SVG, move objects, relight scenes, swap reflections, rebrand, cut out products and turn one photo into a campaign, plus 8K upscaling.","url":"https://hiteshdua.com/guides/banana-playbook","datePublished":"2026-12-08","dateModified":"2026-12-08","image":"https://hiteshdua.com/assets/og-banana-playbook.png","author":{"@type":"Person","name":"Hitesh Dua","url":"https://hiteshdua.com/"}}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/#tools">Tools</a>
+    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · 10 prompts · Updated Dec 8, 2026</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">The BANANA <em>playbook</em></h1>
+    <p class="hd-sub" style="--i:2">The ten Nano Banana 3 prompts behind the reel. Split a flat image into layers, export text you can retype, move objects, relight a scene, rebrand, and turn one product photo into a whole campaign. Checked against Google’s launch on December 8, 2026.</p>
+    <div class="hd-actions" style="--i:3"><a class="hd-btn is-primary" href="/assets/banana-playbook.pdf" download>Download the PDF</a><a class="hd-btn" href="https://labs.google/flow">Open Google Flow</a><a class="hd-btn" href="https://gemini.google.com">Open Gemini</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/banana-playbook · by Hitesh Dua, @pragmaticcoder.ai · updated December 8, 2026</p>
+
+  <nav class="hd-card gd-toc" aria-label="On this page">
+    <p class="hd-label">On this page</p>
+    <ol>
+      <li><a href="#minute">In one minute</a></li>
+      <li><a href="#where">Where it works</a></li>
+      <li><a href="#how">How to prompt it</a></li>
+      <li><a href="#p01">The layer split</a></li>
+      <li><a href="#p02">The live-text SVG</a></li>
+      <li><a href="#p03">The reconstruct</a></li>
+      <li><a href="#p04">The shadow follow</a></li>
+      <li><a href="#p05">The relight</a></li>
+      <li><a href="#p06">The reflection swap</a></li>
+      <li><a href="#p07">The rebrand wrap</a></li>
+      <li><a href="#p08">The clean cutout</a></li>
+      <li><a href="#p09">The luxury ad</a></li>
+      <li><a href="#p10">The billboard and 8K</a></li>
+      <li><a href="#bonus">Bonus: the campaign pack</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="minute">
+    <h2 id="minute">In one minute</h2>
+    <p>Nano Banana 3 is Google’s image model released on December 8, 2026. The big change is that its output stays editable. It pulls a flat picture apart into layers, fills in what was hidden behind each piece, and in Google Flow and the API it can hand you a layered SVG whose text you can still retype.</p>
+    <ul>
+      <li><strong>Layers:</strong> background, objects and text come apart, with the hidden areas filled in.</li>
+      <li><strong>Live text:</strong> layered SVG export keeps the words editable.</li>
+      <li><strong>Exact control:</strong> recolor with a HEX code, or restyle text by naming a font.</li>
+      <li><strong>Clean edges:</strong> transparent PNGs for products, stickers and icons.</li>
+      <li><strong>Size:</strong> upscaling to 2K, 4K or 8K.</li>
+    </ul>
+    <p>Every prompt below has <span class="gd-fill">[brackets]</span>. Swap in your own subject, then copy and paste.</p>
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where it works</h2>
+    <p>It launched globally, but features are still rolling out by product, plan and country.</p>
+    <div class="hd-card gd-table">
+      <table>
+        <thead><tr><th scope="col">Where</th><th scope="col">Who gets it</th><th scope="col">Good to know</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gemini app</th><td>Adults 18+, free within limits</td><td>Higher limits on paid plans</td></tr>
+          <tr><th scope="row">Google Flow</th><td>Flow users; extra tools on Google AI Pro and Ultra</td><td>Layered SVG with live text</td></tr>
+          <tr><th scope="row">Gemini API</th><td>Paid projects, model <code>gemini-nano-banana-3</code></td><td>Layer splits, SVG output, upscaling</td></tr>
+          <tr><th scope="row">Google AI Studio</th><td>Paid API key, or AI Pro and Ultra</td><td>Rolling out</td></tr>
+          <tr><th scope="row">Search, Gemini Notebook</th><td>Rolling out</td><td>Quick edits</td></tr>
+          <tr><th scope="row">Adobe Firefly, Figma Weave, ComfyUI, Unreal Engine</th><td>Inside those apps</td><td>Launch partners, rolling out</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If a feature doesn’t trigger for you in the Gemini app, try the same prompt in Google Flow.</p>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to prompt it</h2>
+    <ul>
+      <li><strong>One change per turn.</strong> Move, recolor or swap one thing, then ask for the next.</li>
+      <li><strong>Say what stays fixed.</strong> End each edit with what must not change: perspective, lighting, wording.</li>
+      <li><strong>Name the pieces.</strong> “The bottle” and “the headline” work better than “the object”.</li>
+      <li><strong>Put exact text in quotes,</strong> with the spelling you want.</li>
+      <li><strong>Check after every turn.</strong> Logos, proportions and small text can drift over long edit chains.</li>
+      <li><strong>Judge type at 2K or above.</strong> Small text can blur at the default 1K.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="p01">
+    <p class="gd-num">01</p>
+    <h2 id="p01">The layer split</h2>
+    <p class="gd-meta"><span>In the reel</span>One flat JPEG comes apart into background, product and text.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow, API</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Split this image into separate layers: the background, the <span class="gd-fill">[product]</span>, and the text. Fill in everything that was hidden behind the <span class="gd-fill">[product]</span> and the text, so the background layer is complete on its own. Keep every layer at its original size and position. Don’t change any colors, lighting or wording.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> name the pieces you care about. The API returns three to six full-size layers, and clear names give you cleaner splits.</p>
+  </section>
+
+  <section aria-labelledby="p02">
+    <p class="gd-num">02</p>
+    <h2 id="p02">The live-text SVG</h2>
+    <p class="gd-meta"><span>In the reel</span>The layered SVG opens in a design app, and the headline is real text you can retype.</p>
+    <p class="gd-meta"><span>Works in</span>Google Flow, API</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Export this design as a layered SVG. Keep the headline and every other word as live, editable text in the closest matching font. Put the background, the <span class="gd-fill">[product]</span> and the text on separate, named layers. Don’t flatten or outline any text.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> open the SVG in Figma or Illustrator and retype the headline to check it. If a font was swapped, install the original or pick a replacement there.</p>
+  </section>
+
+  <section aria-labelledby="p03">
+    <p class="gd-num">03</p>
+    <h2 id="p03">The reconstruct</h2>
+    <p class="gd-meta"><span>In the reel</span>The car moves, and the road behind it was never in the photo.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Move the <span class="gd-fill">[car]</span> to the <span class="gd-fill">[right third of the frame]</span>. Keep its size, angle and lighting exactly the same. Rebuild the area it used to cover so it matches the rest of the photo: <span class="gd-fill">[the road, the hills and the sky]</span>, with the same light and grain. Leave everything else untouched.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> say what should appear in the gap, like “the road continues, with a shrub on the shoulder”. You get your version, not a guess.</p>
+  </section>
+
+  <section aria-labelledby="p04">
+    <p class="gd-num">04</p>
+    <h2 id="p04">The shadow follow</h2>
+    <p class="gd-meta"><span>In the reel</span>The vase slides across the table, and its shadow on the wall moves with it.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Move the <span class="gd-fill">[vase]</span> <span class="gd-fill">[to the left side of the table]</span>. Make its shadow move with it, with the same direction, length and softness as the existing light. Keep the light source, the wall, the table and every other object exactly where they are.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> name where the light comes from, such as “sun from the top right”, so the new shadow falls the right way.</p>
+  </section>
+
+  <section aria-labelledby="p05">
+    <p class="gd-num">05</p>
+    <h2 id="p05">The relight</h2>
+    <p class="gd-meta"><span>In the reel</span>“Change the environment.” The lamp moves and the whole room relights around it.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Change the lighting to <span class="gd-fill">[late evening, lit only by the orange floor lamp]</span>. Relight the whole room to match: the walls, floor and <span class="gd-fill">[chair]</span> pick up the warm light, with shadows and reflections that follow it. Keep the furniture, the layout and the camera angle exactly the same.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> change one light per turn. Set the time of day first, then the lamp, so each step stays consistent.</p>
+  </section>
+
+  <section aria-labelledby="p06">
+    <p class="gd-num">06</p>
+    <h2 id="p06">The reflection swap</h2>
+    <p class="gd-meta"><span>In the reel</span>The word behind the glass knight changes from GAMBIT to KNIGHT, and the glass bends the new word.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Change the word behind the <span class="gd-fill">[glass chess piece]</span> from "<span class="gd-fill">[GAMBIT]</span>" to "<span class="gd-fill">[KNIGHT]</span>", in the same font, size and color. Update everything seen through the glass and in its reflections so the new word bends and distorts realistically. Keep the piece, the background and the camera angle unchanged.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> keep the new word about as long as the old one, so the composition doesn’t have to shift.</p>
+  </section>
+
+  <section aria-labelledby="p07">
+    <p class="gd-num">07</p>
+    <h2 id="p07">The rebrand wrap</h2>
+    <p class="gd-meta"><span>In the reel</span>The shoe’s branding becomes BANANA and wraps around the curve.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Replace the branding on the side of the <span class="gd-fill">[shoe]</span> with the word "<span class="gd-fill">[BANANA]</span>" in <span class="gd-fill">[a bold italic sans-serif]</span>, color <span class="gd-fill">[#FFD23F]</span>. Wrap it around the curved surface so it follows the material’s shape, creases and lighting, as if it were printed on. Change nothing else.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> for packaging, Google’s own demo used one line: “Change the text on the can to Korean.” The new text followed the can’s curve.</p>
+  </section>
+
+  <section aria-labelledby="p08">
+    <p class="gd-num">08</p>
+    <h2 id="p08">The clean cutout</h2>
+    <p class="gd-meta"><span>In the reel</span>“Extract the product.” The perfume comes off its background onto transparency.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow, API</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Cut out the <span class="gd-fill">[perfume bottle]</span> and return it as a PNG with a transparent background. Keep its exact shape, label, glass and reflections, with clean edges and no leftover background.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> check the edges over both a light and a dark background before you use it. Glass and hair show halos first.</p>
+  </section>
+
+  <section aria-labelledby="p09">
+    <p class="gd-num">09</p>
+    <h2 id="p09">The luxury ad</h2>
+    <p class="gd-meta"><span>In the reel</span>A messy studio shot becomes a luxury perfume ad, set in a new typeface and recolored to exact HEX codes.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Turn this product photo into a luxury fragrance ad. Place the <span class="gd-fill">[bottle]</span> on a seamless <span class="gd-fill">[deep red]</span> backdrop with soft studio light and a gentle reflection underneath. Add the headline "<span class="gd-fill">[Cerise]</span>" at the top in <span class="gd-fill">[an elegant italic serif]</span>. Set the background to exactly <span class="gd-fill">[#5C1A1B]</span> and the headline to <span class="gd-fill">[#F6E7D8]</span>. Keep the product’s shape, label and proportions exactly as they are.</p></div>
+    <p class="gd-then">Then, as a second turn:</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Follow-up</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Change only the background to <span class="gd-fill">[#FFD23F]</span> and the headline to <span class="gd-fill">[#1A1206]</span>. Keep everything else exactly the same.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> sample the pixels to confirm the color. When the HEX must be exact for print, export the SVG (prompt 02) and set the fill there.</p>
+  </section>
+
+  <section aria-labelledby="p10">
+    <p class="gd-num">10</p>
+    <h2 id="p10">The billboard and 8K</h2>
+    <p class="gd-meta"><span>In the reel</span>The ad goes up in Times Square, then gets upscaled to 8K.</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow; upscaling also in the API</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Place this ad on a giant digital billboard in <span class="gd-fill">[Times Square at night]</span>. Keep the ad’s artwork, text and colors exactly as they are, mapped flat onto the screen. Add the surrounding signs, a crowd and wet street reflections, shot from street level looking up.</p></div>
+    <p class="gd-then">Then:</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Follow-up</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Upscale this image to <span class="gd-fill">[8K]</span>. Keep every detail as it is and keep all text sharp.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> in the API, 8K upscaling starts from a 2K image, so a 1K image goes up to 2K first. Check text and edges at full size before you post.</p>
+  </section>
+
+  <section aria-labelledby="bonus">
+    <p class="gd-num">Bonus</p>
+    <h2 id="bonus">The campaign pack</h2>
+    <p class="gd-meta"><span>In the reel</span>“From a random photograph to an entire creative campaign.”</p>
+    <p class="gd-meta"><span>Works in</span>Gemini app, Google Flow</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Using this ad, make a matching <span class="gd-fill">[9:16 story]</span>. Keep the same product, headline, fonts and colors, and rearrange the layout to fit the new shape. Then do the same for a <span class="gd-fill">[1:1 post]</span> and a <span class="gd-fill">[16:9 web banner]</span>, one format per turn.</p></div>
+    <p class="gd-tip"><strong>Pro move:</strong> attach the original ad again for each format, so nothing drifts from one version to the next.</p>
+  </section>
+
+  <section class="gd-src" aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <p>Read for this playbook on December 8, 2026. Rollouts change, so check Google’s own pages before you rely on a feature.</p>
+    <ul>
+      <li><a href="https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api">VentureBeat: Google’s Nano Banana 3 is here</a></li>
+      <li><a href="https://www.testingcatalog.com/google-launches-nano-banana-3-with-layers-and-object-editing/">TestingCatalog: Google launches Nano Banana 3 with layers and object editing</a></li>
+      <li><a href="https://www.i-scoop.eu/nano-banana-3/">i-SCOOP: Nano Banana 3 turns AI images into layered files</a></li>
+      <li><a href="https://kingy.ai/blog/nano-banana-3/">Kingy AI: Nano Banana 3, layers, 8K upscaling, pricing and benchmarks</a></li>
+      <li><a href="https://www.digitbin.com/nano-banana-3-editable-layers-gemini/">Digitbin: Nano Banana 3 image layers, plans and limits</a></li>
+      <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana">Google Cloud: The ultimate Nano Banana prompting guide</a> (written for earlier Nano Banana models)</li>
+    </ul>
+    <p>The demo clips in the reel are Google’s. The car, the shoe, the billboard and the perfume ad were made for the reel.</p>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">This playbook goes with the Nano Banana 3 reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Follow for the next AI update you can use, explained in plain words.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  document.querySelectorAll('.gd-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.closest('.gd-prompt').querySelector('.gd-prompt-text').innerText;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(b.closest('.gd-prompt').querySelector('.gd-prompt-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    });
+  });
+})();
+</script>
+</main>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua</p>
+  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
