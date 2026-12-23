@@ -92,9 +92,12 @@ body.hd *, body.hd *::before, body.hd *::after, .hd-chrome, .hd-chrome *, .hd-ch
 .hd-chrome .hd-link { position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 8px;
   font-size: 13px; line-height: 1; color: var(--hd-muted); text-decoration: none; }
 .hd-link::after { content: ""; position: absolute; inset: -5px 0; }
-.hd-chrome .hd-link[aria-current="page"] { color: var(--hd-ink); }
+.hd-chrome .hd-link[aria-current] { color: var(--hd-ink); }
 @media (hover: hover) { .hd-chrome .hd-link:hover { color: var(--hd-ink); } }
-@media (max-width: 359px) { .hd-chrome .hd-link { padding: 0 7px; } .hd-top nav { margin-right: -7px; } }
+/* phones: the four pages stay in the bar; Tools and Instagram are on the home page and in the footer */
+@media (max-width: 640px) { .hd-chrome .hd-link { padding: 0 7px; } .hd-top nav { margin-right: -7px; } .hd-chrome .hd-link.is-wide { display: none; } }
+@media (max-width: 379px) { .hd-chrome .hd-link { padding: 0 5px; } }
+@media (max-width: 345px) { .hd-chrome .hd-link { padding: 0 3px; font-size: 12px; } .hd-chrome .hd-name { font-size: 13px; } .hd-top nav { margin-right: -5px; } }
 
 /* the light/dark switch: a sun whose core grows and is cut into a crescent while its rays fold away. The head script
    shows it; without script the page follows the system setting and there is nothing to switch. */
@@ -246,6 +249,50 @@ body.hd .hd-stackitem { position: relative; }
 .hd-pager p { padding: 14px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--hd-ring); font-size: 14px; line-height: 1.55; color: var(--hd-muted); }
 .hd-chrome .hd-pager p a { display: inline; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--hd-ink);
   text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+
+/* ---------- /projects/ and /about ---------- */
+.hd-h3 { font-size: clamp(20px, 2.5vw, 27px); font-weight: 500; line-height: 1.18; letter-spacing: -0.028em; text-wrap: balance; }
+/* a featured project: what it is on the left, a picture of the real page on the right, in the visitor's own theme */
+.hd-features { display: grid; gap: 14px; margin-top: 28px; padding: 0; list-style: none; }
+:is(.hd-features, .hd-tiles) > li { scroll-margin-top: 74px; }
+.hd-feature { display: grid; overflow: hidden; border-radius: 18px; background: var(--hd-surface); box-shadow: var(--hd-card); }
+.hd-feature-text { padding: 22px 20px 24px; }
+.hd-feature .hd-h3 { margin-top: 10px; }
+.hd-feature-lede { margin-top: 10px; color: var(--hd-muted); text-wrap: pretty; }
+.hd-facts { display: grid; gap: 6px; margin-top: 16px; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--hd-ink-2); }
+.hd-facts li { position: relative; padding-left: 16px; }
+.hd-facts li::before { content: ""; position: absolute; left: 1px; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--hd-faint); }
+.hd-shot { display: block; order: -1; overflow: hidden; border-bottom: 1px solid var(--hd-line); background: var(--hd-canvas); }
+.hd-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; }
+.hd-shot .is-dark, :root[data-theme="dark"] .hd-shot .is-light { display: none; }
+:root[data-theme="dark"] .hd-shot .is-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hd-shot .is-light { display: none; }
+  :root:not([data-theme="light"]) .hd-shot .is-dark { display: block; }
+}
+@media (min-width: 820px) {
+  .hd-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .hd-feature-text { align-self: center; padding: 34px 34px 36px 36px; }
+  .hd-shot { order: 0; border-bottom: 0; border-left: 1px solid var(--hd-line); }
+  .hd-shot img { height: 100%; }
+}
+/* the story, with the facts beside it */
+.hd-story { display: grid; gap: 26px; align-items: start; margin-top: 26px; }
+@media (min-width: 860px) { .hd-story { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; } }
+.hd-prose { display: grid; gap: 16px; max-width: 62ch; font-size: 16px; line-height: 1.7; color: var(--hd-ink-2); text-wrap: pretty; }
+.hd-glance { padding: 20px 20px 8px; }
+.hd-glance dl { margin-top: 12px; }
+.hd-glance dl > div { display: grid; gap: 2px; padding: 11px 0 12px; border-top: 1px solid var(--hd-line); }
+.hd-glance dt { font-size: 13px; line-height: 1.4; color: var(--hd-muted); }
+.hd-glance dd { font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
+/* when, and what: the career and the credentials */
+.hd-path { display: grid; margin-top: 26px; padding: 0; list-style: none; border-bottom: 1px solid var(--hd-line); }
+.hd-path > li { display: grid; gap: 6px 24px; padding: 18px 0 19px; border-top: 1px solid var(--hd-line); }
+.hd-path .hd-label { padding-top: 3px; }
+.hd-path-name { font-size: 16px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+.hd-path-text { max-width: 64ch; margin-top: 4px; font-size: 14.5px; line-height: 1.6; color: var(--hd-muted); text-wrap: pretty; }
+@media (min-width: 640px) { .hd-path > li { grid-template-columns: 168px minmax(0, 1fr); } }
+.hd-photo { width: 104px; height: 104px; margin-bottom: 18px; border-radius: 50%; object-fit: cover; box-shadow: var(--hd-card); }
 
 /* ---------- footer ---------- */
 .hd-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: clamp(72px, 11vw, 112px);

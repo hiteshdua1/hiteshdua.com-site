@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RAG, explained in pictures: how AI learned to look it up before it answers | Hitesh Dua</title>
-<meta name="description" content="How AI learned to look it up before it answers, in pictures and toys: the glue-pizza story, how it fetches cards (multiply and add), five drafts blended by trust, RAG-Token, learning with no answer key, the results, and swapping the library. Part 3 of AI papers, pictured.">
+<title>RAG explained in pictures: how AI looks it up | Hitesh Dua</title>
+<meta name="description" content="Retrieval-augmented generation (RAG) explained with pictures and toys you can play with: how AI finds the right cards, blends drafts and shows its sources.">
 <link rel="canonical" href="https://hiteshdua.com/papers/rag">
+<meta name="robots" content="max-image-preview:large">
 <meta name="author" content="Hitesh Dua">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -15,12 +16,12 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
 <link rel="modulepreload" href="/assets/hairline.js">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hitesh Dua">
 <meta property="og:title" content="RAG, on one page">
-<meta property="og:description" content="How AI learned to look it up before it answers, in pictures and toys: the glue-pizza story, how it fetches cards (multiply and add), five drafts blended by trust, RAG-Token, learning with no answer key, the results, and swapping the library. Part 3 of AI papers, pictured.">
+<meta property="og:description" content="Retrieval-augmented generation (RAG) explained with pictures and toys you can play with: how AI finds the right cards, blends drafts and shows its sources.">
 <meta property="og:url" content="https://hiteshdua.com/papers/rag">
 <meta property="og:image" content="https://hiteshdua.com/assets/og-rag.png">
 <meta property="og:image:width" content="1200">
@@ -456,16 +457,19 @@ mark { border-radius: 2px; }
 .post .joke, .stamp { font-family: var(--hd-mono); font-weight: 500; border-width: 1.5px; }
 .legend i { border-width: 1px; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RAG, explained in pictures: how AI learned to look it up before it answers","description":"How AI learned to look it up before it answers, in pictures and toys: the glue-pizza story, how it fetches cards (multiply and add), five drafts blended by trust, RAG-Token, learning with no answer key, the results, and swapping the library. Part 3 of AI papers, pictured.","url":"https://hiteshdua.com/papers/rag","datePublished":"2026-10-30","image":"https://hiteshdua.com/assets/og-rag.png","author":{"@type":"Person","name":"Hitesh Dua","url":"https://hiteshdua.com/"},"isPartOf":{"@type":"CreativeWorkSeries","name":"AI papers, pictured","url":"https://hiteshdua.com/papers/"},"about":{"@type":"ScholarlyArticle","name":"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","url":"https://arxiv.org/abs/2005.11401","datePublished":"2020"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/papers/rag#article","headline":"RAG, explained in pictures: how AI learned to look it up before it answers","description":"Retrieval-augmented generation (RAG) explained with pictures and toys you can play with: how AI finds the right cards, blends drafts and shows its sources.","url":"https://hiteshdua.com/papers/rag","mainEntityOfPage":"https://hiteshdua.com/papers/rag","inLanguage":"en","datePublished":"2026-10-30","dateModified":"2026-10-30","image":"https://hiteshdua.com/assets/og-rag.png","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"isPartOf":{"@type":"CreativeWorkSeries","name":"AI papers, pictured","url":"https://hiteshdua.com/papers/"},"about":{"@type":"ScholarlyArticle","name":"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","url":"https://arxiv.org/abs/2005.11401","datePublished":"2020"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"AI papers, pictured","item":"https://hiteshdua.com/papers/"},{"@type":"ListItem","position":3,"name":"RAG","item":"https://hiteshdua.com/papers/rag"}]}]}</script>
 </head>
 <body class="hd-paperpage" style="--hd-col:calc(1160px + 2 * var(--hd-gutter))">
 <a class="hd-skip hd-chrome" href="#main">Skip to content</a>
 <header class="hd-chrome hd-top">
   <a class="hd-name" href="/">Hitesh Dua</a>
   <nav aria-label="Site">
-    <a class="hd-link" href="/papers/">Papers</a>
-    <a class="hd-link" href="/#tools">Tools</a>
-    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/" aria-current="true">Papers</a>
+    <a class="hd-link" href="/guides/">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
     <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
         <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
@@ -638,9 +642,15 @@ mark { border-radius: 2px; }
     <p class="hd-card-p">The research papers behind modern AI, one at a time, simplified into pictures. New parts land on
       Instagram first.</p>
     <div class="hd-actions">
-      <a class="hd-btn is-primary" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Follow on Instagram</a>
+      <a class="hd-btn is-primary" href="https://www.instagram.com/reel/DfTTkEROJII/" rel="me">Watch the reel</a>
       <a class="hd-btn" href="https://arxiv.org/abs/2005.11401">Read the original paper</a>
     </div>
+  </section>
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
   </section>
   <nav class="hd-pager" aria-label="More parts">
     <a href="/papers/instructgpt"><span class="hd-label">Previous</span><b>Part 2: InstructGPT</b></a>
@@ -648,8 +658,9 @@ mark { border-radius: 2px; }
   </nav>
 </aside>
 <footer class="hd-chrome hd-wrap"><div class="hd-foot">
-  <p>© 2026 Hitesh Dua</p>
-  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
 </div></footer>
 <script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
 </body>

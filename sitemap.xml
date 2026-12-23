@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hiteshdua.com/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://hiteshdua.com/papers/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://hiteshdua.com/papers/attention-is-all-you-need</loc><lastmod>2026-10-24</lastmod></url>
-  <url><loc>https://hiteshdua.com/papers/instructgpt</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://hiteshdua.com/papers/rag</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://hiteshdua.com/papers/omega</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://hiteshdua.com/guides/chatgpt-business-setup</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://hiteshdua.com/guides/gen-ai-roadmap</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://hiteshdua.com/guides/banana-playbook</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://hiteshdua.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/about</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/projects/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/papers/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/papers/attention-is-all-you-need</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/papers/instructgpt</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/papers/rag</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/papers/omega</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/guides/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/guides/chatgpt-business-setup</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/guides/gen-ai-roadmap</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hiteshdua.com/guides/banana-playbook</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

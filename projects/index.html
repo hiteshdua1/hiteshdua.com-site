@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects by Hitesh Dua: AI explainers, guides and agents</title>
+<meta name="description" content="What Hitesh Dua builds: interactive AI explainers, a Gen AI roadmap, a house pager, the first prototype of Pangea, and AI agents that run in production.">
+<link rel="canonical" href="https://hiteshdua.com/projects/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Things I’ve built, by Hitesh Dua">
+<meta property="og:description" content="What Hitesh Dua builds: interactive AI explainers, a Gen AI roadmap, a house pager, the first prototype of Pangea, and AI agents that run in production.">
+<meta property="og:url" content="https://hiteshdua.com/projects/">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-projects.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Things I’ve built, by Hitesh Dua">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Projects","url":"https://hiteshdua.com/projects/","inLanguage":"en","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAG, the picture book","url":"https://hiteshdua.com/papers/rag"},{"@type":"ListItem","position":2,"name":"The 9/4 Connection Map","url":"https://hiteshdua.com/papers/omega"},{"@type":"ListItem","position":3,"name":"Gen AI roadmap for 2027","url":"https://hiteshdua.com/guides/gen-ai-roadmap"},{"@type":"ListItem","position":4,"name":"AI papers, pictured","url":"https://hiteshdua.com/papers/"},{"@type":"ListItem","position":5,"name":"Businesses in ChatGPT","url":"https://hiteshdua.com/guides/chatgpt-business-setup"},{"@type":"ListItem","position":6,"name":"The BANANA playbook","url":"https://hiteshdua.com/guides/banana-playbook"},{"@type":"ListItem","position":7,"name":"Pragmatic Coder","url":"https://hiteshdua.com/projects/#pragmatic-coder"},{"@type":"ListItem","position":8,"name":"The house pager","url":"https://hiteshdua.com/projects/#house-pager"},{"@type":"ListItem","position":9,"name":"Pangea, the first prototype","url":"https://hiteshdua.com/projects/#pangea-alpha"},{"@type":"ListItem","position":10,"name":"Agents that read documents","url":"https://hiteshdua.com/projects/#document-agents"},{"@type":"ListItem","position":11,"name":"400,000 messages a month","url":"https://hiteshdua.com/projects/#reminders-at-scale"},{"@type":"ListItem","position":12,"name":"Trading platforms at Saxo Bank","url":"https://hiteshdua.com/projects/#trading-platforms"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://hiteshdua.com/projects/"}]}]}</script>
+</head>
+<body class="hd">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/projects/" aria-current="page">Projects</a>
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/guides/">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="hd-title">
+    <p class="hd-label" style="--i:0">Projects</p>
+    <h1 class="hd-title" id="hd-title" style="--i:1">Things I’ve <em>built</em></h1>
+    <p class="hd-sub" style="--i:2">Explainers you can play with, guides to keep, a channel, and a pager that turns the house red. Most of them are one click away.</p>
+    <div class="hd-art" style="--i:3"><div class="hd-fig" data-figure="turntable" data-play aria-label="A turntable carrying six small builds; it turns with the pointer"></div></div>
+  </section>
+  <section class="hd-wrap hd-sec" aria-labelledby="hd-features">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">Start here</p>
+      <h2 class="hd-h2" id="hd-features">Open it and <em>play</em></h2>
+      <p class="hd-lede">Three pages that make something hard feel simple.</p>
+    </div>
+    <ul class="hd-features">
+      <li class="hd-reveal" style="--d:0" id="rag-picture-book"><article class="hd-feature">
+        <div class="hd-feature-text">
+          <p class="hd-label">Interactive explainer · 2026</p>
+          <h3 class="hd-h3">RAG, the picture book</h3>
+          <p class="hd-feature-lede">An AI once told people to put glue on pizza. This page shows how that happens, with toys: turn the dials to see which cards an AI picks, blend five drafts into one answer, then swap its library and watch the answer change.</p>
+          <ul class="hd-facts"><li>The 2020 paper behind AI that shows its sources</li><li>The paper’s own equation, with every symbol explained</li></ul>
+          <div class="hd-actions"><a class="hd-btn is-primary" href="/papers/rag">Open the picture book</a><a class="hd-btn" href="https://www.instagram.com/reel/DfTTkEROJII/">Watch the reel</a></div>
+        </div>
+        <a class="hd-shot" href="/papers/rag" tabindex="-1" aria-hidden="true"><img class="is-light" src="/assets/project-rag-light.webp" width="1200" height="900" alt="Three dials for pizza, cheese and cars score six cards; the top three light up as the ones the AI fetches" loading="lazy" decoding="async"><img class="is-dark" src="/assets/project-rag-dark.webp" width="1200" height="900" alt="Three dials for pizza, cheese and cars score six cards; the top three light up as the ones the AI fetches" loading="lazy" decoding="async"></a>
+      </article></li>
+      <li class="hd-reveal" style="--d:1" id="connection-map"><article class="hd-feature">
+        <div class="hd-feature-text">
+          <p class="hd-label">Animated explainer · 2026</p>
+          <h3 class="hd-h3">The 9/4 Connection Map</h3>
+          <p class="hd-feature-lede">OpenAI says its AI has pinned down the matrix multiplication exponent, a number open since 1969. This map follows the line from your question to that claim. Outside mathematicians have re-proved the upper bound; the matching lower bound is a preprint’s claim.</p>
+          <ul class="hd-facts"><li>A dial that replays the record, from 3 down to 2.25</li><li>What it would touch, and what it won’t speed up</li></ul>
+          <div class="hd-actions"><a class="hd-btn is-primary" href="/papers/omega">Open the map</a><a class="hd-btn" href="https://www.instagram.com/reel/DgOwzGphmw4/">Watch the reel</a></div>
+        </div>
+        <a class="hd-shot" href="/papers/omega" tabindex="-1" aria-hidden="true"><img class="is-light" src="/assets/project-omega-light.webp" width="1200" height="900" alt="A speedometer for omega with its needle on 2.25, the zone below it striped and marked OpenAI claims no lower" loading="lazy" decoding="async"><img class="is-dark" src="/assets/project-omega-dark.webp" width="1200" height="900" alt="A speedometer for omega with its needle on 2.25, the zone below it striped and marked OpenAI claims no lower" loading="lazy" decoding="async"></a>
+      </article></li>
+      <li class="hd-reveal" style="--d:2" id="gen-ai-roadmap"><article class="hd-feature">
+        <div class="hd-feature-text">
+          <p class="hd-label">Guide and checklist · 2026</p>
+          <h3 class="hd-h3">Gen AI roadmap for 2027</h3>
+          <p class="hd-feature-lede">Ten topics and 120 concepts, in the order I’d learn them. Each one is explained in a line, links to a free resource and can be ticked off. Your progress stays in your own browser.</p>
+          <ul class="hd-facts"><li>A project to build for every topic</li><li>Free, with a PDF to keep</li></ul>
+          <div class="hd-actions"><a class="hd-btn is-primary" href="/guides/gen-ai-roadmap">Open the roadmap</a><a class="hd-btn" href="/assets/gen-ai-roadmap.pdf" download>Download the PDF</a></div>
+        </div>
+        <a class="hd-shot" href="/guides/gen-ai-roadmap" tabindex="-1" aria-hidden="true"><img class="is-light" src="/assets/project-roadmap-light.webp" width="1200" height="900" alt="The first topic of the roadmap, Python and backend, with its first concepts ticked off and a free resource under each" loading="lazy" decoding="async"><img class="is-dark" src="/assets/project-roadmap-dark.webp" width="1200" height="900" alt="The first topic of the roadmap, Python and backend, with its first concepts ticked off and a free resource under each" loading="lazy" decoding="async"></a>
+      </article></li>
+    </ul>
+  </section>
+  <section class="hd-wrap hd-sec" aria-labelledby="hd-group-1">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">More to use</p>
+      <h2 class="hd-h2" id="hd-group-1">Read it, copy it, <em>keep</em> it</h2>
+      
+    </div>
+    <ul class="hd-tiles">
+      <li class="hd-reveal" style="--d:0" id="papers-pictured"><a class="hd-tilecard" href="/papers/">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="riffle" data-play aria-label="A tray of cards, like papers in a file; the pointer pulls one up"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Series</span>
+          <span class="hd-tilename">AI papers, pictured</span>
+          <span class="hd-tiletext">The papers behind modern AI, each one simplified into pictures on a single page.</span>
+        </span>
+      </a></li>
+      <li class="hd-reveal" style="--d:1" id="businesses-in-chatgpt"><a class="hd-tilecard" href="/guides/chatgpt-business-setup">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="padlock" data-play aria-label="A padlock whose shackle lifts as the pointer nears"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Guide</span>
+          <span class="hd-tilename">Businesses in ChatGPT</span>
+          <span class="hd-tiletext">How to claim a business in ChatGPT’s Business Hub, get it verified and read its numbers.</span>
+        </span>
+      </a></li>
+      <li class="hd-reveal" style="--d:2" id="banana-playbook"><a class="hd-tilecard" href="/guides/banana-playbook">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="exploded" data-play aria-label="A card pulled apart into its layers"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Guide</span>
+          <span class="hd-tilename">The BANANA playbook</span>
+          <span class="hd-tiletext">Ten Nano Banana 3 prompts to copy, from a layer split to a whole campaign.</span>
+        </span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="hd-wrap hd-sec" aria-labelledby="hd-group-2">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">Out in the world</p>
+      <h2 class="hd-h2" id="hd-group-2">Off this <em>page</em></h2>
+      
+    </div>
+    <ul class="hd-tiles">
+      <li class="hd-reveal" style="--d:0" id="pragmatic-coder"><a class="hd-tilecard" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="relay" data-play aria-label="One tile sending to a ring of others"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Channel</span>
+          <span class="hd-tilename">Pragmatic Coder</span>
+          <span class="hd-tiletext">AI explained by a builder, on Instagram and YouTube. As of December 2026: 32,800 followers on Instagram, and two reels with about 1.4 million views each.</span>
+        </span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+      <li class="hd-reveal" style="--d:1" id="house-pager"><a class="hd-tilecard" href="https://www.linkedin.com/feed/update/urn:li:activity:7305459319326605312/">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="phone" data-play aria-label="A phone lifted open to show the parts inside"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Home build</span>
+          <span class="hd-tilename">The house pager</span>
+          <span class="hd-tiletext">When a service I look after goes down, our phones ring even on silent and the lights change color. In a major outage the whole house turns red. Built with Yamini Chhabra, on Twilio and Philips Hue.</span>
+        </span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+      <li class="hd-reveal" style="--d:2" id="pangea-alpha"><a class="hd-tilecard" href="https://apps.apple.com/us/app/pangea-share-plans-recs/id1592449564">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="settle" data-play aria-label="Scattered tiles gathering around one"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">App</span>
+          <span class="hd-tilename">Pangea, the first prototype</span>
+          <span class="hd-tiletext">I built the alpha of Pangea, a social travel app that is now on iOS and Android. Its founder thanks me for it in a public post.</span>
+        </span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+    </ul>
+  </section>
+  <section class="hd-wrap hd-sec" aria-labelledby="hd-group-3">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">At work</p>
+      <h2 class="hd-h2" id="hd-group-3">Where it has to hold <em>up</em></h2>
+      
+    </div>
+    <ul class="hd-tiles">
+      <li class="hd-reveal" style="--d:0" id="document-agents"><div class="hd-tilecard">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="cabinet" data-play aria-label="A tall cabinet of files with one tray lit and pulled out"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Now</span>
+          <span class="hd-tilename">Agents that read documents</span>
+          <span class="hd-tiletext">AI that reads documents and updates the systems a business runs on, with n8n and Claude pipelines in production every day.</span>
+        </span>
+      </div></li>
+      <li class="hd-reveal" style="--d:1" id="reminders-at-scale"><div class="hd-tilecard">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="lockers" data-play aria-label="A wall of mail lockers; one door opens"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">2022 to 2023</span>
+          <span class="hd-tilename">400,000 messages a month</span>
+          <span class="hd-tiletext">Helped raise a veterinary messaging platform’s capacity to 400,000 messages a month, across email, text and postcards.</span>
+        </span>
+      </div></li>
+      <li class="hd-reveal" style="--d:2" id="trading-platforms"><div class="hd-tilecard">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="terminal" data-play aria-label="A terminal window with one line lit"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">2019 to 2022</span>
+          <span class="hd-tilename">Trading platforms at Saxo Bank</span>
+          <span class="hd-tiletext">On the core frameworks team behind SaxoTraderGO and SaxoTraderPRO: the platform framework, its release pipelines, and new features.</span>
+        </span>
+      </div></li>
+    </ul>
+  </section>
+  <section class="hd-wrap hd-sec" id="research" aria-labelledby="hd-research">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">Research</p>
+      <h2 class="hd-h2" id="hd-research">Published, <em>2014</em></h2>
+      
+    </div>
+    <ul class="hd-rows">
+      <li class="hd-reveal"><a class="hd-row" href="https://doi.org/10.1142/S0218539314500272">
+        <span>
+          <span class="hd-row-name">An assessment of testing cost with effort-dependent FDP and FCP under learning effect: a genetic algorithm approach</span>
+          <span class="hd-row-text">A paper on the cost of testing software, worked out with a genetic algorithm.</span>
+          <span class="hd-row-meta">Kumar, Khatri, Dua, Sharma and Mathur. International Journal of Reliability, Quality and Safety Engineering, 21(6), 2014</span>
+        </span>
+        <span class="hd-row-fig"><div class="hd-fig" data-figure="plot" aria-label="A plotted line that bends as the pointer moves along it"></div></span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
