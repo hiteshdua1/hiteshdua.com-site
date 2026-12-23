@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hitesh Dua: I build AI. Then I make it simple.</title>
-<meta name="description" content="Hitesh Dua builds AI agents and automation that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Home of AI papers, pictured.">
+<title>Hitesh Dua: AI builder in Cornelius, near Charlotte, NC</title>
+<meta name="description" content="Hitesh Dua builds AI agents that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Based near Charlotte, NC.">
 <link rel="canonical" href="https://hiteshdua.com/">
+<meta name="robots" content="max-image-preview:large">
 <meta name="author" content="Hitesh Dua">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -15,28 +16,31 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
 <link rel="modulepreload" href="/assets/hairline.js">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hitesh Dua">
-<meta property="og:title" content="Hitesh Dua">
-<meta property="og:description" content="Hitesh Dua builds AI agents and automation that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Home of AI papers, pictured.">
+<meta property="og:title" content="Hitesh Dua: I build AI. Then I make it simple.">
+<meta property="og:description" content="Hitesh Dua builds AI agents that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Based near Charlotte, NC.">
 <meta property="og:url" content="https://hiteshdua.com/">
 <meta property="og:image" content="https://hiteshdua.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hitesh Dua">
+<meta property="og:image:alt" content="Hitesh Dua: I build AI. Then I make it simple.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hitesh Dua","url":"https://hiteshdua.com/","jobTitle":"Head of Technology","knowsAbout":["AI agents","Workflow automation","Large language models","Salesforce architecture"],"sameAs":["https://www.instagram.com/pragmaticcoder.ai/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hiteshdua.com/#website","url":"https://hiteshdua.com/","name":"Hitesh Dua","alternateName":["Pragmatic Coder","hiteshdua.com"],"description":"Hitesh Dua builds AI agents that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Based near Charlotte, NC.","inLanguage":"en","publisher":{"@id":"https://hiteshdua.com/#person"}},{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about","alternateName":"Pragmatic Coder","description":"Hitesh Dua builds AI agents that run in production, and explains the research behind ChatGPT, Claude and Gemini in pictures. Based near Charlotte, NC.","address":{"@type":"PostalAddress","addressLocality":"Cornelius","addressRegion":"NC","addressCountry":"US"},"knowsAbout":["Artificial intelligence","AI agents","Workflow automation","Large language models","Retrieval-augmented generation","n8n","Salesforce architecture"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Guru Gobind Singh Indraprastha University"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Microsoft Certified: Azure AI Fundamentals","recognizedBy":{"@type":"Organization","name":"Microsoft"}}],"sameAs":["https://www.instagram.com/pragmaticcoder.ai/","https://www.youtube.com/@pragmaticcoder-ai","https://www.linkedin.com/in/hiteshdua1/","https://github.com/hiteshdua1","https://scholar.google.com/citations?user=n01MqMsAAAAJ"]}]}</script>
 </head>
 <body class="hd">
 <a class="hd-skip hd-chrome" href="#main">Skip to content</a>
 <header class="hd-chrome hd-top">
   <a class="hd-name" href="/">Hitesh Dua</a>
   <nav aria-label="Site">
+    <a class="hd-link" href="/projects/">Projects</a>
     <a class="hd-link" href="/papers/">Papers</a>
-    <a class="hd-link" href="/#tools">Tools</a>
-    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <a class="hd-link" href="/guides/">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
     <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
         <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
@@ -50,9 +54,10 @@
   <section class="hd-wrap hd-hero is-home hd-rise" aria-labelledby="hd-hello">
     <p class="hd-label" style="--i:0">Hitesh Dua</p>
     <h1 class="hd-title is-xl" id="hd-hello" style="--i:1">I build AI.<br>Then I make it <em>simple</em>.</h1>
-    <p class="hd-sub" style="--i:2">Head of Technology by day, shipping AI agents that do real work. On Instagram, I picture the research behind ChatGPT, Claude and Gemini so anyone can follow it.</p>
+    <p class="hd-sub" style="--i:2">I ship AI agents that do real work, from Cornelius, just north of Charlotte, North Carolina. On Instagram, I picture the research behind ChatGPT, Claude and Gemini so anyone can follow it.</p>
     <div class="hd-actions" style="--i:3">
-      <a class="hd-btn is-primary" href="/papers/">Dive into the papers</a>
+      <a class="hd-btn is-primary" href="/projects/">See what I’ve built</a>
+      <a class="hd-btn" href="/papers/">Dive into the papers</a>
       <a class="hd-btn" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Follow @pragmaticcoder.ai</a>
     </div>
   </section>
@@ -62,7 +67,8 @@
     <div class="hd-sec-head hd-reveal">
       <p class="hd-label">About</p>
       <h2 class="hd-h2" id="hd-about">Read it. Build it. <em>Ship</em> it.</h2>
-      <p class="hd-lede">From North Carolina, I lead technology at a group that serves independent veterinary practices. My week looks like this:</p>
+      <p class="hd-lede">I lead technology at a group that serves independent veterinary practices. My week looks like this:</p>
+      <p class="hd-lede"><a class="hd-more" href="/about">More about me</a></p>
     </div>
     <ul class="hd-tiles">
       <li class="hd-reveal" style="--d:0"><div class="hd-tilecard">
@@ -92,11 +98,47 @@
     </ul>
   </section>
 
+  <section class="hd-wrap hd-sec" id="projects" aria-labelledby="hd-projects">
+    <div class="hd-sec-head hd-reveal">
+      <p class="hd-label">Projects</p>
+      <h2 class="hd-h2" id="hd-projects">Things I’ve <em>built</em></h2>
+      <p class="hd-lede">A guide, a machine and a channel. Open one and look around.</p>
+      <p class="hd-lede"><a class="hd-more" href="/projects/">See every project</a></p>
+    </div>
+    <ul class="hd-tiles">
+      <li class="hd-reveal" style="--d:0"><a class="hd-tilecard" href="/guides/gen-ai-roadmap">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="branches" data-play aria-label="A board of steps joined by paths; the pointer picks the next one"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Guide and checklist</span>
+          <span class="hd-tilename">Gen AI roadmap for 2027</span>
+          <span class="hd-tiletext">10 topics and 120 concepts, in the order I’d learn them.</span>
+        </span>
+      </a></li>
+      <li class="hd-reveal" style="--d:1"><a class="hd-tilecard" href="/projects/#house-pager">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="phone" data-play aria-label="A phone lifted open to show the parts inside"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Home build</span>
+          <span class="hd-tilename">The house pager</span>
+          <span class="hd-tiletext">When a service goes down, our phones ring and the house turns red.</span>
+        </span>
+      </a></li>
+      <li class="hd-reveal" style="--d:2"><a class="hd-tilecard" href="/projects/#pragmatic-coder">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="relay" data-play aria-label="One tile sending to a ring of others"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Channel</span>
+          <span class="hd-tilename">Pragmatic Coder</span>
+          <span class="hd-tiletext">AI explained by a builder, for 32,000 people on Instagram.</span>
+        </span>
+      </a></li>
+    </ul>
+  </section>
+
   <section class="hd-wrap hd-sec" id="papers" aria-labelledby="hd-papers">
     <div class="hd-sec-head hd-reveal">
       <p class="hd-label">Series</p>
       <h2 class="hd-h2" id="hd-papers">AI papers, <em>pictured</em></h2>
       <p class="hd-lede">The papers behind modern AI, one at a time, each on one page. Pick one and dive in.</p>
+      <p class="hd-lede"><a class="hd-more" href="/papers/">All the papers</a></p>
     </div>
     <ol class="hd-tiles">
       <li class="hd-reveal" style="--d:0"><a class="hd-tilecard" href="/papers/attention-is-all-you-need">
@@ -123,7 +165,15 @@
           <span class="hd-tiletext">How AI learned to look things up before it answers.</span>
         </span>
       </a></li>
-      <li class="hd-reveal" style="--d:3"><div class="hd-tilecard is-planned">
+      <li class="hd-reveal" style="--d:3"><a class="hd-tilecard" href="/papers/omega">
+        <span class="hd-tilestage"><div class="hd-fig" data-figure="phosphor" data-play aria-label="A grid of small lights on a chip, like the grids of numbers an AI multiplies"></div></span>
+        <span class="hd-tilefoot">
+          <span class="hd-label">Special edition</span>
+          <span class="hd-tilename">ω = 9/4</span>
+          <span class="hd-tiletext">How OpenAI’s AI took on a math problem open since 1969.</span>
+        </span>
+      </a></li>
+      <li class="hd-reveal" style="--d:4"><div class="hd-tilecard is-planned">
         <span class="hd-tilestage"><svg class="hd-ghost" viewBox="0 0 150 120" aria-hidden="true" focusable="false">
   <path d="M75,18 L107,34 L75,50 L43,34 Z"/><path class="dash" d="M43,34 V66 L75,82 L107,66 V34 M75,50 V82"/>
   <path d="M26,74 L75,98 L124,74"/></svg></span>
@@ -144,12 +194,12 @@
     </div>
     <ul class="hd-stack">
       <li class="hd-reveal" style="--d:0"><a class="hd-stackitem" href="https://claude.ai"><span class="hd-tilename">Claude</span><span class="hd-tiletext">Writing and analysis</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      <li class="hd-reveal" style="--d:1"><a class="hd-stackitem" href="https://docs.claude.com/en/docs/claude-code/overview"><span class="hd-tilename">Claude Code</span><span class="hd-tiletext">Agentic coding</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="hd-reveal" style="--d:1"><a class="hd-stackitem" href="https://code.claude.com/docs/en/overview"><span class="hd-tilename">Claude Code</span><span class="hd-tiletext">Agentic coding</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li class="hd-reveal" style="--d:2"><a class="hd-stackitem" href="https://n8n.io"><span class="hd-tilename">n8n</span><span class="hd-tiletext">Automation in production</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li class="hd-reveal" style="--d:3"><a class="hd-stackitem" href="https://cursor.com"><span class="hd-tilename">Cursor</span><span class="hd-tiletext">Hands-on coding</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li class="hd-reveal" style="--d:0"><a class="hd-stackitem" href="https://chatgpt.com"><span class="hd-tilename">ChatGPT</span><span class="hd-tiletext">Everyday questions, voice</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li class="hd-reveal" style="--d:1"><a class="hd-stackitem" href="https://gemini.google.com"><span class="hd-tilename">Gemini</span><span class="hd-tiletext">Life in Google Workspace</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      <li class="hd-reveal" style="--d:2"><a class="hd-stackitem" href="https://notebooklm.google.com"><span class="hd-tilename">NotebookLM</span><span class="hd-tiletext">Chatting with papers</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="hd-reveal" style="--d:2"><a class="hd-stackitem" href="https://notebook.google.com"><span class="hd-tilename">Gemini Notebook</span><span class="hd-tiletext">Chatting with papers (once NotebookLM)</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li class="hd-reveal" style="--d:3"><a class="hd-stackitem" href="https://www.perplexity.ai"><span class="hd-tilename">Perplexity</span><span class="hd-tiletext">Search with sources</span><svg class="hd-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 8.5l5-5M4.6 3.5h3.9v3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
     <p class="hd-note hd-reveal">My picks, last updated October 2026.</p>
@@ -160,15 +210,16 @@
       <div>
         <h2 class="hd-h2 is-lg" id="hd-hi">Say <em>hi</em></h2>
         <p class="hd-lede">A paper you want pictured next, or AI you want built? My DMs are open.</p>
-        <div class="hd-actions"><a class="hd-btn is-primary" href="https://ig.me/m/pragmaticcoder.ai">Message @pragmaticcoder.ai</a></div>
+        <div class="hd-actions"><a class="hd-btn is-primary" href="https://ig.me/m/pragmaticcoder.ai">Message @pragmaticcoder.ai</a><a class="hd-btn" href="https://www.linkedin.com/in/hiteshdua1/" rel="me">Connect on LinkedIn</a></div>
       </div>
       <div class="hd-fig" data-figure="dish" data-play aria-label="A satellite dish on a gimbal that turns to follow the pointer"></div>
     </div>
   </section>
 </main>
 <footer class="hd-chrome hd-wrap"><div class="hd-foot">
-  <p>© 2026 Hitesh Dua</p>
-  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
 </div></footer>
 <script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
 </body>

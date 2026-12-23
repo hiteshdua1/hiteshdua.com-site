@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ω = 9/4: how OpenAI’s AI solved a 57-year-old math problem, pictured | Hitesh Dua</title>
-<meta name="description" content="The speed limit of the math inside every AI, pictured: how OpenAI’s model pushed the matrix multiplication exponent ω from 2.371 to 9/4, the 111-page proof that nothing goes lower, what is verified and what is still being checked, and what it touches.">
+<title>ω = 9/4: OpenAI’s matrix multiplication claim | Hitesh Dua</title>
+<meta name="description" content="OpenAI’s AI lowered the upper bound on the matrix multiplication exponent ω from 2.371 to 9/4. A November 2026 preprint claims a matching lower bound.">
 <link rel="canonical" href="https://hiteshdua.com/papers/omega">
+<meta name="robots" content="max-image-preview:large">
 <meta name="author" content="Hitesh Dua">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -15,23 +16,26 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=ab0dbf3c17">
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
 <link rel="modulepreload" href="/assets/hairline.js">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hitesh Dua">
 <meta property="og:title" content="ω = 9/4, pictured">
-<meta property="og:description" content="The speed limit of the math inside every AI, pictured: how OpenAI’s model pushed the matrix multiplication exponent ω from 2.371 to 9/4, the 111-page proof that nothing goes lower, what is verified and what is still being checked, and what it touches.">
+<meta property="og:description" content="OpenAI’s AI lowered the upper bound on the matrix multiplication exponent ω from 2.371 to 9/4. A November 2026 preprint claims a matching lower bound.">
 <meta property="og:url" content="https://hiteshdua.com/papers/omega">
-<meta property="og:image" content="https://hiteshdua.com/assets/og-omega.png">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-omega-claim.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ω = 9/4, pictured">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
 <meta property="article:published_time" content="2026-11-27">
 <style>
+/* until the web font arrives: the visitor's own Arial, set to the same widths and heights, so nothing moves when it does */
+@font-face{font-family:"Hanken Fallback";font-weight:100 600;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");size-adjust:99.9%;ascent-override:100%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:"Hanken Fallback";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:95.8%;ascent-override:104.4%;descent-override:31.3%;line-gap-override:0%}
 /* The 9/4 Connection Map, scoped under .om: a transit map from your question, through both halves of the proof,
    out to what omega touches. White and black ink, concrete planes, safety yellow marks the answer. */
 /* VOICE   everyday ELI5 with a hook: big pictures, very few words, every claim marked checked or claimed
@@ -43,9 +47,10 @@
 :root{--bg:var(--hd-canvas);--ink:light-dark(#111111,#f1f1ec);--mute:light-dark(#55554f,#a9a9a2);--plane:light-dark(#d8d8d4,#262624);--card:light-dark(#ffffff,#1d1d1c);--rule:light-dark(#c4c4bf,#45453f);--yel:#ffe600;--deep:#0f0f0e;--fd:clamp(40px,7vw,80px);--fh:clamp(28px,4.2vw,46px);--fb:17px;--fs:14px}
 .om,.om *{box-sizing:border-box;min-width:0}
 body.hd-paperpage{margin:0;background:var(--hd-canvas)}
-.om{display:block;background:var(--bg);color:var(--ink);font:400 var(--fb)/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.om{display:block;background:var(--bg);color:var(--ink);font:400 var(--fb)/1.5 "Hanken Grotesk","Hanken Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .om h1,.om h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance;margin:0 0 14px}
 .om h1{font-size:var(--fd);line-height:1.02}
+.om h1,.impact{isolation:isolate}.om h1 .hl,.impact .hl{position:relative;z-index:-1}
 .om h2{font-size:var(--fh);line-height:1.06}
 .om p{margin:0 0 12px;max-width:62ch}
 .om a{color:inherit;text-underline-offset:3px}
@@ -135,21 +140,26 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
 .step{display:grid;align-content:start;gap:6px;font-size:var(--fs);color:var(--mute)}
 .step .bar{height:14px;border-radius:7px;background:var(--rule);overflow:hidden;position:relative;margin-bottom:4px}
 .step .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yel);border-radius:7px}
+.step .bar.scoped i{background:repeating-linear-gradient(135deg,var(--yel) 0 7px,transparent 7px 14px)}
 .step b{color:var(--ink);font-size:var(--fb);line-height:1.25}
 .note{font-size:var(--fs);color:#a9a9a2;margin:22px 0 0}
 .src{columns:2 320px;column-gap:36px;font-size:var(--fs);padding-left:18px;margin:12px 0 0}
 .src li{margin-bottom:8px;break-inside:avoid}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/papers/omega#article","headline":"ω = 9/4, pictured: OpenAI’s claim about the matrix multiplication exponent","description":"OpenAI’s AI lowered the upper bound on the matrix multiplication exponent ω from 2.371 to 9/4. A November 2026 preprint claims a matching lower bound.","url":"https://hiteshdua.com/papers/omega","mainEntityOfPage":"https://hiteshdua.com/papers/omega","inLanguage":"en","datePublished":"2026-11-27","dateModified":"2026-12-23","image":"https://hiteshdua.com/assets/og-omega-claim.png","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"isPartOf":{"@type":"CreativeWorkSeries","name":"AI papers, pictured","url":"https://hiteshdua.com/papers/"},"about":{"@type":"ScholarlyArticle","name":"The matrix multiplication exponent is nine fourths","url":"https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026","datePublished":"2026"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"AI papers, pictured","item":"https://hiteshdua.com/papers/"},{"@type":"ListItem","position":3,"name":"ω = 9/4","item":"https://hiteshdua.com/papers/omega"}]}]}</script>
 </head>
 <body class="hd-paperpage" style="--hd-col:calc(1240px + 2 * var(--hd-gutter))">
 <a class="hd-skip hd-chrome" href="#main">Skip to content</a>
 <header class="hd-chrome hd-top">
   <a class="hd-name" href="/">Hitesh Dua</a>
   <nav aria-label="Site">
-    <a class="hd-link" href="/papers/">Papers</a>
-    <a class="hd-link" href="/#tools">Tools</a>
-    <a class="hd-link" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/" aria-current="true">Papers</a>
+    <a class="hd-link" href="/guides/">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
     <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
         <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
@@ -164,9 +174,9 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
   <div class="wrap">
     <div class="hook">
       <p class="kick">ELI5 · explained in pictures</p>
-      <h1>OpenAI's AI just solved a <span class="hl" style="white-space:nowrap">57-year-old</span> math problem.</h1>
-      <p class="impact">It found the speed limit of the math inside every AI: <span class="m">ω</span>&nbsp;=&nbsp;<span class="hl">9/4</span></p>
-      <p class="lede">Multiplying two grids of numbers costs about <span class="m">n</span><sup class="m">ω</sup> steps. Nobody knew <span class="m">ω</span> since 1969, and many experts bet it was 2.</p>
+      <h1>OpenAI says its AI solved a <span class="hl" style="white-space:nowrap">57-year-old</span> math problem.</h1>
+      <p class="impact">Its claim: the exponent of matrix multiplication is exactly <span class="m">ω</span>&nbsp;=&nbsp;<span class="hl">9/4</span></p>
+      <p class="lede">Multiplying two grids of numbers costs about <span class="m">n</span><sup class="m">ω</sup> steps. The exact <span class="m">ω</span> has been an open question since 1969, and many experts bet it was 2.</p>
     </div>
     <div class="dash">
       <div class="dial" id="dial" role="img" aria-label="A speedometer for omega. Human records push the needle from 3 to 2.371 by 2024. OpenAI then pushes it below 2.258 in September and to 2.25 in October 2026, and in November a claimed floor walls off everything below 2.25.">
@@ -174,12 +184,12 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
       </div>
       <div class="readout">
         <p class="big"><span class="m">ω</span> = <span id="dv">2.250</span></p>
-        <p class="who" id="dw">Nov 24, 2026 · nothing goes lower (claimed)</p>
+        <p class="who" id="dw">Nov 24, 2026 · OpenAI claims nothing goes lower</p>
         <p class="howk">How OpenAI did it</p>
         <ol class="how">
           <li id="h1"><b>Sep 24</b><span>Broke the 2024 record, then pushed below 2.258</span></li>
           <li id="h2"><b>Oct</b><span>A faster recipe built from polynomials: <span class="m">ω</span> ≤ 2.25 <em class="ok">verified</em></span></li>
-          <li id="h3"><b>Nov 24</b><span>A 111-page proof that nothing beats 2.25 <em class="wait">being checked</em></span></li>
+          <li id="h3"><b>Nov 24</b><span>A 111-page paper claims nothing beats 2.25 <em class="wait">preprint</em></span></li>
         </ol>
       </div>
     </div>
@@ -194,7 +204,7 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
           <span class="chip y">First proof that <span class="m">&nbsp;ω&nbsp;</span> &gt; 2, if it holds</span>
           <span class="chip">Same <span class="m">&nbsp;ω&nbsp;</span> behind equations &amp; network math</span>
           <span class="chip">Won't speed up your GPU tomorrow</span>
-          <a class="chip" href="#check">Half checked, half under review ↓</a>
+          <a class="chip" href="#check">Upper bound checked, lower bound claimed ↓</a>
         </div>
       </div>
     </div>
@@ -208,7 +218,7 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
     <p>Follow the line from your question to the proof, and out to everything it touches.</p>
     <div class="legend" aria-hidden="true">
       <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></svg>established</span>
-      <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--ink)" stroke-width="6" stroke-dasharray="9 6"/></svg>claimed, not yet checked</span>
+      <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--ink)" stroke-width="6" stroke-dasharray="9 6"/></svg>claimed in a preprint</span>
       <span><svg width="38" height="10"><path d="M3 5 H35" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/></svg>what it touches</span>
     </div>
     <div class="map" id="map">
@@ -218,18 +228,18 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
         <div class="st" id="t2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g fill="var(--ink)"><rect x="2" y="10" width="8" height="8" rx="2"/><rect x="12" y="10" width="8" height="8" rx="2"/><rect x="2" y="20" width="8" height="8" rx="2"/><rect x="12" y="20" width="8" height="8" rx="2"/><rect x="32" y="10" width="8" height="8" rx="2"/><rect x="42" y="10" width="8" height="8" rx="2"/><rect x="32" y="20" width="8" height="8" rx="2"/><rect x="42" y="20" width="8" height="8" rx="2"/></g><path d="M22 15 L30 23 M30 15 L22 23" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="35" width="26" height="12" rx="3" fill="var(--yel)" stroke="#111" stroke-width="2"/></svg><h3>It multiplies giant grids</h3><p>Over 99% of its arithmetic</p></div>
         <div class="st" id="t3"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g stroke="var(--mute)" stroke-width="3"><path d="M17 3 V10 M26 3 V10 M35 3 V10 M17 42 V49 M26 42 V49 M35 42 V49 M3 17 H10 M3 26 H10 M3 35 H10 M42 17 H49 M42 26 H49 M42 35 H49"/></g><rect x="10" y="10" width="32" height="32" rx="5" fill="var(--ink)"/><g fill="var(--yel)"><rect x="15" y="15" width="6" height="6"/><rect x="23" y="15" width="6" height="6"/><rect x="31" y="15" width="6" height="6"/><rect x="15" y="23" width="6" height="6"/><rect x="23" y="23" width="6" height="6"/><rect x="31" y="23" width="6" height="6"/><rect x="15" y="31" width="6" height="6"/><rect x="23" y="31" width="6" height="6"/><rect x="31" y="31" width="6" height="6"/></g></svg><h3>On chips built as grids</h3><p>Google's first TPU: 65,536 multipliers</p></div>
         <div class="st" id="t4"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 46 H48 M6 46 V5" stroke="var(--mute)" stroke-width="3" fill="none"/><path d="M8 44 C26 43 36 30 46 6" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 44 C27 43 38 37 46 25" stroke="var(--yel)" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h3>Cost ≈ <span class="m">n</span><sup class="m">ω</sup></h3><p>Double the grid, and the work grows 2<sup class="m">ω</sup> times</p></div>
-        <div class="st" id="t5"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 40 A20 20 0 0 1 46 40" stroke="var(--rule)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 40 A20 20 0 0 1 33 21.5" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 40 L37 23" stroke="var(--yel)" stroke-width="4.5" stroke-linecap="round"/><circle cx="26" cy="40" r="4.5" fill="var(--ink)"/></svg><h3>What is <span class="m">ω</span>?</h3><p>Nobody knew. Since 1969, records crept from 3 to 2.371.</p></div>
+        <div class="st" id="t5"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 40 A20 20 0 0 1 46 40" stroke="var(--rule)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 40 A20 20 0 0 1 33 21.5" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 40 L37 23" stroke="var(--yel)" stroke-width="4.5" stroke-linecap="round"/><circle cx="26" cy="40" r="4.5" fill="var(--ink)"/></svg><h3>What is <span class="m">ω</span>?</h3><p>Open since 1969. Records crept from 3 to 2.371.</p></div>
       </div>
       <div class="row split">
         <div class="col">
-          <p class="lane">Ceiling line</p>
+          <p class="lane">Ceiling line: the upper bound</p>
           <div class="st" id="c1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g fill="var(--ink)"><circle cx="8" cy="11" r="5"/><circle cx="20" cy="11" r="5"/><circle cx="32" cy="11" r="5"/><circle cx="44" cy="11" r="5"/></g><path d="M26 19 V29" stroke="var(--mute)" stroke-width="3"/><path d="M21 25 L26 31 L31 25" stroke="var(--mute)" stroke-width="3" fill="none"/><g fill="var(--yel)" stroke="#111" stroke-width="1.5"><circle cx="6" cy="40" r="4"/><circle cx="13" cy="40" r="4"/><circle cx="20" cy="40" r="4"/><circle cx="27" cy="40" r="4"/><circle cx="34" cy="40" r="4"/><circle cx="41" cy="40" r="4"/><circle cx="48" cy="40" r="3.4"/></g></svg><h3>Oct: a faster recipe</h3><p>Built from multiplying polynomials. <span class="m">ω</span> ≤ 2.25</p></div>
-          <div class="st" id="c2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="var(--ink)"/><path d="M15 27 L23 35 L38 18" stroke="var(--yel)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Checked</h3><p>Lean, plus outside mathematicians re-proved it</p><span class="tag ok">solid</span></div>
+          <div class="st" id="c2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="var(--ink)"/><path d="M15 27 L23 35 L38 18" stroke="var(--yel)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Checked</h3><p>OpenAI’s Lean proof, and outside mathematicians re-proved it</p><span class="tag ok">solid</span></div>
         </div>
         <div class="col">
-          <p class="lane">Floor line</p>
-          <div class="st" id="f1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="3" width="36" height="9" rx="3" fill="var(--ink)"/><path d="M26 12 V19" stroke="var(--ink)" stroke-width="4"/><path d="M14 19 H38 L36 25 H16 Z" fill="var(--ink)"/><rect x="10" y="31" width="32" height="13" rx="4" fill="none" stroke="var(--mute)" stroke-width="3"/><path d="M3 37.5 H49" stroke="var(--yel)" stroke-width="3.5" stroke-dasharray="5 4"/></svg><h3>Nov 24: nothing can beat it</h3><p>Beat 2.25 and a word-checking machine would shrink below its proven minimum size. Impossible.</p></div>
-          <div class="st" id="f2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M14 5 H38 M14 47 H38" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M17 7 C17 21 25 22 25 26 C25 30 17 31 17 45 H35 C35 31 27 30 27 26 C27 22 35 21 35 7 Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M20 11 H32 L26 21 Z" fill="var(--yel)"/><path d="M26 33 L33 42 H19 Z" fill="var(--yel)"/></svg><h3>Pending</h3><p>111 pages, posted Nov 24, 2026. Lean covers only part.</p><span class="tag wait">unchecked</span></div>
+          <p class="lane">Floor line: the lower bound</p>
+          <div class="st" id="f1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="3" width="36" height="9" rx="3" fill="var(--ink)"/><path d="M26 12 V19" stroke="var(--ink)" stroke-width="4"/><path d="M14 19 H38 L36 25 H16 Z" fill="var(--ink)"/><rect x="10" y="31" width="32" height="13" rx="4" fill="none" stroke="var(--mute)" stroke-width="3"/><path d="M3 37.5 H49" stroke="var(--yel)" stroke-width="3.5" stroke-dasharray="5 4"/></svg><h3>Nov 24: OpenAI claims a floor</h3><p>The argument: beat 2.25, and a word-checking machine would shrink below its minimum size, which the paper says can’t happen.</p></div>
+          <div class="st" id="f2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M14 5 H38 M14 47 H38" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M17 7 C17 21 25 22 25 26 C25 30 17 31 17 45 H35 C35 31 27 30 27 26 C27 22 35 21 35 7 Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M20 11 H32 L26 21 Z" fill="var(--yel)"/><path d="M26 33 L33 42 H19 Z" fill="var(--yel)"/></svg><h3>Pending</h3><p>111 pages, posted Nov 24, 2026. The paper allows division. OpenAI says its Lean proof covers division-free circuits computing formal polynomial identities.</p><span class="tag wait">preprint</span></div>
         </div>
       </div>
       <div class="xrow"><div class="x" id="x"><p class="xk">The interchange</p><p class="eq"><span class="m">ω</span> = 9/4</p><p>Ceiling meets floor. If both hold, the 57-year question is closed, and the dream of <span class="m">ω</span> = 2 is dead.</p><p class="xk" style="margin:12px auto 0">What it touches ↓</p></div></div>
@@ -237,7 +247,7 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
         <div class="st" id="r1"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><text x="1" y="21" font-size="16" font-weight="800" fill="var(--ink)" font-family="Hanken Grotesk, sans-serif">2x+y</text><text x="1" y="43" font-size="16" font-weight="800" fill="var(--ink)" font-family="Hanken Grotesk, sans-serif">x−3y</text><rect x="43" y="7" width="8" height="40" rx="3" fill="var(--yel)" stroke="#111" stroke-width="1.5"/></svg><h3>Solving equations</h3><p>Inverting a grid runs on the same <span class="m">ω</span></p></div>
         <div class="st" id="r2"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 40 L4 22 M44 38 L48 17 M26 10 L41 5" stroke="var(--mute)" stroke-width="3"/><path d="M10 40 L26 10 L44 38 Z" fill="none" stroke="var(--yel)" stroke-width="5" stroke-linejoin="round"/><g fill="var(--ink)"><circle cx="10" cy="40" r="5"/><circle cx="26" cy="10" r="5"/><circle cx="44" cy="38" r="5"/><circle cx="4" cy="22" r="3.2"/><circle cx="48" cy="17" r="3.2"/><circle cx="41" cy="5" r="3.2"/></g></svg><h3>Finding triangles in networks</h3><p>The fastest known way uses the same <span class="m">ω</span></p></div>
         <div class="st" id="r3"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 45 L8 15 L30 6 L46 26 L35 45 Z" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 39 L28 12" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="30" cy="6" r="5" fill="var(--yel)" stroke="#111" stroke-width="2"/></svg><h3>Linear programming</h3><p>About <span class="m">n</span><sup>2.25</sup> time, notes OpenAI's Bubeck</p></div>
-        <div class="st" id="r4"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="2" width="40" height="48" rx="6" fill="#f4f3ee" stroke="#111" stroke-width="3"/><g text-anchor="middle" font-weight="800" fill="#111" font-family="Hanken Grotesk, sans-serif"><text x="26" y="15" font-size="9">SPEED</text><text x="26" y="25" font-size="9">LIMIT</text><text x="26" y="43" font-size="15">9/4</text></g></svg><h3>Your AI chips</h3><p>No speedup: these recipes hide huge constants</p></div>
+        <div class="st" id="r4"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="2" width="40" height="48" rx="6" fill="#f4f3ee" stroke="#111" stroke-width="3"/><g text-anchor="middle" font-weight="800" fill="#111" font-family="Hanken Grotesk, sans-serif"><text x="26" y="15" font-size="9">SPEED</text><text x="26" y="25" font-size="9">TODAY</text><text x="26" y="41" font-size="12">SAME</text></g></svg><h3>Your AI chips</h3><p>No speedup: these recipes hide huge constants</p></div>
       </div>
     </div>
   </div>
@@ -245,20 +255,20 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
 
 <section class="band deep" id="check">
   <div class="wrap">
-    <h2>How the AI found it, and who's checking</h2>
+    <h2>How the AI got here, and what's been checked</h2>
     <p>After the October result, OpenAI's model kept going, this time on the floor. A claim counts once it passes three gates.</p>
     <div class="board">
-      <div class="claim"><h3>Ceiling: <span class="m">ω</span> ≤ 9/4 &nbsp;<span class="when">Oct 2026</span></h3>
+      <div class="claim"><h3>Ceiling: <span class="m">ω</span> ≤ 9/4 &nbsp;<span class="when">upper bound, Oct 2026</span></h3>
         <div class="steps" data-f="1,1,1">
           <div class="step"><div class="bar"><i></i></div><b>AI wrote it</b>✓ OpenAI's model</div>
-          <div class="step"><div class="bar"><i></i></div><b>Lean checked it</b>✓ every step</div>
+          <div class="step"><div class="bar"><i></i></div><b>Lean checked it</b>✓ for division-free programs over the complex numbers, says OpenAI</div>
           <div class="step"><div class="bar"><i></i></div><b>Humans re-proved it</b>✓ 4 outside papers</div>
         </div></div>
-      <div class="claim"><h3>Floor: <span class="m">ω</span> ≥ 9/4 &nbsp;<span class="when">Nov 24, 2026</span></h3>
-        <div class="steps" data-f="1,.45,0">
+      <div class="claim"><h3>Floor: <span class="m">ω</span> ≥ 9/4 &nbsp;<span class="when">lower bound, Nov 24, 2026</span></h3>
+        <div class="steps" data-f="1,1,0">
           <div class="step"><div class="bar"><i></i></div><b>AI wrote it</b>✓ 111 pages</div>
-          <div class="step"><div class="bar"><i></i></div><b>Lean checked it</b>only a narrower version</div>
-          <div class="step"><div class="bar"><i></i></div><b>Humans re-proved it</b>not yet</div>
+          <div class="step"><div class="bar scoped"><i></i></div><b>Lean checked it</b>OpenAI’s README: for division-free circuits computing formal polynomial identities, over every field</div>
+          <div class="step"><div class="bar"><i></i></div><b>Humans re-proved it</b>yet to be fully verified, reported Scientific American in early December 2026</div>
         </div></div>
     </div>
     <p class="note">Lean is a program that checks a proof line by line, so nobody has to trust the writer.</p>
@@ -270,6 +280,8 @@ body.hd-paperpage{margin:0;background:var(--hd-canvas)}
     <h2>Sources</h2>
     <ol class="src">
       <li><a href="https://www.alphaxiv.org/abs/2611.matrix-multiplication-exponent-lower-bound">OpenAI, "The matrix multiplication exponent is nine fourths" (Nov 24, 2026)</a></li>
+      <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md">OpenAI: what its Lean proof covers (division-free circuits computing formal polynomial identities, over every field)</a></li>
+      <li><a href="https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/">Scientific American, December 2026: mathematicians have yet to fully verify the lower bound</a></li>
       <li><a href="https://i10x.ai/news/openai-matrix-multiplication-exponent-9-4-lower-bound-preprint">i10x: what the 111-page preprint proves, and what is still unchecked</a></li>
       <li><a href="https://lilting.ch/en/articles/matrix-multiplication-exponent-nine-fourths-openai">Lilting: paper timeline and a rebuild of the Lean proof</a></li>
       <li><a href="https://arxiv.org/abs/2610.30054">Amanov, van den Berg &amp; Zuiddam, "Multiplying matrices via polynomials"</a></li>
@@ -319,20 +331,19 @@ const arc=(a,b,r)=>{const [x1,y1]=P(a,r),[x2,y2]=P(b,r);return 'M'+f1(x1)+','+f1
   });
   const [bx,by]=P(2,D.R+56);
   o+='<text x="'+f1(bx-6)+'" y="'+f1(by+46)+'" text-anchor="end" font-size="24" font-weight="700" fill="var(--mute)" font-family="'+FONT+'">experts’ bet</text>';
-  o+='<path id="betx" d="M'+f1(bx-146)+','+f1(by+38)+' L'+f1(bx-2)+','+f1(by+38)+'" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>';
-  o+='<g id="walll" opacity="0" font-family="'+FONT+'" font-size="24" font-weight="800" fill="var(--ink)"><text x="410" y="258">no lower</text><text x="410" y="286">(claimed)</text></g>';
+  o+='<g id="walll" opacity="0" font-family="'+FONT+'" font-size="24" font-weight="800" fill="var(--ink)"><text x="410" y="254">OpenAI</text><text x="410" y="280">claims no</text><text x="410" y="306">lower</text></g>';
   o+='<text x="320" y="390" text-anchor="middle" font-size="24" font-weight="700" fill="var(--mute)" font-family="'+FONT+'">lower <tspan font-family="STIX Two Text, Georgia, serif" font-style="italic">ω</tspan> = faster</text>';
   o+='<g id="needle"><path d="M'+(D.cx-12)+','+D.cy+' L'+D.cx+','+(D.cy-D.R+40)+' L'+(D.cx+12)+','+D.cy+' Z" fill="var(--ink)"/><circle cx="'+D.cx+'" cy="'+(D.cy-D.R+52)+'" r="9" fill="#ffe600" stroke="#111" stroke-width="2"/><circle cx="'+D.cx+'" cy="'+D.cy+'" r="26" fill="var(--ink)"/><circle cx="'+D.cx+'" cy="'+D.cy+'" r="10" fill="#ffe600"/></g>';
   $('#dialSvg').innerHTML=o;
 })();
 const REC=[[0,3,'Schoolbook method'],[1,2.807,'1969 · Strassen'],[2,2.522,'1981 · Schönhage'],[3,2.375,'1990 · Coppersmith & Winograd'],[4.2,2.371,'2024 · 34 years for 0.004'],[5.6,2.258,'Sep 2026 · OpenAI breaks the record'],[6.9,2.25,'Oct 2026 · OpenAI’s model: new recipe']];
 const FL=8.3,CYC=13.6,RW=12.8;const HS=[$('#h1'),$('#h2'),$('#h3')];
-const needle=$('#needle'),trav=$('#trav'),wall=$('#wall'),walll=$('#walll'),betx=$('#betx'),dv=$('#dv'),dw=$('#dw');
+const needle=$('#needle'),trav=$('#trav'),wall=$('#wall'),walll=$('#walll'),dv=$('#dv'),dw=$('#dw');
 let dt=RM?9.6:0,lastWho='';
 function dialAt(t){
   let w=3,who=REC[0][2];
   for(let i=1;i<REC.length;i++){const [t0,v,lab]=REC[i];if(t>=t0){w=L(REC[i-1][1],v,eo(lin(t,t0,t0+(i>=5?.9:.7))));who=lab}}
-  if(t>=FL)who='Nov 24, 2026 · nothing goes lower (claimed)';
+  if(t>=FL)who='Nov 24, 2026 · OpenAI claims nothing goes lower';
   if(t>=RW)who='Rewinding to 1969…';
   const act=t<5.6||t>=RW?-1:t<6.9?0:t<FL?1:2;HS.forEach((h,k)=>{h.className=RM?'':(act<0?'fut':k<act?'':k===act?'on':'fut')});
   w=L(w,3,eio(lin(t,RW,RW+.7)));
@@ -341,7 +352,6 @@ function dialAt(t){
   trav.setAttribute('stroke-dashoffset',(100*(1-(3-w))).toFixed(2));
   const wo=lin(t,FL,FL+.35)*(1-lin(t,RW,RW+.3));
   wall.setAttribute('opacity',wo.toFixed(3));walll.setAttribute('opacity',wo.toFixed(3));
-  betx.setAttribute('stroke-dashoffset',(100*(1-eo(lin(t,FL+.6,FL+1.1))*(1-lin(t,RW,RW+.3)))).toFixed(2));
   dv.textContent=w.toFixed(3);
   if(who!==lastWho){dw.textContent=who;lastWho=who}
 }
@@ -444,9 +454,15 @@ requestAnimationFrame(loop);
     <p class="hd-card-p">The research papers behind modern AI, one at a time, simplified into pictures. New parts land on
       Instagram first.</p>
     <div class="hd-actions">
-      <a class="hd-btn is-primary" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Follow on Instagram</a>
+      <a class="hd-btn is-primary" href="https://www.instagram.com/reel/DgOwzGphmw4/" rel="me">Watch the reel</a>
       <a class="hd-btn" href="https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026">Read the original paper</a>
     </div>
+  </section>
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
   </section>
   <nav class="hd-pager" aria-label="More parts">
     <a href="/papers/"><span class="hd-label">The series</span><b>Every paper, pictured</b></a>
@@ -454,8 +470,9 @@ requestAnimationFrame(loop);
   </nav>
 </aside>
 <footer class="hd-chrome hd-wrap"><div class="hd-foot">
-  <p>© 2026 Hitesh Dua</p>
-  <nav aria-label="Footer"><a href="/papers/">Papers</a><a href="/#tools">Tools</a><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a></nav>
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
 </div></footer>
 <script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
 </body>
