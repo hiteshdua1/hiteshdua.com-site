@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grey Box: drive a grey city into film in 12 words | Hitesh Dua</title>
+<meta name="description" content="A free browser driving game. You start as a grey box in a grey city. Drive through twelve words and each one switches on a real graphics layer, live, until it looks like film.">
+<link rel="canonical" href="https://hiteshdua.com/games/grey-box/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="theme-color" content="#08090a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css?v=167f4c8a28">
+<link rel="modulepreload" href="game.js?v=167f4c8a28">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Grey Box: twelve words turn this into film">
+<meta property="og:description" content="A free browser driving game. Every word you drive through switches on a real graphics layer. Crash and you lose one.">
+<meta property="og:url" content="https://hiteshdua.com/games/grey-box/">
+<meta property="og:image" content="https://hiteshdua.com/games/grey-box/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same street twice: grey boxes on the left, a red car in a wet sunset city on the right">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Grey Box","url":"https://hiteshdua.com/games/grey-box/","image":"https://hiteshdua.com/games/grey-box/og.jpg","description":"A free browser driving game in which twelve computer-graphics words turn a grey city into film.","genre":"Racing","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-s="boot">
+<canvas id="cv" role="img" aria-label="The game: a car driving down a city avenue at sunset"></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<header id="top">
+  <a class="home" href="/" aria-label="Back to hiteshdua.com">Hitesh Dua</a>
+  <div class="tools">
+    <button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path class="w" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <button id="pz" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<section id="hud" aria-hidden="true">
+  <ol id="bars"></ol>
+  <div id="row"><span id="clk">0:00.0</span><span id="nxt"></span></div>
+  <div id="card"><b id="cn"></b><span id="cw"><i></i><i></i><em></em></span><p id="cl"></p></div>
+  <div id="note"></div>
+  <div id="spd"><b>0</b><span>mph</span></div>
+</section>
+<button id="bst" type="button" aria-label="Boost"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="e" cx="50" cy="50" r="45" pathLength="100"/></svg><span>Boost</span></button>
+
+<main id="title" class="panel">
+  <p class="label">A game in 12 words</p>
+  <h1>Grey <em>Box</em></h1>
+  <p class="sub">You’re a grey box in a grey city. Drive through twelve words. Each one switches on a real graphics layer, until it looks like film. Crash and you lose one.</p>
+  <button id="play" class="cta" type="button" disabled><i></i><span>Loading</span></button>
+  <p class="how touch">Drag to steer. Slide up to boost, down to brake.</p>
+  <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> steer <kbd>↑</kbd> boost <kbd>↓</kbd> brake</p>
+  <p class="foot"><span id="best"></span><button class="lnk" data-open="cred" type="button">Credits</button></p>
+</main>
+
+<section id="end" class="panel" hidden aria-live="polite">
+  <p class="label" id="el">12 of 12</p>
+  <h2>Now it’s a <em>film.</em></h2>
+  <dl><div><dt>Time</dt><dd id="r1"></dd></div><div><dt>Best</dt><dd id="r2"></dd></div><div><dt>Crashes</dt><dd id="r3"></dd></div><div><dt>Close calls</dt><dd id="r4"></dd></div></dl>
+  <button id="again" class="cta" type="button"><span>Drive again</span></button>
+  <div class="two"><button id="free" class="alt" type="button">Free drive</button><button id="share" class="alt" type="button">Share before / after</button></div>
+  <p class="foot"><a href="https://www.instagram.com/pragmaticcoder.ai/" target="_blank" rel="noopener">More from @pragmaticcoder.ai</a><button class="lnk" data-open="cred" type="button">Credits</button></p>
+</section>
+
+<section id="lab" hidden aria-label="Graphics layers"><div class="labh"><b>Layers</b><span>Tap a word to switch it off, then on again.</span><button id="labx" type="button">Done</button></div><div id="chips"></div></section>
+
+<section id="pause" class="panel" hidden><p class="label">Paused</p><button id="resume" class="cta" type="button"><span>Keep driving</span></button><div class="two"><button id="restart" class="alt" type="button">Start over</button><a class="alt" href="/">Leave</a></div></section>
+
+<dialog id="cred"><h3>Credits</h3>
+  <p>A game by <a href="/about">Hitesh Dua</a>, made from his reel that takes one street from grey boxes to film in twelve words.</p>
+  <p>The red car is <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group (DGG), from a public domain model by Unity Fan. Traffic is by <a href="https://sketchfab.com/DanielZhabotinsky" target="_blank" rel="noopener">Daniel Zhabotinsky</a>: <a href="https://sketchfab.com/3d-models/old-taxicab-low-poly-model-9e8f92a215784f3d8aaaaeab1bef54c4">Old Taxicab</a>, <a href="https://sketchfab.com/3d-models/old-chevy-van-low-poly-model-09d718c9cf72401b8534d265a06a803f">Old Chevy van</a>, <a href="https://sketchfab.com/3d-models/90-light-commercial-truck-low-poly-model-663a0953c038434a918cb85725c88ffa">’90 Light Commercial Truck</a>, <a href="https://sketchfab.com/3d-models/88-american-sedan-low-poly-model-8509a7f82665442592627940b7a1cfab">88 American Sedan</a>, <a href="https://sketchfab.com/3d-models/generic-sedan-2010-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6">Generic sedan 2010</a>, <a href="https://sketchfab.com/3d-models/generic-suv-low-poly-model-2866efdfa943484391ef8313768e074d">Generic SUV</a>, <a href="https://sketchfab.com/3d-models/07-generic-coupe-low-poly-model-22abe5284d4c4b55920b8462eb24a8c1">’07 Generic Coupe</a> and <a href="https://sketchfab.com/3d-models/modern-hatchback-low-poly-model-055ff8a21b8d4d279debca089e2fafcd">Modern Hatchback</a>. All nine are used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> and were changed: repainted, simplified, and the red car gained a wing, light bar, exhausts and a new plate.</p>
+  <p>Building fronts: <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>. Sky and street props: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>. Both CC0.</p>
+  <p>Fonts: Geist and Instrument Serif. Signs in the city use Inter. Music and sound were made for this game.</p>
+  <form method="dialog"><button class="alt">Close</button></form></dialog>
+<div id="oops" class="panel" hidden><h2>This one needs a newer <em>browser.</em></h2><p class="sub">Grey Box draws a whole city live, which needs WebGL 2. Try the latest Chrome, Safari, Edge or Firefox.</p><a class="cta" href="/"><span>Back to the site</span></a></div>
+<noscript><p style="position:fixed;inset:40% 24px auto;color:#fff;font:18px system-ui;text-align:center">Grey Box is a game, so it needs JavaScript.</p></noscript>
+<script type="module" src="game.js?v=167f4c8a28"></script>
+</body>
+</html>
