@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<title>Five parts, one drift: build a video game frame, then drive it | Hitesh Dua</title>
+<meta name="description" content="A free browser drifting game. Your car starts as 472 triangles. Slide to earn the five parts of a rendered frame: triangles, materials, light, textures, reflections. Then drive the finished thing.">
+<link rel="canonical" href="https://hiteshdua.com/games/drift/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="theme-color" content="#080a16">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="car.bin?v=56240291c6" as="fetch" crossorigin>
+<link rel="stylesheet" href="game.css?v=56240291c6">
+<link rel="modulepreload" href="game.js?v=56240291c6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Five parts, one drift">
+<meta property="og:description" content="Your car starts as 472 triangles. Slide to earn the five parts of a rendered frame, then drive the finished thing. Free, in the browser.">
+<meta property="og:url" content="https://hiteshdua.com/games/drift/">
+<meta property="og:image" content="https://hiteshdua.com/games/drift/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red car drifting at night through snow and string lights, half finished picture, half white wireframe">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Five parts, one drift","url":"https://hiteshdua.com/games/drift/","image":"https://hiteshdua.com/games/drift/og.jpg","description":"A free browser drifting game that shows how a video game frame is drawn. The player builds the picture from five parts (triangles, materials, light, textures, reflections) and then drives it.","genre":["Racing","Educational"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-s="boot">
+<canvas id="cv" role="img" aria-label="The game: a red car drifting through a snowy park at night, under trees wound in string lights"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<header id="top">
+  <a class="home" href="/" aria-label="Back to hiteshdua.com">Hitesh Dua</a>
+  <div class="tools">
+    <button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path class="w" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <button id="pz" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<section id="hud" aria-hidden="true">
+  <div id="clock"><b>60</b><i><u></u></i></div>
+  <div id="score"><b>0</b><span id="mult">×1</span></div>
+  <canvas id="map"></canvas><canvas id="dial"></canvas>
+  <ol id="rail"></ol>
+  <svg id="ptr" viewBox="-20 -20 40 40"><path d="M13 0-9 13-3 0-9-13z"/></svg>
+  <div id="pops"></div>
+  <div id="steer"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+</section>
+
+<div id="say" role="status"></div>
+<div id="count" aria-hidden="true"><b></b><span></span></div>
+<div id="mat" aria-hidden="true"><b></b><div><span>metal</span><i><u></u></i><em></em><span>roughness</span><i><u></u></i><em></em></div></div>
+<div id="hint" role="status"></div>
+
+<section id="menu" aria-label="Tuning menu" hidden>
+  <div id="ring" aria-hidden="true"><svg viewBox="-100 -100 200 200"></svg><div id="wheels"></div></div>
+  <h2 id="mn"></h2><p id="ms"></p>
+  <label id="door" hidden><span>Your door says</span><input id="word" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></label>
+  <button id="fit" class="cta" type="button"><span>Install</span><kbd>Enter</kbd></button>
+</section>
+
+<main id="title" class="panel">
+  <p class="label">A game in five parts</p>
+  <h1>Five parts, <br>one <em>drift</em></h1>
+  <p class="sub">Your car starts as 472 triangles. Slide to earn the parts that turn it into this. Then drive it.</p>
+  <button id="play" class="cta" type="button" disabled><i></i><span>Loading</span></button>
+  <button id="skip" class="alt" type="button" hidden>Skip to the 60-second run</button>
+  <p class="foot"><span id="best"></span><button class="lnk" data-open="cred" type="button">Credits</button></p>
+</main>
+
+<section id="end" class="panel" hidden aria-live="polite">
+  <canvas id="flake" width="900" height="900" role="img" aria-label="A snowflake made from your tyre tracks"></canvas>
+  <p class="label" id="el"></p>
+  <h2><b id="es">0</b></h2>
+  <p class="sub" id="et"></p>
+  <dl><div><dt>Best</dt><dd id="r1"></dd></div><div><dt>Arches</dt><dd id="r2"></dd></div><div><dt>Longest slide</dt><dd id="r3"></dd></div><div><dt>Frames drawn</dt><dd id="r4"></dd></div></dl>
+  <button id="share" class="cta" type="button"><span>Share my snowflake</span></button>
+  <div class="two"><button id="again" class="alt" type="button">Drive again</button><button id="togar" class="alt" type="button">Garage</button></div>
+  <p class="foot"><a href="https://www.instagram.com/pragmaticcoder.ai/" target="_blank" rel="noopener">More from @pragmaticcoder.ai</a><button class="lnk" data-open="cred" type="button">Credits</button></p>
+</section>
+
+<section id="gar" hidden aria-label="Garage">
+  <div class="row"><b>Parts</b><div id="gp" class="chips"></div></div>
+  <div class="row"><b>Paint</b><div id="gc" class="dots"></div></div>
+  <div class="row"><b>Wheels</b><div id="gr" class="dots"></div></div>
+  <div class="row"><b>Door</b><input id="gw" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Words on the door"></div>
+  <button id="gd" class="cta" type="button"><span>Drive</span></button>
+</section>
+
+<section id="pause" class="panel" hidden><p class="label">Paused</p><button id="resume" class="cta" type="button"><span>Keep sliding</span></button><div class="two"><button id="restart" class="alt" type="button">Start over</button><a class="alt" href="/">Leave</a></div>
+  <p class="how keys"><kbd>←</kbd><kbd>→</kbd> slide <kbd>Space</kbd> handbrake <kbd>↓</kbd> brake <kbd>M</kbd> sound</p><p class="how touch">Hold left or right to slide. A second finger is the handbrake.</p></section>
+
+<dialog id="cred"><h3>Credits</h3>
+  <p>A game by <a href="/about">Hitesh Dua</a>, made from his reel about how a game engine draws one frame.</p>
+  <p>The car is <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group (DGG), from a public domain model by Unity Fan, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. It was changed: repainted, simplified, and given a wing, a splitter, wide wheels and new lettering.</p>
+  <p>The park, the snow, the music and every sound are made by code when the page opens. Claude wrote that code. Your browser calculates every frame, so none of this is AI video, which is what the door means.</p>
+  <p>Fonts: Archivo, Geist and Instrument Serif, all under the SIL Open Font License. Mesh compression: meshoptimizer by Arseny Kapoulkine, MIT License.</p>
+  <form method="dialog"><button class="alt">Close</button></form></dialog>
+<div id="oops" class="panel" hidden><h2>This one needs a newer <em>browser.</em></h2><p class="sub">The whole park is drawn live, which needs WebGL 2. Try the latest Chrome, Safari, Edge or Firefox.</p><a class="cta" href="/"><span>Back to the site</span></a></div>
+<noscript><p style="position:fixed;inset:40% 24px auto;color:#fff;font:18px system-ui;text-align:center">This is a game, so it needs JavaScript.</p></noscript>
+<script type="module" src="game.js?v=56240291c6"></script>
+</body>
+</html>

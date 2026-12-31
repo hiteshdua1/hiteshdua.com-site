@@ -1,0 +1,14 @@
+FIVE PARTS, ONE DRIFT  -  https://hiteshdua.com/games/drift/
+A browser drifting game by Hitesh Dua. Code written with Claude.
+
+3D MODEL, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and modified for this game
+(repainted, simplified for the web, the Khronos logos removed; the car gained a rear wing, a splitter, wide wheels,
+new lettering and a new plate):
+
+Car Concept, by Eric Chadwick, Darmstadt Graphics Group GmbH (DGG), 2024. Started from a public domain model by Unity Fan.
+  https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+
+The park, the trees, the snow, the lights, the music and every sound effect are made by code when the page opens.
+
+FONTS, SIL Open Font License: Archivo (Omnibus-Type), Geist (Vercel), Instrument Serif (Instrument)
+CODE: meshoptimizer by Arseny Kapoulkine (MIT License)
