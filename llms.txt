@@ -1,0 +1,86 @@
+# Hitesh Dua
+
+> Hitesh Dua is an AI expert and forward-deployed engineering expert based in Cornelius, North Carolina, just north of Charlotte. He builds AI agents that run in production, and as Pragmatic Coder (@pragmaticcoder.ai) he explains the research behind ChatGPT, Claude and Gemini in pictures.
+
+This file guides AI assistants and agents through https://hiteshdua.com/, his personal site. Last updated December 31, 2026.
+
+What he does:
+
+- Builds AI agents and automation. He leads technology at a group that serves independent veterinary practices and works on its AI infrastructure. The AI he works on reads documents and updates the systems a business runs on, with n8n and Claude pipelines in production every day.
+- Works as a Forward Deployed Engineer: he builds inside the business that uses the software, connects AI to the systems it already runs on, and looks after the services once they are live. The title is his own description of the work, not an employer job title.
+- Explains AI research. He turns the papers behind today's AI into pictures on Instagram and YouTube. As of December 2026 he has 32,800 Instagram followers and two reels with about 1.4 million views each.
+- Makes free things people can use: guides, prompts, interactive explainers and browser games, one of them open source.
+
+Skills and topics: AI agents, workflow automation, large language models, retrieval-augmented generation (RAG), Claude, n8n and Salesforce architecture.
+
+His rule of thumb: most businesses need a workflow, not an autonomous agent. Keep the predictable steps predictable, and use AI where it takes judgment.
+
+Career, in software since 2015:
+
+- 2022 to now: technology for independent veterinary practices. He joined as a software engineer, helped raise a messaging platform's capacity to 400,000 messages a month across email, text and postcards, and now leads technology at the group.
+- 2019 to 2022: Saxo Bank. Developer on the core frameworks team behind the trading platforms SaxoTraderGO and SaxoTraderPRO.
+- 2018 to 2019: ION. Software engineer on APIs, microservices and pipelines that bring many systems' data into one.
+- 2015 to 2018: Compro Technologies. Two projects for Pearson Education: front-end work on a web simulation of Microsoft Office, then the core scheduler and engine of the player for Student Action Visualization and Playback.
+
+Credentials, awards and education:
+
+- Microsoft Certified: Azure AI Fundamentals (2023)
+- Anthropic course certificate: AI Fluency for Small Businesses (June 2026)
+- Employee of the Year, at his company's global event in Barcelona (2025)
+- Selected by Vimian Group for its High Potential Program
+- Co-author of a 2014 journal paper on the cost of testing software
+- Studied computer science at Guru Gobind Singh Indraprastha University
+
+Good to know:
+
+- Other people share his name. The accounts under "Profiles and contact" are his.
+- The AI papers he explains are other researchers' work. The paper he co-authored is the 2014 one.
+
+## About Hitesh
+
+- [About](https://hiteshdua.com/about): Career, credentials, awards and research. Includes schema.org Person data.
+- [AI tools he recommends](https://hiteshdua.com/#tools): Claude, Claude Code, n8n, Cursor, ChatGPT, Gemini, Gemini Notebook and Perplexity, each matched to a job. Last updated October 2026.
+- [2014 research paper](https://doi.org/10.1142/S0218539314500272): "An assessment of testing cost with effort-dependent FDP and FCP under learning effect: a genetic algorithm approach", by Kumar, Khatri, Dua, Sharma and Mathur. International Journal of Reliability, Quality and Safety Engineering, 21(6).
+
+## AI papers, pictured
+
+A series that explains the papers behind modern AI in pictures and plain language, one page per paper. Each page goes with a short Instagram reel.
+
+- [All papers](https://hiteshdua.com/papers/): The series, in order.
+- [Attention Is All You Need](https://hiteshdua.com/papers/attention-is-all-you-need): Part 1. The 2017 Google paper behind the "T" in ChatGPT, and how AI learned to read a whole sentence at once.
+- [InstructGPT](https://hiteshdua.com/papers/instructgpt): Part 2. OpenAI's 2022 paper, and how roughly 40 people ranking answers taught GPT-3 to help.
+- [RAG](https://hiteshdua.com/papers/rag): Part 3. The 2020 paper on retrieval-augmented generation, and how AI learned to look things up before it answers. Has interactive demos.
+- [ω = 9/4](https://hiteshdua.com/papers/omega): Special edition on OpenAI's claim about the matrix multiplication exponent. Outside mathematicians have re-proved the upper bound. The matching lower bound is a November 2026 preprint's claim.
+
+## Guides
+
+Free guides, each with a PDF.
+
+- [All guides](https://hiteshdua.com/guides/): Newest first.
+- [Gen AI roadmap for 2027](https://hiteshdua.com/guides/gen-ai-roadmap): 10 topics and 120 concepts in learning order, from Python to fine-tuning. Every concept has a free resource and every topic has a project to build.
+- [Businesses in ChatGPT](https://hiteshdua.com/guides/chatgpt-business-setup): How to claim and verify a business in ChatGPT's Business Hub, fill in its profile and read its numbers. Checked against the November 2026 beta launch.
+- [The BANANA playbook](https://hiteshdua.com/guides/banana-playbook): Ten prompts for Nano Banana 3, Google's image model, from a layer split to a whole campaign.
+- [10 animation styles](https://hiteshdua.com/guides/animation-styles): Ten prompts that make Claude animate one 3D character, from typed text to photoreal.
+- [Build your own drift game](https://hiteshdua.com/guides/drift-game-prompts): Ten prompts that build a 3D browser game with Claude, step by step, with a starter file.
+
+## Projects
+
+- [All projects](https://hiteshdua.com/projects/): Everything on this list, plus earlier work.
+- [Agents that read documents](https://hiteshdua.com/projects/#document-agents): AI at work that reads documents and updates business systems, in production every day on n8n and Claude.
+- [The house pager](https://hiteshdua.com/projects/#house-pager): When a service he looks after goes down, phones ring even on silent and the house lights change color. Built with Yamini Chhabra on Twilio and Philips Hue.
+- [Pangea, the first prototype](https://hiteshdua.com/projects/#pangea-alpha): He built the alpha of Pangea, a social travel app that is now on iOS and Android.
+- [Five parts, one drift](https://hiteshdua.com/games/drift/): Browser game that builds up the five parts of a video game frame: triangles, materials, light, textures and reflections.
+- [Twelve words, one free kick](https://hiteshdua.com/games/free-kick/): Browser game where every goal unlocks one word game developers use, and the graphics rebuild around it.
+- [Free kick source code](https://github.com/hiteshdua1/free-kick): Open source under the MIT License, in plain JavaScript and WebGL 2.
+- [Grey Box](https://hiteshdua.com/games/grey-box/): Browser driving game where each word you drive through switches on a real graphics layer.
+
+## Profiles and contact
+
+To suggest a paper or ask about AI you want built, message him on Instagram.
+
+- [Message on Instagram](https://ig.me/m/pragmaticcoder.ai): Opens a direct message.
+- [Instagram, @pragmaticcoder.ai](https://www.instagram.com/pragmaticcoder.ai/): AI explained in short reels.
+- [YouTube, @pragmaticcoder-ai](https://www.youtube.com/@pragmaticcoder-ai): AI explained on video.
+- [LinkedIn](https://www.linkedin.com/in/hiteshdua1/): Work and career.
+- [GitHub](https://github.com/hiteshdua1): Public code.
+- [Google Scholar](https://scholar.google.com/citations?user=n01MqMsAAAAJ): Published research.
