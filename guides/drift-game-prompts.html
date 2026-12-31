@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 prompts to build a 3D drift game with Claude | Hitesh Dua</title>
+<meta name="description" content="Ten prompts to copy that build a 3D drift game in the browser: a car that slides, then triangles, materials, light, textures, reflections, scoring and sound.">
+<link rel="canonical" href="https://hiteshdua.com/guides/drift-game-prompts">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Build your own drift game: 10 prompts">
+<meta property="og:description" content="Ten prompts to copy that build a 3D drift game in the browser: a car that slides, then triangles, materials, light, textures, reflections, scoring and sound.">
+<meta property="og:url" content="https://hiteshdua.com/guides/drift-game-prompts">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-drift-game-prompts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One red car cut into six strips, from white wireframe to the finished night scene, with the words Build your own drift game">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 14ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(44px, 7vw, 64px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+
+/* contents */
+.gd-toc { padding: 18px 20px 20px; }
+.gd-toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; margin: 10px 0 0; counter-reset: gd; padding-left: 0; list-style: none; }
+.gd-toc li { counter-increment: gd; font-size: 14.5px; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); margin-right: 10px; font: 400 11.5px/1 var(--hd-mono); color: var(--hd-faint); }
+.gd-toc a { text-decoration-color: transparent; }
+
+/* tables */
+.gd-table { margin: 18px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gd-table table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.gd-table th, .gd-table td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.gd-table thead th { font: 400 11.5px/1.4 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-table tbody tr { border-top: 1px solid var(--hd-line); }
+.gd-table tbody th { width: 28%; font-weight: 500; color: var(--hd-ink); }
+.gd-table td { font-size: 14.5px; }
+
+/* one prompt */
+.gd-body .gd-num { margin: clamp(48px, 7.5vw, 72px) 0 0; font: 400 12px/1 var(--hd-mono); letter-spacing: 0.08em; color: var(--hd-faint); }
+.gd-body .gd-num + h2 { margin-top: 8px; }
+.gd-meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; margin: 6px 0 !important; }
+.gd-meta span { font: 400 11.5px/2.15 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-prompt { margin: 16px 0 14px; padding: 14px 18px 18px; }
+.gd-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-prompt-top .hd-label { margin: 0; }
+.gd-copy { appearance: none; border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: var(--hd-surface);
+  box-shadow: var(--hd-card); font: 500 12.5px/1 var(--hd-mono); color: var(--hd-ink); }
+@media (hover: hover) { .gd-copy:hover { background: var(--hd-ring); } }
+.gd-copy.is-done { color: var(--hd-muted); }
+.gd-body .gd-prompt-text { margin: 12px 0 0; font: 400 14px/1.7 var(--hd-mono); color: var(--hd-ink); white-space: pre-wrap; word-break: break-word; }
+.gd-fill { padding: 1px 4px; border-radius: 5px; background: var(--hd-ring); color: var(--hd-ink); }
+.gd-body .gd-then { margin: -2px 0 10px; }
+.gd-tip { padding-left: 14px; border-left: 2px solid var(--hd-line); }
+
+/* this table fits a phone without scrolling */
+.gd-table.is-fit table { min-width: 0; }
+.gd-table.is-fit tbody th { width: 34%; }
+@media (max-width: 520px) { .gd-table.is-fit th, .gd-table.is-fit td { padding: 11px 12px; } }
+
+/* only the prompts are numbered */
+.gd-toc li.is-plain { counter-increment: none; }
+.gd-toc li.is-plain::before { content: "–"; display: inline-block; width: 1.2em; }
+
+/* pictures */
+.gd-pic { margin: 18px 0 16px; }
+.gd-pic img { display: block; width: 100%; height: auto; border-radius: 14px; background: #0b1230; }
+
+/* sources and the closing card */
+.gd-src li, .gd-src p { font-size: 14px; }
+.gd-end { margin-top: clamp(44px, 7vw, 64px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .gd .hd-actions, .gd-toc, .gd-end, .gd-copy { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 22px; font-size: 19px; break-after: avoid; }
+  .gd-body .gd-num { margin-top: 24px; font-size: 10px; break-after: avoid; }
+  .gd-body section[aria-labelledby^="p"], .gd-body section[aria-labelledby="bonus"] { break-inside: avoid; }
+  .gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 11.5px; line-height: 1.55; }
+  .gd-meta span { font-size: 9.5px; line-height: 1.9; }
+  .gd-prompt { break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; padding: 10px 12px 12px; }
+  .gd-body .gd-prompt-text { font-size: 10.5px; line-height: 1.55; }
+  .gd-fill { background: #0000000d; }
+  .gd-pic { margin: 10px 0; break-inside: avoid; }
+  .gd-body p:has(+ .gd-table) { break-after: avoid; }
+  .gd-pic img { width: 74%; border-radius: 8px; }
+  .gd-table { overflow: visible; break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; }
+  .gd-table table { min-width: 0; }
+  .gd-table th, .gd-table td { padding: 7px 10px; }
+  .gd-table td { font-size: 11px; }
+  .gd-src li, .gd-src p { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-src a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/guides/drift-game-prompts#article","headline":"Build your own drift game: 10 prompts","description":"Ten prompts to copy that build a 3D drift game in the browser: a car that slides, then triangles, materials, light, textures, reflections, scoring and sound.","url":"https://hiteshdua.com/guides/drift-game-prompts","mainEntityOfPage":"https://hiteshdua.com/guides/drift-game-prompts","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","image":"https://hiteshdua.com/assets/og-drift-game-prompts.jpg","about":{"@type":"VideoGame","name":"Five parts, one drift","url":"https://hiteshdua.com/games/drift/"},"author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://hiteshdua.com/guides/"},{"@type":"ListItem","position":3,"name":"Build your own drift game","item":"https://hiteshdua.com/guides/drift-game-prompts"}]}]}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/guides/" aria-current="true">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · 10 prompts · Dec 31, 2026</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">Build your own <em>drift game</em></h1>
+    <p class="hd-sub" style="--i:2">Ten prompts that rebuild the game from the reel, step by step. Start with a car made of lines, add the five parts of a video game frame, and finish with a score, sound and a snowflake to share.</p>
+    <div class="hd-actions" style="--i:3"><a class="hd-btn is-primary" href="/games/drift/">Play the game first</a><a class="hd-btn" href="/assets/drift-game-prompts.pdf" download>Download the PDF</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/drift-game-prompts · by Hitesh Dua, @pragmaticcoder.ai · December 31, 2026</p>
+
+  <nav class="hd-card gd-toc" aria-label="On this page">
+    <p class="hd-label">On this page</p>
+    <ol>
+      <li class="is-plain"><a href="#how">How to use them</a></li>
+      <li><a href="#p01">A car you can slide</a></li>
+      <li><a href="#p02">Triangles</a></li>
+      <li><a href="#p03">Materials</a></li>
+      <li><a href="#p04">Light</a></li>
+      <li><a href="#p05">Textures</a></li>
+      <li><a href="#p06">Reflections</a></li>
+      <li><a href="#p07">The five switches</a></li>
+      <li><a href="#p08">The run</a></li>
+      <li><a href="#p09">The feel</a></li>
+      <li><a href="#p10">Phones, and the snowflake</a></li>
+      <li class="is-plain"><a href="#bonus">Bonus: make it yours</a></li>
+      <li class="is-plain"><a href="#fix">When it goes wrong</a></li>
+      <li class="is-plain"><a href="#checked">How these were checked</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to use them</h2>
+    <p>You describe the game, Claude writes the code, and you play the result. The prompts go in the same order as the reel: a car that slides, the five parts of a frame, then the game around it.</p>
+    <ol>
+      <li><strong>Paste prompt 01</strong> into a new chat with Claude.</li>
+      <li><strong>Play what you get.</strong> When it feels right, paste the next prompt into the same chat.</li>
+      <li><strong>Swap anything in <span class="gd-fill">[brackets]</span></strong> for your own idea.</li>
+      <li><strong>One prompt at a time.</strong> If something breaks, say what you see before you go on.</li>
+    </ol>
+    <p><strong>Want a head start?</strong> <a href="/guides/drift/starter.html" download="drift-starter.html">Download the starter</a>. It’s a small version of the game in one file, built from these same ten prompts. Attach it to a new chat and jump to <a href="#bonus">the bonus prompt</a>, or <a href="/guides/drift/starter.html">open it here</a> to try it.</p>
+  </section>
+
+  <section aria-labelledby="p01">
+    <p class="gd-num">01</p>
+    <h2 id="p01">A car you can slide</h2>
+    <p class="gd-meta"><span>In the reel</span>The blue grid, and a car made of nothing but lines.</p>
+    <p class="gd-meta"><span>You learn</span>A drift is an angle. The car points one way and moves another.</p>
+    <figure class="gd-pic"><img src="/guides/drift/0.webp" width="1200" height="675" alt="A wireframe car drifting across a dark blue grid, with wireframe trees behind it" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Build a browser game in one HTML file with three.js. No other files: make every shape, picture and sound in code.
+
+Start with the driving. A flat round field, 48 meters across, with a low fence around it and one tall <span class="gd-fill">[fir tree]</span> in the middle. One car, about 4.4 meters long, built from simple shapes.
+
+This is arcade drifting, not a simulator. Keep three numbers: how fast the car goes, which way it moves, and which way the nose points.
+- The car drives itself at about <span class="gd-fill">[50 km/h]</span>. I only steer left and right.
+- Steering sets the angle between the nose and the movement, up to 55 degrees. It swings out over about a quarter of a second, so the car can never spin around.
+- The car’s path turns toward the nose, faster when the angle is bigger.
+- A long slide costs some speed. Driving straight wins it back.
+- The fence and the tree steer the car away. They never stop it dead.
+- Run the physics in fixed steps of 1/120 second, separate from the drawing.
+
+Controls: arrow keys or A and D. On a phone, hold the left or right half of the screen.
+Camera: behind the car, facing the way it moves, not the way the nose points, so a slide shows the side of the car.
+
+Draw everything as light lines on a dark blue background for now. Show the speed and the slide angle.</p></div>
+    <p class="gd-tip"><strong>Before you go on:</strong> get the slide right. Describe the feeling, not the code: “the turn starts too late”, or “it feels like it’s on rails”.</p>
+  </section>
+  <section aria-labelledby="p02">
+    <p class="gd-num">02</p>
+    <h2 id="p02">Triangles</h2>
+    <p class="gd-meta"><span>In the reel</span>“Every curve is thousands of tiny flat ones.”</p>
+    <p class="gd-meta"><span>You learn</span>A smooth shape is a trick. Add enough flat triangles and you stop seeing them.</p>
+    <figure class="gd-pic"><img src="/guides/drift/1.webp" width="1200" height="675" alt="The same car, now smooth and solid in plain gray clay" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Keep the driving exactly as it is. Give the car a real shape: <span class="gd-fill">[a low, wide supercar with a big rear wing]</span>. Build the body as one smooth shell from cross-sections along its length, with a cabin, open wheel arches and <span class="gd-fill">[ten-spoke]</span> wheels.
+
+Build it three times, with about 1,500, 10,000 and 60,000 triangles. Keys 1, 2 and 3 switch between them, and the real triangle count shows on screen.
+
+Then go from lines to solid: light gray clay with soft shading, no colors yet. Plant <span class="gd-fill">[24 bare trees]</span> outside the fence, each grown from branching tubes, and give the ground small, uneven bumps, like trodden snow.</p></div>
+    <p class="gd-tip"><strong>Have a 3D model of your own?</strong> Attach the .glb file and say “use this car instead”.</p>
+  </section>
+  <section aria-labelledby="p03">
+    <p class="gd-num">03</p>
+    <h2 id="p03">Materials</h2>
+    <p class="gd-meta"><span>In the reel</span>“Same wheel, new numbers.” Rubber, gold, chrome.</p>
+    <p class="gd-meta"><span>You learn</span>Two numbers, metal and roughness, decide what a surface is made of.</p>
+    <figure class="gd-pic"><img src="/guides/drift/2.webp" width="1200" height="675" alt="The car in flat red paint and black trim, in even daylight" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Give every part a physical material. Use these numbers for metal and roughness:
+- Paint: <span class="gd-fill">[red, #B3121D]</span>, 0 and 0.35, with a clear coat on top
+- Tires: #111113, 0 and 0.92
+- Wheels: <span class="gd-fill">[chrome]</span>, 1 and 0.05
+- Glass: #0B0D12, 0 and 0.05
+- Black trim: #141416, 0 and 0.6
+- Snow: #EEF2F8, 0 and 0.85
+
+Light the scene with soft, even daylight, so the colors read.
+
+Add a small panel with two sliders, metal and roughness, that change the wheels while I drive, and three buttons: Rubber (0, 0.92), Gold (1, 0.34) and Chrome (1, 0.05).</p></div>
+    <p class="gd-tip"><strong>Chrome looks dull here, and that’s correct.</strong> It has nothing to reflect until prompt 06.</p>
+  </section>
+  <section aria-labelledby="p04">
+    <p class="gd-num">04</p>
+    <h2 id="p04">Light</h2>
+    <p class="gd-meta"><span>In the reel</span>“Can this spot see the lamp? No? Then it’s shadow.”</p>
+    <p class="gd-meta"><span>You learn</span>Every spot asks each lamp the same question. The answers add up to the picture.</p>
+    <figure class="gd-pic"><img src="/guides/drift/3.webp" width="1200" height="675" alt="Night has fallen: the car under string lights, with shadows and red light on the snow" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Turn day into night. Make the sky dark blue, with <span class="gd-fill">[a moon]</span>. Stand four street lamps around the field with <span class="gd-fill">[warm white]</span> light. Only the two lamps nearest the car cast shadows, so it stays fast. Add headlights, and red tail lights that color the snow behind the car.
+
+Wrap every tree in string lights: <span class="gd-fill">[100,000]</span> tiny <span class="gd-fill">[warm]</span> bulbs in total, drawn as one Points object with additive blending. They aren’t real lights. Paint their glow onto the ground once, when the page loads, as a light map.
+
+Use filmic tone mapping and a soft bloom. Check the brightness before you finish: the brightest snow, right under a lamp, should be light gray, never plain white, and the car’s paint should still show its color.</p></div>
+    <p class="gd-tip"><strong>If the snow still burns out,</strong> say “halve the lamps and the headlights, and raise the bloom threshold”. It’s the first thing that went wrong in the test build.</p>
+  </section>
+  <section aria-labelledby="p05">
+    <p class="gd-num">05</p>
+    <h2 id="p05">Textures</h2>
+    <p class="gd-meta"><span>In the reel</span>“The stickers are one flat picture, wrapped around the door.”</p>
+    <p class="gd-meta"><span>You learn</span>Detail is mostly flat pictures, folded over simple shapes.</p>
+    <figure class="gd-pic"><img src="/guides/drift/4.webp" width="1200" height="675" alt="The same night scene with NOT AI lettered along the car and tire tracks in the snow" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Now add flat pictures, each drawn in code:
+- Stickers: one picture for the whole side of the car, with the paint color and the words “<span class="gd-fill">[NOT AI]</span>” in big, heavy italics. Wrap it along both sides, so the words read correctly from the left and from the right.
+- Snow: a normal map with fine grain, so the light catches it.
+- Tire tracks: one 2048 x 2048 render target that covers the whole field. Each frame, draw only the newest bit of each wheel’s path into it, as a soft dark stripe with a tread pattern. The snow uses it to darken. Tracks stay for the whole round.</p></div>
+    <p class="gd-tip"><strong>Why “only the newest bit”?</strong> The usual mistake is to send the whole track picture to the graphics chip every frame, which makes phones stutter.</p>
+  </section>
+  <section aria-labelledby="p06">
+    <p class="gd-num">06</p>
+    <h2 id="p06">Reflections</h2>
+    <p class="gd-meta"><span>In the reel</span>“Bounce a ray off the paint. Draw what it hits.”</p>
+    <p class="gd-meta"><span>You learn</span>Shiny things have no look of their own. They show you what’s around them.</p>
+    <figure class="gd-pic"><img src="/guides/drift/5.webp" width="1200" height="675" alt="The finished picture: string lights reflected in the red paint and the chrome wheels" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Make the car reflect the real scene. When everything has loaded, hide the car and photograph the park in all six directions with a CubeCamera, from a spot on the field about one meter up. Use that picture as the environment map for the paint, the glass and the wheels, blurred by roughness with PMREMGenerator, so chrome stays sharp and rubber stays dull.
+
+The paint gets two reflections: a sharp one from the clear coat, and a soft one from the color under it. Edges reflect more than surfaces that face the camera. I should see the string lights slide over the car as it turns.</p></div>
+    <p class="gd-tip"><strong>It’s one photo, taken once.</strong> That’s why reflections cost so little while you play.</p>
+  </section>
+  <section aria-labelledby="p07">
+    <p class="gd-num">07</p>
+    <h2 id="p07">The five switches</h2>
+    <p class="gd-meta"><span>In the reel</span>The car gets stripped, then put back together one part at a time.</p>
+    <p class="gd-meta"><span>You learn</span>This is the part that teaches. You see exactly what each idea adds.</p>
+    <figure class="gd-pic"><img src="/guides/drift/ring.webp" width="1200" height="675" alt="A glowing ring spreading out from the car: night and string lights inside it, plain daylight outside" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add five buttons along the bottom: Triangles, Materials, Light, Textures, Reflections. They build the picture up in that order. With none on, I see the lines from the start. Then gray clay, then colors in flat daylight, then the night with its shadows and string lights, then stickers and tire tracks, then reflections.
+
+When I press one, don’t change the whole screen at once. Draw the old look and the new look, and mix them by distance from the car, so the new one spreads outward as a glowing ring. Drop the game to a quarter speed while it starts to spread.</p></div>
+    <p class="gd-tip"><strong>Teaching something else?</strong> Swap the five names for the parts of your own subject. The ring works for anything that builds up in layers.</p>
+  </section>
+  <section aria-labelledby="p08">
+    <p class="gd-num">08</p>
+    <h2 id="p08">The run</h2>
+    <p class="gd-meta"><span>In the reel</span>Sixty seconds, arches of light, a multiplier that climbs to eight.</p>
+    <p class="gd-meta"><span>You learn</span>A goal, a clock and a risk turn a toy into a game.</p>
+    <figure class="gd-pic"><img src="/guides/drift/run.webp" width="1200" height="675" alt="The car sliding past a burst arch of lights, with 100,111 points, times eight, and three seconds left" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Make it a game. A round lasts 60 seconds, after a 3, 2, 1, Go.
+- An arch made of white lights stands on the field. When I drive through it, from either side, it bursts, and the next one rises 12 to 20 meters away, never behind the tree. If I miss one for 12 seconds, move it.
+- An arch is worth 100 points, plus 10 for every degree the car is sideways.
+- Each arch taken at more than 15 degrees adds 1 to a multiplier, up to x8. A hard hit on the fence resets it to x1.
+- Show the time, the score, the multiplier, and an arrow by the car that points to the next arch.
+
+At the end, show the score big, with a title from “<span class="gd-fill">[Parked]</span>” at the bottom to “<span class="gd-fill">[Not human]</span>” at the top. Save the best score on this device, and add a Drive again button.</p></div>
+    <p class="gd-tip"><strong>Too easy, or too hard?</strong> Change one number at a time: the width of the arch, the distance to the next one, or the length of the round.</p>
+  </section>
+  <section aria-labelledby="p09">
+    <p class="gd-num">09</p>
+    <h2 id="p09">The feel</h2>
+    <p class="gd-meta"><span>In the reel</span>The engine, the powder and the camera that leans into the slide.</p>
+    <p class="gd-meta"><span>You learn</span>The driving doesn’t change here. Only what you see and hear does, and it feels twice as fast.</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Make it feel fast, without touching the driving.
+- Camera: follow with a slight delay, widen the view with speed, lean about 2 degrees into turns, and shake a little on a hit.
+- Snow: the rear tires throw up powder, more as the slide grows. Flakes fall past the camera and stretch with speed.
+- Sound, all made live with the Web Audio API: an engine whose pitch follows the speed and rises in a slide, hissing snow, a chime for each arch that climbs with the multiplier, and a quiet beat underneath. Start it on the first tap, and add a mute button.</p></div>
+    <p class="gd-tip"><strong>Turn things down one by one</strong> if it gets messy. Powder that hides the car is the usual culprit.</p>
+  </section>
+  <section aria-labelledby="p10">
+    <p class="gd-num">10</p>
+    <h2 id="p10">Phones, and the snowflake</h2>
+    <p class="gd-meta"><span>In the reel</span>The end screen: your own tire tracks, folded into a snowflake.</p>
+    <p class="gd-meta"><span>You learn</span>People share a picture of what they did, not a link to what you made.</p>
+    <figure class="gd-pic"><img src="/guides/drift/end.webp" width="1200" height="675" alt="The end screen: 106,843 points, the title Not human, Not AI either, and a white snowflake made of tire tracks" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Get it ready to share.
+- Phones: cap the pixel ratio at 2. If the game runs below 50 frames a second for a full second, lower the resolution in small steps until it’s smooth. Stop when the tab is hidden, and keep the buttons clear of the notch.
+- Snowflake: when the round ends, take one 30-degree slice of the tire tracks, mirror it, and repeat it 12 times around a circle, so the tracks become a six-pointed snowflake. Unfold it above the score.
+- Share: put the snowflake, the score and <span class="gd-fill">[my website]</span> on a 1080 x 1350 picture. Open the phone’s share sheet when there is one, and save the picture when there isn’t.</p></div>
+    <p class="gd-tip"><strong>Try it on a real phone</strong> before you post the link, with the sound on.</p>
+  </section>
+
+  <section aria-labelledby="bonus">
+    <p class="gd-num">Bonus</p>
+    <h2 id="bonus">Make it yours</h2>
+    <p class="gd-meta"><span>Use it when</span>All ten work, or you started from the starter file.</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Keep the driving, the five parts and the scoring. Change the world: <span class="gd-fill">[a rooftop car park in the rain, neon signs, a yellow taxi]</span>. Change the ground, the sky, the trees, the arches, the tracks and the sounds to match. Keep the frame rate where it is, and list what you changed.</p></div>
+    <p class="gd-tip"><strong>Change the world, not the rules.</strong> A new place on top of driving that already feels good beats ten new features.</p>
+  </section>
+
+  <section aria-labelledby="fix">
+    <h2 id="fix">When it goes wrong</h2>
+    <p>It will, at least once. Say what you see, and paste the line that fits.</p>
+    <div class="hd-card gd-table is-fit"><table>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to paste</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The snow is plain white</th><td>Halve the lamps and the headlights, and raise the bloom threshold, until the snow under a lamp is light gray.</td></tr>
+        <tr><th scope="row">It’s slow</th><td>Show the frame time on screen. List the five slowest things in the scene, fix the worst one, and tell me the new number.</td></tr>
+        <tr><th scope="row">The car feels like it’s on rails</th><td>Let the nose swing out further before the car’s path starts to follow it.</td></tr>
+        <tr><th scope="row">The words on one side are backwards</th><td>The sticker is mirrored on one side. Flip the picture on that side only.</td></tr>
+        <tr><th scope="row">The page is blank</th><td>The page is blank. The browser’s error message says: <span class="gd-fill">[paste it here]</span>. Fix the cause, then tell me what you checked.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="gd-src" aria-labelledby="checked">
+    <h2 id="checked">How these were checked</h2>
+    <p>On December 31, 2026, Claude followed these ten prompts in order and built the small version below. What went wrong along the way is now written into the prompts. A test script then drove the result through a full 60-second round in Chrome on a computer. That build is the starter file. It hasn’t been tried on every phone, and yours will look different: the same prompt never gives the same code twice.</p>
+    <figure class="gd-pic"><img src="/guides/drift/starter.webp" width="1200" height="675" alt="The small test version: a boxier red car with NOT AI on the door, drifting past trees wrapped in string lights" loading="lazy" decoding="async"></figure>
+    <p>The other pictures are from the full game, <a href="https://hiteshdua.com/games/drift/">Five parts, one drift</a>, which took many more rounds than ten prompts. Its car is <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, Darmstadt Graphics Group (DGG), from a public domain model by Unity Fan, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and changed. The starter’s car is made by its own code.</p>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">These prompts go with the drift reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Built something with them? Send it over. I’d like to drive it.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  document.querySelectorAll('.gd-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.closest('.gd-prompt').querySelector('.gd-prompt-text').innerText;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(b.closest('.gd-prompt').querySelector('.gd-prompt-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    });
+  });
+})();
+</script>
+</main>
+<aside class="hd-chrome hd-wrap hd-series" aria-label="More from Hitesh Dua">
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
+  </section>
+  <nav class="hd-pager" aria-label="More guides">
+    <a href="/games/drift/"><span class="hd-label">Game</span><b>Five parts, one drift</b></a>
+    <a href="/guides/banana-playbook"><span class="hd-label">Guide</span><b>The BANANA playbook</b></a>
+  </nav>
+</aside>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
