@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 animation styles with Claude: the prompts | Hitesh Dua</title>
+<meta name="description" content="Ten prompts to animate one 3D character with Claude: text, pixel art, blueprint, ink wash, comic, paper cut, stained glass, anime, claymation, photoreal.">
+<link rel="canonical" href="https://hiteshdua.com/guides/animation-styles">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="10 animation styles, 10 prompts">
+<meta property="og:description" content="Ten prompts to animate one 3D character with Claude: text, pixel art, blueprint, ink wash, comic, paper cut, stained glass, anime, claymation, photoreal.">
+<meta property="og:url" content="https://hiteshdua.com/guides/animation-styles">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-animation-styles.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="10 animation styles, 10 prompts">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 16ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(44px, 7vw, 64px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+
+/* the ten, as in the reel: a small picture and a name */
+.gd-p { display: none; }
+.gd-hero { margin: 0 0 14px; border-radius: 14px; overflow: hidden; box-shadow: var(--hd-card); background: #08090a; }
+.gd-hero img { display: block; width: 100%; height: auto; }
+.gd-body .hd-label { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--hd-muted); }
+.gd-ten { padding: 18px 20px 18px; }
+.gd-ten ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 8px 14px; margin: 12px 0 0; padding: 0; list-style: none; }
+.gd-ten li a { display: flex; align-items: center; gap: 12px; min-height: 44px; border-radius: 9px; overflow: hidden; background: var(--hd-ring);
+  font-size: 15px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; }
+.gd-ten li img { flex: none; display: block; width: 62px; height: 44px; object-fit: cover; }
+@media (hover: hover) { .gd-ten li a:hover { box-shadow: inset 0 0 0 1px var(--hd-faint); } }
+.gd-body .gd-also { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-size: 14px; }
+@media (max-width: 420px) { .gd-ten { padding: 14px 12px; } .gd-ten ol { gap: 6px 8px; } .gd-ten li a { gap: 9px; font-size: 14px; } .gd-ten li img { width: 50px; } }
+
+/* a clip of the style */
+.gd-shot { position: relative; margin: 14px 0 12px; border-radius: 14px; overflow: hidden; background: #08090a; box-shadow: var(--hd-card); cursor: pointer; aspect-ratio: 720 / 616; }
+.gd-shot video, .gd-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gd-pause { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(8, 9, 10, 0.62); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.gd-pause .g, .gd-shot.is-off .gd-pause .p { display: none; }
+.gd-shot.is-off .gd-pause .g { display: block; }
+
+/* one prompt */
+.gd-body .gd-num { margin: clamp(48px, 7.5vw, 72px) 0 0; font: 400 12px/1 var(--hd-mono); letter-spacing: 0.08em; color: var(--hd-faint); }
+.gd-body .gd-num + h2 { margin-top: 8px; }
+.gd-meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; margin: 6px 0 !important; }
+.gd-meta span { font: 400 11.5px/2.15 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-prompt { margin: 16px 0 14px; padding: 14px 18px 18px; }
+.gd-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-prompt-top .hd-label { margin: 0; }
+.gd-copy { appearance: none; border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: var(--hd-surface);
+  box-shadow: var(--hd-card); font: 500 12.5px/1 var(--hd-mono); color: var(--hd-ink); }
+@media (hover: hover) { .gd-copy:hover { background: var(--hd-ring); } }
+.gd-copy.is-done { color: var(--hd-muted); }
+.gd-btns { display: flex; gap: 8px; margin-right: -4px; }
+.gd-copy.is-main { background: var(--hd-ink); color: var(--hd-canvas); box-shadow: none; }
+@media (hover: hover) { .gd-copy.is-main:hover { background: var(--hd-ink-2); } }
+.gd-copy.is-main.is-done { color: var(--hd-canvas); }
+.gd-body .gd-prompt-text { margin: 12px 0 0; font: 400 14px/1.7 var(--hd-mono); color: var(--hd-ink); white-space: pre-wrap; word-break: break-word; }
+
+/* credits and the closing card */
+.gd-src li, .gd-src p { font-size: 14px; }
+.gd-end { margin-top: clamp(44px, 7vw, 64px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .gd .hd-actions, .gd-ten, .gd-end, .gd-copy, .gd-pause { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 22px; font-size: 19px; break-after: avoid; }
+  .gd-body .gd-num { margin-top: 18px; font-size: 10px; break-after: avoid; }
+  .gd-body section { break-inside: avoid; display: flow-root; }
+  .gd-s { display: none !important; }
+  .gd-p { display: inline; }
+  .gd-hero { width: 5in; margin: 10px 0 0; border-radius: 8px; box-shadow: none; }
+  .gd-shot { float: left; width: 2.1in; margin: 6px 16px 2px 0; border-radius: 8px; box-shadow: none; }
+  .gd-shot + .gd-prompt { overflow: hidden; margin: 6px 0; }
+  .gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 11.5px; line-height: 1.55; }
+  .gd-meta span { font-size: 9.5px; line-height: 1.9; }
+  .gd-prompt { break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; padding: 10px 12px 12px; }
+  .gd-body .gd-prompt-text { font-size: 10.5px; line-height: 1.55; }
+    .gd-src li, .gd-src p { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-src a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/guides/animation-styles#article","headline":"10 animation styles, 10 prompts","description":"Ten prompts to animate one 3D character with Claude: text, pixel art, blueprint, ink wash, comic, paper cut, stained glass, anime, claymation, photoreal.","url":"https://hiteshdua.com/guides/animation-styles","mainEntityOfPage":"https://hiteshdua.com/guides/animation-styles","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","image":"https://hiteshdua.com/assets/og-animation-styles.png","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://hiteshdua.com/guides/"},{"@type":"ListItem","position":3,"name":"10 animation styles","item":"https://hiteshdua.com/guides/animation-styles"}]}]}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/guides/" aria-current="true">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · 10 prompts · Updated Dec 31, 2026</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">10 animation <em>styles</em></h1>
+    <p class="hd-sub" style="--i:2">The prompts behind the T. rex reel. Give Claude one 3D character with a run cycle, paste a prompt, and get the same run in a new style.</p>
+    <div class="hd-actions" style="--i:3"><a class="hd-btn is-primary" href="/assets/animation-styles.pdf" download>Download the PDF</a><a class="hd-btn" href="https://claude.ai">Open Claude</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/animation-styles · by Hitesh Dua, @pragmaticcoder.ai · updated December 31, 2026</p>
+
+  <figure class="gd-hero"><img src="/assets/animation-styles/hero.webp" width="1080" height="720" alt="One roaring T. rex cut into ten strips, each strip in a different animation style"></figure>
+
+  <nav class="hd-card gd-ten" aria-label="On this page">
+    <p class="hd-label">The ten styles</p>
+    <ol>
+      <li><a href="#text"><img src="/assets/animation-styles/text-s.webp" width="84" height="60" alt="" loading="lazy">Text</a></li>
+      <li><a href="#pixel-art"><img src="/assets/animation-styles/pixel-art-s.webp" width="84" height="60" alt="" loading="lazy">Pixel art</a></li>
+      <li><a href="#blueprint"><img src="/assets/animation-styles/blueprint-s.webp" width="84" height="60" alt="" loading="lazy">Blueprint</a></li>
+      <li><a href="#ink-wash"><img src="/assets/animation-styles/ink-wash-s.webp" width="84" height="60" alt="" loading="lazy">Ink wash</a></li>
+      <li><a href="#comic"><img src="/assets/animation-styles/comic-s.webp" width="84" height="60" alt="" loading="lazy">Comic</a></li>
+      <li><a href="#paper-cut"><img src="/assets/animation-styles/paper-cut-s.webp" width="84" height="60" alt="" loading="lazy">Paper cut</a></li>
+      <li><a href="#stained-glass"><img src="/assets/animation-styles/stained-glass-s.webp" width="84" height="60" alt="" loading="lazy">Stained glass</a></li>
+      <li><a href="#anime"><img src="/assets/animation-styles/anime-s.webp" width="84" height="60" alt="" loading="lazy">Anime</a></li>
+      <li><a href="#claymation"><img src="/assets/animation-styles/claymation-s.webp" width="84" height="60" alt="" loading="lazy">Claymation</a></li>
+      <li><a href="#photoreal"><img src="/assets/animation-styles/photoreal-s.webp" width="84" height="60" alt="" loading="lazy">Photoreal</a></li>
+    </ol>
+    <p class="gd-also"><a href="#how">How to use it</a><a href="#base">Base prompt</a><a href="#join">Join them</a><a href="#you">Put yourself in it</a></p>
+  </nav>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to use it</h2>
+    <ol>
+      <li><strong>Get a 3D character with a run cycle,</strong> saved as a GLB file. Sketchfab has free ones: filter by Animated and by Creative Commons license, and credit the artist.</li>
+      <li><strong>Open Claude where it can run code.</strong> Claude Code works, and so does any Claude chat that can hand you back a video file.</li>
+      <li><strong>Attach the GLB and paste one prompt.</strong> <span class="gd-s">“Copy full prompt” gives you the base prompt and that style together.</span><span class="gd-p">Paste the base prompt, then one style right under it.</span></li>
+      <li><strong>Check the still first.</strong> The prompt asks for one frame before the video, because rendering is the slow part.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="base">
+    <h2 id="base">The base prompt</h2>
+    <p>This part stays the same in all ten, so the character moves the same way every time. <span class="gd-s">It’s already inside each “Copy full prompt” button.</span><span class="gd-p">Paste it first, then one style right under it.</span></p>
+    <div class="hd-card gd-prompt" id="base-prompt"><div class="gd-prompt-top"><p class="hd-label">Base prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Make a 3-second vertical video (1080x1920, 30 fps) of the attached 3D character running. Render everything in code.
+
+Timing: play the run so a foot lands every 0.5 seconds. Scroll the ground at exactly the speed that keeps the planted foot still.
+
+For every frame, first render these layers: base color, surface direction, depth, shadow, and each point’s position on the un-animated model. Use that last layer to place any pattern, so it sticks to the skin while the body moves.
+
+Then draw the final picture from those layers in the style below. Build a full background in the same style, and make something happen on every footstep.
+
+Show me one full-size still first. Render the video only after I approve it.
+
+STYLE:</p></div>
+  </section>
+
+  <section aria-labelledby="text">
+    <p class="gd-num">01</p>
+    <h2 id="text">Text</h2>
+    <p class="gd-meta"><span>In the reel</span>Every mark on her is a keyboard character. So is the road.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/text.mp4" poster="/assets/animation-styles/text.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex drawn in typed characters on black"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Draw every frame as monospaced text on a near-black terminal, 90 characters wide. Split each character cell into a 2 by 3 grid, measure the brightness of each part, and pick the keyboard character whose ink matches best. Cream text, with one orange accent for the eye and the footsteps. Scroll your own source code faintly in the background. On each step, send a ring of symbols across the ground.</p></div>
+  </section>
+
+  <section aria-labelledby="pixel-art">
+    <p class="gd-num">02</p>
+    <h2 id="pixel-art">Pixel art</h2>
+    <p class="gd-meta"><span>In the reel</span>A tiny palette, then dithering.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/pixel-art.mp4" poster="/assets/animation-styles/pixel-art.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex as 16-bit pixel art in a sunset jungle"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">16-bit pixel art. Render at 216x384 and scale up 5 times with no smoothing. Tiny palette: give each material its own five colors from dark to light. Use 4x4 ordered dithering only where two tones meet. Hard edges and a one-pixel dark outline. Hold each pose for two frames. Side view, a jungle that scrolls at several speeds, an erupting volcano, and a cutaway of soil with fossils below the ground.</p></div>
+  </section>
+
+  <section aria-labelledby="blueprint">
+    <p class="gd-num">03</p>
+    <h2 id="blueprint">Blueprint</h2>
+    <p class="gd-meta"><span>In the reel</span>Section lines sweep through her, then the dimensions.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/blueprint.mp4" poster="/assets/animation-styles/blueprint.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex as a white line drawing on blueprint paper, with labels"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">White line drawing on blue drafting paper with a fine grid. Do not draw mesh triangles. Draw the outline plus evenly spaced section lines along the body, like a ship plan. Show the rig (the animation skeleton) on top in orange. Add labels with leader lines that update live: jaw angle, stride length, speed. Keep the labels inside the frame and never let them overlap. Turn the camera slowly.</p></div>
+  </section>
+
+  <section aria-labelledby="ink-wash">
+    <p class="gd-num">04</p>
+    <h2 id="ink-wash">Ink wash</h2>
+    <p class="gd-meta"><span>In the reel</span>Dry brush, then wet edges.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/ink-wash.mp4" poster="/assets/animation-styles/ink-wash.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex in black ink on rice paper, under a red sun"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Black ink on rice paper. Soft wet edges in the shadows, dry brush streaks that run along the body where light hits, and an outline that swells and breaks like a real brush. Leave plenty of empty space. Misty mountains, one red sun, reeds passing by. Each step throws drops of ink.</p></div>
+  </section>
+
+  <section aria-labelledby="comic">
+    <p class="gd-num">05</p>
+    <h2 id="comic">Comic</h2>
+    <p class="gd-meta"><span>In the reel</span>Halftone dots, then heavy blacks.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/comic.mp4" poster="/assets/animation-styles/comic.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex as a printed comic, with orange rays and halftone dots"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Printed comic page. Flat colors, halftone dots in the mid shadows, heavy blacks in the deep shadows with hatching at the edge, thick uneven outlines. Add a small misprint: shift the color layer a few pixels off the black layer. Fill the frame with rays bursting out from behind the character, speed lines, and dotted ground in a second color. Each step kicks up chunks of ground.</p></div>
+  </section>
+
+  <section aria-labelledby="paper-cut">
+    <p class="gd-num">06</p>
+    <h2 id="paper-cut">Paper cut</h2>
+    <p class="gd-meta"><span>In the reel</span>Layered card, then soft shadows.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/paper-cut.mp4" poster="/assets/animation-styles/paper-cut.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex cut from layers of teal card"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Layered card, lit from above. Blur the lighting, then cut it into four flat tones. Each tone is its own sheet with cut edges and a soft shadow on the sheet below. Add paper fiber. Build the background from 8 to 10 sheets, light at the back and dark at the front. Every sheet shivers on each step, and the foot kicks up confetti.</p></div>
+  </section>
+
+  <section aria-labelledby="stained-glass">
+    <p class="gd-num">07</p>
+    <h2 id="stained-glass">Stained glass</h2>
+    <p class="gd-meta"><span>In the reel</span>Lead lines, then light from behind.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/stained-glass.mp4" poster="/assets/animation-styles/stained-glass.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex as a stained glass window"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Break the skin into irregular glass panes that stay fixed to the body as it moves. Dark lead lines of constant width between the panes. Jewel tones: green body, blue markings, amber belly, ruby mouth. Everything is lit from behind by a sunburst, with glow and light rays. Frame it in a stone arch with colored light on the floor.</p></div>
+  </section>
+
+  <section aria-labelledby="anime">
+    <p class="gd-num">08</p>
+    <h2 id="anime">Anime</h2>
+    <p class="gd-meta"><span>In the reel</span>Two-tone shading, then a painted sky.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/anime.mp4" poster="/assets/animation-styles/anime.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex as an anime character running across shallow water"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Two-tone shading with one hard shadow edge, a warm rim light, and thin dark purple outlines. Hold each pose for two frames. Painted sunset sky with one huge cumulus tower. The character runs across shallow water that mirrors the sky. Each step makes a crown-shaped splash drawn as flat shapes, plus rings on the water.</p></div>
+  </section>
+
+  <section aria-labelledby="claymation">
+    <p class="gd-num">09</p>
+    <h2 id="claymation">Claymation</h2>
+    <p class="gd-meta"><span>In the reel</span>Thumbprints, animated on twos.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/claymation.mp4" poster="/assets/animation-styles/claymation.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="The T. rex in green modeling clay on a tiny set"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Stop motion on a tiny set, path traced with Blender Cycles. Modeling clay with dents and thumbprints, shallow focus, soft studio light. Animate on twos: 12 poses a second. Change the clay surface slightly every other pose. Lumpy trees, a clay volcano, clouds hanging on wires, and crumbs that jump on each step.</p></div>
+  </section>
+
+  <section aria-labelledby="photoreal">
+    <p class="gd-num">10</p>
+    <h2 id="photoreal">Photoreal</h2>
+    <p class="gd-meta"><span>In the reel</span>Skin scales, then a low sun.</p>
+    <figure class="gd-shot"><video src="/assets/animation-styles/photoreal.mp4" poster="/assets/animation-styles/photoreal.webp" width="720" height="616" muted loop playsinline preload="none" aria-label="A photoreal T. rex running down a desert road toward the camera"></video><button class="gd-pause" type="button" aria-label="Pause the clip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="g" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Style</p><span class="gd-btns"><button class="gd-copy is-main" type="button" data-full>Copy full prompt</button><button class="gd-copy" type="button">Style only</button></span></div>
+<p class="gd-prompt-text">Path trace the character with Blender Cycles: fine skin scales, wet mouth and eyes, a little light scattering under the skin. Light it with a real outdoor HDRI photo and put the low sun behind it. Composite it onto a road that scrolls at running speed. Add a long shadow, dust on each step, motion blur on the legs, a blurred background, sun glow and film grain.</p></div>
+  </section>
+
+  <section aria-labelledby="join">
+    <p class="gd-num">Bonus</p>
+    <h2 id="join">Join them into one shot</h2>
+    <p>Made a few styles? Paste this in the same chat to run them together, with a ring that repaints the world on a footstep.</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Make one continuous video from these styles. Keep the camera path and the run identical in every style. When a foot lands, grow a ring from that foot across the whole frame in half a second: new style inside the ring, old style outside. Throw small pieces of the old style outward as it passes.</p></div>
+  </section>
+
+  <section aria-labelledby="you">
+    <p class="gd-num">Bonus</p>
+    <h2 id="you">Put yourself in the video</h2>
+    <p>Film yourself talking to the camera in good light. Attach the clip and paste this after the join prompt.</p>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Attached is a clip of me talking to the camera. Cut me out of the background on every frame, with clean edges around my hair.
+
+Track the points of my face, and separate my hair, skin, clothes and glasses. Use those parts to redraw me in each style, so I stay recognizable. Keep my real mouth movement and my own audio.
+
+Place me at the bottom left, in front of the scene. When the ring passes over me, redraw me in the new style at the same moment as the character. Never cover the character’s face or feet.
+
+Time the video to my voice: start each new style just before I say its name.</p></div>
+  </section>
+
+  <section class="gd-src" aria-labelledby="credits">
+    <h2 id="credits">Credits</h2>
+    <p>The T. rex is <a href="https://sketchfab.com/3d-models/tyrannosaurus-rex-20-512712b314404760a860389ebd0ce78a">Tyrannosaurus Rex 2.0</a> by artStevenz, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It was restyled ten ways for the reel. The sky in the photoreal shot is <a href="https://polyhaven.com/a/goegap_road">Goegap Road</a> from Poly Haven (public domain).</p>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">This guide goes with the T. rex reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Follow for one Claude trick a day.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  var text = function (box) { return box.querySelector('.gd-prompt-text').innerText.trim(); };
+  var base = document.getElementById('base-prompt');
+  document.querySelectorAll('.gd-copy').forEach(function (b) {
+    var name = b.textContent;
+    b.addEventListener('click', function () {
+      var box = b.closest('.gd-prompt'), t = b.hasAttribute('data-full') ? text(base) + '\n' + text(box) : text(box);
+      var done = function () { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = name; b.classList.remove('is-done'); }, 1600); };
+      var old = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) done(); } catch (e) {} a.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+    });
+  });
+  // clips play only while they are on screen; a visitor who asked for less motion starts them by hand
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var see = 'IntersectionObserver' in window && !calm ? new IntersectionObserver(function (es) { es.forEach(function (x) {
+    var v = x.target; if (x.isIntersecting && !v.hd) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.35 }) : null;
+  document.querySelectorAll('.gd-shot').forEach(function (f) {
+    var v = f.querySelector('video'), b = f.querySelector('button'), mark = function () { f.classList.toggle('is-off', v.paused); b.setAttribute('aria-label', v.paused ? 'Play the clip' : 'Pause the clip'); };
+    v.addEventListener('play', mark); v.addEventListener('pause', mark); mark();
+    f.addEventListener('click', function () { v.hd = !v.paused; if (v.paused) v.play(); else v.pause(); });
+    if (see) see.observe(v);
+  });
+})();
+</script>
+</main>
+<aside class="hd-chrome hd-wrap hd-series" aria-label="More from Hitesh Dua">
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
+  </section>
+  <nav class="hd-pager" aria-label="More guides">
+    <a href="/guides/gen-ai-roadmap"><span class="hd-label">Guide</span><b>Gen AI roadmap for 2027</b></a>
+    <a href="/guides/banana-playbook"><span class="hd-label">Guide</span><b>The BANANA playbook</b></a>
+  </nav>
+</aside>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2026 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
