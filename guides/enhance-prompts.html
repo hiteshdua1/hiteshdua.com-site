@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 prompts to build a dragon’s eye with Claude | Hitesh Dua</title>
+<meta name="description" content="Twelve prompts to copy that turn a gray ball into a living dragon’s eye in your browser: iris, pupil, cornea, skin, scales, color, glow, lens, fire and a reflection.">
+<link rel="canonical" href="https://hiteshdua.com/guides/enhance-prompts">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Build your own dragon’s eye: 12 prompts">
+<meta property="og:description" content="Twelve prompts to copy that turn a gray ball into a living dragon’s eye in your browser: iris, pupil, cornea, skin, scales, color, glow, lens, fire and a reflection.">
+<meta property="og:url" content="https://hiteshdua.com/guides/enhance-prompts">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-enhance-prompts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One dragon’s eye cut into six strips, from a plain gray ball to wet scales in firelight, with the words Build your own dragon’s eye">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 14ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(44px, 7vw, 64px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+
+/* contents */
+.gd-toc { padding: 18px 20px 20px; }
+.gd-toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; margin: 10px 0 0; counter-reset: gd; padding-left: 0; list-style: none; }
+.gd-toc li { counter-increment: gd; font-size: 14.5px; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); margin-right: 10px; font: 400 11.5px/1 var(--hd-mono); color: var(--hd-faint); }
+.gd-toc a { text-decoration-color: transparent; }
+
+/* tables */
+.gd-table { margin: 18px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gd-table table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.gd-table th, .gd-table td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.gd-table thead th { font: 400 11.5px/1.4 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-table tbody tr { border-top: 1px solid var(--hd-line); }
+.gd-table tbody th { width: 28%; font-weight: 500; color: var(--hd-ink); }
+.gd-table td { font-size: 14.5px; }
+
+/* one prompt */
+.gd-body .gd-num { margin: clamp(48px, 7.5vw, 72px) 0 0; font: 400 12px/1 var(--hd-mono); letter-spacing: 0.08em; color: var(--hd-faint); }
+.gd-body .gd-num + h2 { margin-top: 8px; }
+.gd-meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; margin: 6px 0 !important; }
+.gd-meta span { font: 400 11.5px/2.15 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-prompt { margin: 16px 0 14px; padding: 14px 18px 18px; }
+.gd-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-prompt-top .hd-label { margin: 0; }
+.gd-copy { appearance: none; border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: var(--hd-surface);
+  box-shadow: var(--hd-card); font: 500 12.5px/1 var(--hd-mono); color: var(--hd-ink); }
+@media (hover: hover) { .gd-copy:hover { background: var(--hd-ring); } }
+.gd-copy.is-done { color: var(--hd-muted); }
+.gd-body .gd-prompt-text { margin: 12px 0 0; font: 400 14px/1.7 var(--hd-mono); color: var(--hd-ink); white-space: pre-wrap; word-break: break-word; }
+.gd-fill { padding: 1px 4px; border-radius: 5px; background: var(--hd-ring); color: var(--hd-ink); }
+.gd-body .gd-then { margin: -2px 0 10px; }
+.gd-tip { padding-left: 14px; border-left: 2px solid var(--hd-line); }
+
+/* this table fits a phone without scrolling */
+.gd-table.is-fit table { min-width: 0; }
+.gd-table.is-fit tbody th { width: 34%; }
+@media (max-width: 520px) { .gd-table.is-fit th, .gd-table.is-fit td { padding: 11px 12px; } }
+
+/* only the prompts are numbered */
+.gd-toc li.is-plain { counter-increment: none; }
+.gd-toc li.is-plain::before { content: "–"; display: inline-block; width: 1.2em; }
+
+/* pictures */
+.gd-pic { margin: 18px 0 16px; }
+.gd-pic img { display: block; width: 100%; height: auto; border-radius: 14px; background: #0b0b0d; }
+
+/* sources and the closing card */
+.gd-src li, .gd-src p { font-size: 14px; }
+.gd-end { margin-top: clamp(44px, 7vw, 64px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .gd .hd-actions, .gd-toc, .gd-end, .gd-copy { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 22px; font-size: 19px; break-after: avoid; }
+  .gd-body .gd-num { margin-top: 24px; font-size: 10px; break-after: avoid; }
+  .gd-body section[aria-labelledby^="p"], .gd-body section[aria-labelledby="bonus"] { break-inside: avoid; }
+  .gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 11.5px; line-height: 1.55; }
+  .gd-meta span { font-size: 9.5px; line-height: 1.9; }
+  .gd-prompt { break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; padding: 10px 12px 12px; }
+  .gd-body .gd-prompt-text { font-size: 10.5px; line-height: 1.55; }
+  .gd-fill { background: #0000000d; }
+  .gd-pic { margin: 7px 0; break-inside: avoid; }
+  .gd-body section[aria-labelledby="start"] .gd-pic { display: none; }
+  .gd-body p:has(+ .gd-table) { break-after: avoid; }
+  .gd-pic img { width: 45%; border-radius: 6px; }
+  .gd-table { overflow: visible; break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; }
+  .gd-table table { min-width: 0; }
+  .gd-table th, .gd-table td { padding: 7px 10px; }
+  .gd-table td { font-size: 11px; }
+  .gd-src li, .gd-src p { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-src a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/guides/enhance-prompts#article","headline":"Build your own dragon’s eye: 12 prompts","description":"Twelve prompts to copy that turn a gray ball into a living dragon’s eye in your browser: iris, pupil, cornea, skin, scales, color, glow, lens, fire and a reflection.","url":"https://hiteshdua.com/guides/enhance-prompts","mainEntityOfPage":"https://hiteshdua.com/guides/enhance-prompts","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","image":"https://hiteshdua.com/assets/og-enhance-prompts.jpg","about":{"@type":"WebApplication","name":"Twelve layers, one eye","url":"https://hiteshdua.com/games/enhance/"},"author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://hiteshdua.com/guides/"},{"@type":"ListItem","position":3,"name":"Build your own dragon’s eye","item":"https://hiteshdua.com/guides/enhance-prompts"}]}]}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/guides/" aria-current="true">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · 12 prompts · Jan 1, 2027</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">Build your own <em>dragon’s eye</em></h1>
+    <p class="hd-sub" style="--i:2">Twelve prompts that rebuild the eye from the reel, one layer at a time. Start with a plain gray ball, then add the iris, the skin, the scales and the fire, until something looks back at you.</p>
+    <div class="hd-actions" style="--i:3"><a class="hd-btn is-primary" href="/games/enhance/">Play with the live eye</a><a class="hd-btn" href="/assets/enhance-prompts.pdf" download>Download the PDF</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/enhance-prompts · by Hitesh Dua, @pragmaticcoder.ai · January 1, 2027</p>
+
+  <nav class="hd-card gd-toc" aria-label="On this page">
+    <p class="hd-label">On this page</p>
+    <ol>
+      <li class="is-plain"><a href="#how">How to use them</a></li>
+      <li class="is-plain"><a href="#start">Start: the gray ball</a></li>
+      <li><a href="#p01">Fiber weave</a></li>
+      <li><a href="#p02">Pupil reflex</a></li>
+      <li><a href="#p03">Refraction</a></li>
+      <li><a href="#p04">Smooth union</a></li>
+      <li><a href="#p05">Voronoi displacement</a></li>
+      <li><a href="#p06">Albedo variation</a></li>
+      <li><a href="#p07">Subsurface scattering</a></li>
+      <li><a href="#p08">Clearcoat</a></li>
+      <li><a href="#p09">Depth of field</a></li>
+      <li><a href="#p10">Nictitating membrane</a></li>
+      <li><a href="#p11">Fluid simulation</a></li>
+      <li><a href="#p12">Ray-traced reflection</a></li>
+      <li class="is-plain"><a href="#fix">When it goes wrong</a></li>
+      <li class="is-plain"><a href="#checked">How this was made</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to use them</h2>
+    <p>You describe one layer, Claude writes the code, and you look at the result. Every layer gets its own on/off switch, so you always see what it adds.</p>
+    <ol>
+      <li><strong>Paste the starter prompt</strong> into a new chat with Claude. You get a gray ball.</li>
+      <li><strong>Paste prompt 01</strong> into the same chat. Look at it, then paste the next one.</li>
+      <li><strong>Swap anything in <span class="gd-fill">[brackets]</span></strong> for your own idea.</li>
+      <li><strong>If a layer looks weak,</strong> reply “push that layer much further” before you go on.</li>
+    </ol>
+    <p><strong>Why the odd words?</strong> Each title is the name of a real technique. “Make it more realistic” could mean anything. “Add subsurface scattering” means one exact thing, and Claude knows which.</p>
+  </section>
+
+  <section aria-labelledby="start">
+    <p class="gd-num">Start</p>
+    <h2 id="start">The gray ball</h2>
+    <p class="gd-meta"><span>In the reel</span>“It started as a gray ball.”</p>
+    <p class="gd-meta"><span>You learn</span>Build the stage first: one object, one light, and a row of switches.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/0.webp" width="1200" height="675" alt="A plain gray ball on a dark grid floor" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Build one HTML file that draws a scene with a WebGL 2 shader. No libraries, no images, no 3D models.
+
+Show one matte gray ball on a dark grid floor, lit by a soft, window-shaped light from the upper left. The camera drifts slowly, and I can drag to look around.
+
+Keep the picture dark. Use filmic tone mapping and a low exposure, so bright highlights have room to shine later.
+
+I’m going to add 12 layers, one message at a time. Give each layer its own function and its own on/off switch in a small panel at the bottom, so I can see what it adds. Use an extra render pass whenever a layer needs one. Keep it smooth on a phone: when frames get slow, lower the resolution in small steps.</p></div>
+    <p class="gd-tip"><strong>Before you go on:</strong> drag the ball around, and open it on your phone. Everything else stacks on top of this.</p>
+  </section>
+  <section aria-labelledby="p01">
+    <p class="gd-num">01</p>
+    <h2 id="p01">Fiber weave</h2>
+    <p class="gd-meta"><span>In the reel</span>“Grow an iris. 7,500 fibers.”</p>
+    <p class="gd-meta"><span>You learn</span>An iris isn’t a flat picture. It’s thousands of threads, and the dark gaps between them do most of the work.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/1.webp" width="1200" height="675" alt="The gray ball on the left, and the same ball with a woven golden iris on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 1: an iris woven from fibers, painted on the front of the ball, with a radius of 0.62. Draw a few thousand separate strands that run from the pupil to the rim, in three stacked layers. Where two strands cross, the higher one hides the lower one. Leave dark gaps between them.
+
+Bend the strands around a few dark, lens-shaped holes, like wood grain around a knot. Color them <span class="gd-fill">[deep orange]</span> at the pupil, <span class="gd-fill">[gold]</span> in the middle and almost black at the rim. Light every strand by its height, so it looks raised.</p></div>
+    <p class="gd-tip"><strong>Looks like a flat sticker?</strong> Say “more contrast between the strands, and darker gaps”.</p>
+  </section>
+  <section aria-labelledby="p02">
+    <p class="gd-num">02</p>
+    <h2 id="p02">Pupil reflex</h2>
+    <p class="gd-meta"><span>In the reel</span>“Slit the pupil. It reacts to light.”</p>
+    <p class="gd-meta"><span>You learn</span>You can draw a cat’s-eye slit with two overlapping circles. Slide them together and it opens into a round pupil.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/2.webp" width="1200" height="675" alt="A round pupil on the left, a narrow slit on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 2: a slit pupil that reacts to light. Build the slit from two overlapping circles, so sliding them together opens it into a round pupil. Shrink it when the light gets brighter and widen it when the light dims, with a slightly springy overshoot. Stretch the iris fibers with it.</p></div>
+    <p class="gd-tip"><strong>This is the layer that makes it feel alive.</strong> If it moves like a door, say “faster, with a small bounce at the end”.</p>
+  </section>
+  <section aria-labelledby="p03">
+    <p class="gd-num">03</p>
+    <h2 id="p03">Refraction</h2>
+    <p class="gd-meta"><span>In the reel</span>“Add a cornea. Now light bends.”</p>
+    <p class="gd-meta"><span>You learn</span>A clear dome sits over the iris. Light bends on the way through, so the iris seems to move as you look from the side.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/3.webp" width="1200" height="675" alt="The eye from the side: flat on the left, and bulging under a clear dome on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 3: a clear cornea. Make it a dome with a tighter curve than the ball, so it bulges out past it. Use an index of refraction of 1.376, the same as a real cornea. Bend every view ray through the dome before it reaches the iris, so the iris shifts as I look around it.
+
+Reflect the window light in the dome, stronger toward the edges, and add caustics: the bright patch where the dome focuses light on the far side of the iris.</p></div>
+    <p class="gd-tip"><strong>To check it,</strong> drag to the side. The iris should lean toward you, like something at the bottom of a glass.</p>
+  </section>
+  <section aria-labelledby="p04">
+    <p class="gd-num">04</p>
+    <h2 id="p04">Smooth union</h2>
+    <p class="gd-meta"><span>In the reel</span>“Wrap it in skin. Make it blink.”</p>
+    <p class="gd-meta"><span>You learn</span>You can sculpt with math. Simple shapes melt into each other, and no seam shows.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/4.webp" width="1200" height="675" alt="The bare ball on the left, and gray clay eyelids wrapped around it on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 4: eyelids and a face, sculpted with signed distance functions. Stretch an upper and a lower lid over the ball, then blend them with smooth union into a <span class="gd-fill">[heavy, angry]</span> brow and a cheek, so there are no seams. Give the lids some thickness and a rounded rim that touches the eye. Plain gray clay for now. Make it blink every few seconds.</p></div>
+    <p class="gd-tip"><strong>This is the hardest one.</strong> If the shape is off, attach a screenshot and point at it: “the upper lid should cover the top of the iris”.</p>
+  </section>
+  <section aria-labelledby="p05">
+    <p class="gd-num">05</p>
+    <h2 id="p05">Voronoi displacement</h2>
+    <p class="gd-meta"><span>In the reel</span>“Grow 15,243 scales. One by one.”</p>
+    <p class="gd-meta"><span>You learn</span>Scatter some dots, then give each dot the space closest to it. That pattern is on giraffes, dried mud and dragons.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/5.webp" width="1200" height="675" alt="Smooth gray clay on the left, and the same skin covered in scales on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 5: reptile scales, using Voronoi displacement. Make the cells tiny at the eyelid and bigger with distance. Use the gap between the nearest and the second-nearest cell for the grooves.
+
+Give each scale a nearly flat top, a tight dark groove and a slight tilt, so it overlaps the next one. Add a row of larger <span class="gd-fill">[horns]</span> along the brow. When I switch it on, make the scales erupt outward from the eye in a wave.</p></div>
+    <p class="gd-tip"><strong>Looks like pebbles?</strong> Say “flatter tops and tighter grooves”. That one sentence turned the live eye from gravel into skin.</p>
+  </section>
+  <section aria-labelledby="p06">
+    <p class="gd-num">06</p>
+    <h2 id="p06">Albedo variation</h2>
+    <p class="gd-meta"><span>In the reel</span>“Paint every one.”</p>
+    <p class="gd-meta"><span>You learn</span>Albedo is a surface’s own color, before any light hits it. Nothing in nature is one flat color.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/6.webp" width="1200" height="675" alt="Bare gray scales on the left, and charcoal, teal and bronze scales on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 6: color, with albedo variation. Give every scale its own shade, from <span class="gd-fill">[charcoal]</span> to <span class="gd-fill">[deep teal]</span>, with a few <span class="gd-fill">[dark red]</span> ones and <span class="gd-fill">[bronze]</span> near the eyelid. Let the color drift in large patches, and only vary a little from one scale to the next.
+
+Put dark dirt in the grooves and pale, worn edges on the raised parts. Keep it all dark and muted.</p></div>
+    <p class="gd-tip"><strong>Looks like confetti?</strong> The colors are changing scale by scale. Say “bigger patches, less difference between neighbors”.</p>
+  </section>
+  <section aria-labelledby="p07">
+    <p class="gd-num">07</p>
+    <h2 id="p07">Subsurface scattering</h2>
+    <p class="gd-meta"><span>In the reel</span>“Put blood under it. Light goes through.”</p>
+    <p class="gd-meta"><span>You learn</span>Skin lets light in. It bounces around and comes out red, which is why your fingers glow over a flashlight.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/7.webp" width="1200" height="675" alt="Dark skin on the left, and the same skin glowing orange and red on the right, with a lamp behind it" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 7: subsurface scattering in the skin. Red light travels furthest, then green, then blue. Put a lamp behind the lid, so the thin rim glows orange and fades through red to black as the skin gets thicker, with dark veins showing through.</p></div>
+    <p class="gd-tip"><strong>If the whole face glows,</strong> say “only the thin rim should glow, and cut the distance in half”.</p>
+  </section>
+  <section aria-labelledby="p08">
+    <p class="gd-num">08</p>
+    <h2 id="p08">Clearcoat</h2>
+    <p class="gd-meta"><span>In the reel</span>“Make it wet.”</p>
+    <p class="gd-meta"><span>You learn</span>Wet isn’t a color. It’s a thin, smooth, shiny layer on top of a rough one.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/8.webp" width="1200" height="675" alt="Dry scales on the left, and wet, shining scales on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 8: a clearcoat, so everything looks wet. Keep the rough surface underneath and add a thin, smooth, shiny layer on top of it. Keep the highlights small and sharp, and leave the grooves dull. Draw a bright tear line where the lids touch the eye.</p></div>
+    <p class="gd-tip"><strong>Looks like plastic?</strong> The shine is too wide. Say “smaller, sharper highlights”.</p>
+  </section>
+  <section aria-labelledby="p09">
+    <p class="gd-num">09</p>
+    <h2 id="p09">Depth of field</h2>
+    <p class="gd-meta"><span>In the reel</span>“Shoot it on a 100 mm macro.”</p>
+    <p class="gd-meta"><span>You learn</span>A real lens keeps one distance sharp. The blur around it is what tells you this thing is small and very close.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/9.webp" width="1200" height="675" alt="Everything sharp on the left, and the far scales melting into a blur on the right" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 9: depth of field, like a 100 mm macro lens. Save the depth of every pixel, then blur by depth in a second pass, so it stays fast. Keep the eye sharp and let the brow and the cheek fall gently out of focus. When I switch it on, pull the focus from the horns to the eye.</p></div>
+    <p class="gd-tip"><strong>Less is more here.</strong> If you notice the blur before the eye, ask for half of it.</p>
+  </section>
+  <section aria-labelledby="p10">
+    <p class="gd-num">10</p>
+    <h2 id="p10">Nictitating membrane</h2>
+    <p class="gd-meta"><span>In the reel</span>“Give it a third eyelid.”</p>
+    <p class="gd-meta"><span>You learn</span>Many reptiles and birds have a see-through third eyelid. One strange, true detail makes you believe the rest.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/10.webp" width="1200" height="675" alt="A pale, see-through eyelid with red veins, halfway across the golden eye" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 10: a nictitating membrane, the see-through third eyelid that reptiles have. Sweep it sideways from the inner corner, with a curved front edge and faint red veins. Do it every few seconds. In between, add tiny, quick eye movements, so the eye is never perfectly still.</p></div>
+    <p class="gd-tip"><strong>Keep it rare.</strong> Every five seconds is plenty. People should wonder if they really saw it.</p>
+  </section>
+  <section aria-labelledby="p11">
+    <p class="gd-num">11</p>
+    <h2 id="p11">Fluid simulation</h2>
+    <p class="gd-meta"><span>In the reel</span>“Now set it on fire. That’s real fluid physics.”</p>
+    <p class="gd-meta"><span>You learn</span>You don’t draw fire. Hot gas rises, curls and cools, and its temperature decides its color.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/11.webp" width="1200" height="675" alt="The eye lit by fire from below, with flames reflected in it and its pupil pulled tight" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 11: fire, from a small fluid simulation on a low-resolution grid, in its own pass. Hot gas that rises, curls and cools, colored by its temperature. Put it in front of the lens, out of focus, and keep the flames in the bottom third, so I can still see the eye.
+
+Let the fire light the scales from below and reflect in the eye. Narrow the pupil when it flares. Add embers.</p></div>
+    <p class="gd-tip"><strong>Too much fire?</strong> Say “cool the gas faster”. It’s one number, and it decides how tall the flames get.</p>
+  </section>
+  <section aria-labelledby="p12">
+    <p class="gd-num">12</p>
+    <h2 id="p12">Ray-traced reflection</h2>
+    <p class="gd-meta"><span>In the reel</span>“Zoom in on the reflection. Enhance.”</p>
+    <p class="gd-meta"><span>You learn</span>A shiny surface shows you what’s in front of it. What’s in front of this one is you.</p>
+    <figure class="gd-pic"><img src="/guides/enhance/12.webp" width="1200" height="675" alt="A phone reflected in the black pupil, with somebody’s silhouette on it in front of a bright window" loading="lazy" decoding="async"></figure>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button">Copy</button></div>
+<p class="gd-prompt-text">Add layer 12: a ray-traced reflection. Put a phone-shaped window where the viewer is, showing <span class="gd-fill">[the silhouette of a person in front of a bright window]</span>. Trace a ray off the cornea, so it shows up in the eye, curved by the dome.
+
+Add a button that says “Zoom in on the reflection”. It moves the camera into the eye and opens the pupil wide, so the reflection sits on black.</p></div>
+    <p class="gd-tip"><strong>Put anything you like in there.</strong> A knight, your logo, a birthday cake. It’s the part people will send to a friend.</p>
+  </section>
+
+  <section aria-labelledby="fix">
+    <h2 id="fix">When it goes wrong</h2>
+    <p>It will, at least once. Say what you see, and paste the line that fits.</p>
+    <div class="hd-card gd-table is-fit"><table>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to paste</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The picture is too bright</th><td>Halve the main light and keep the highlights. The eye should sit in a dark scene, with only the wet spots close to white.</td></tr>
+        <tr><th scope="row">It’s slow</th><td>Show the frame time on screen. Switch the layers off one by one, tell me which one costs the most, and make that one cheaper.</td></tr>
+        <tr><th scope="row">The eye looks dead</th><td>Add tiny, quick eye movements, let the pupil drift a little all the time, and make it blink at uneven moments.</td></tr>
+        <tr><th scope="row">A layer broke an older one</th><td>Layer <span class="gd-fill">[5]</span> broke layer <span class="gd-fill">[3]</span>. Here’s a screenshot. Put layer 3 back the way it was and keep both switches working.</td></tr>
+        <tr><th scope="row">The page is blank</th><td>The page is blank. The browser’s error message says: <span class="gd-fill">[paste it here]</span>. Fix the cause, then tell me what you checked.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="gd-src" aria-labelledby="checked">
+    <h2 id="checked">How this was made</h2>
+    <p>Claude built <a href="https://hiteshdua.com/games/enhance/">the live eye</a> from these prompts, then switched the layers on one at a time to check each one. What went wrong along the way is now written into the prompts. It was last checked on January 1, 2027, in Chrome. It hasn’t been tried on every phone, and yours will look different: the same prompt never gives the same code twice.</p>
+    <p>The pictures on this page come from the reel, which is a bigger build. Claude Opus 5.6 wrote a renderer from scratch and drew all 1,332 frames with it: 7,500 iris fibers, 15,243 scales, and fire worked out in 3.2 million small boxes of air. No 3D models, no photos and no AI video. Two open source Intel libraries helped: <a href="https://www.embree.org/">Embree</a> finds where each ray of light lands, and <a href="https://www.openimagedenoise.org/">Open Image Denoise</a> cleans up the grain.</p>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">These prompts go with the ENHANCE reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Built one? Send it over. I’d like to look it in the eye.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  document.querySelectorAll('.gd-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.closest('.gd-prompt').querySelector('.gd-prompt-text').innerText;
+      var done = function () { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(b.closest('.gd-prompt').querySelector('.gd-prompt-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    });
+  });
+})();
+</script>
+</main>
+<aside class="hd-chrome hd-wrap hd-series" aria-label="More from Hitesh Dua">
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
+  </section>
+  <nav class="hd-pager" aria-label="More guides">
+    <a href="/games/enhance/"><span class="hd-label">Live</span><b>Twelve layers, one eye</b></a>
+    <a href="/guides/drift-game-prompts"><span class="hd-label">Guide</span><b>Build your own drift game</b></a>
+  </nav>
+</aside>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2027 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
