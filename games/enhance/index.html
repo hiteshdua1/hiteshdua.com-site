@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twelve layers, one eye: build a dragon’s eye in your browser | Hitesh Dua</title>
+<meta name="description" content="Twelve switches turn a gray ball into a living dragon’s eye, drawn live in your browser. Turn on the iris, the scales, the fire, then zoom in on the reflection.">
+<link rel="canonical" href="https://hiteshdua.com/games/enhance/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Twelve layers, one eye">
+<meta property="og:description" content="Twelve switches turn a gray ball into a living dragon’s eye, drawn live in your browser. Turn on the iris, the scales, the fire, then zoom in on the reflection.">
+<meta property="og:url" content="https://hiteshdua.com/games/enhance/">
+<meta property="og:image" content="https://hiteshdua.com/games/enhance/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One dragon’s eye cut into strips, from a plain gray ball to wet scales lit by fire">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Twelve layers, one eye","url":"https://hiteshdua.com/games/enhance/","image":"https://hiteshdua.com/games/enhance/og.jpg","description":"Twelve switches turn a gray ball into a living dragon’s eye, drawn live in your browser. Turn on the iris, the scales, the fire, then zoom in on the reflection.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL 2","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}html,body{height:100%;background:#0b0b0d;overflow:hidden;font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:44px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,8,10,.86) 42%);pointer-events:none}
+#ui>*{pointer-events:auto;max-width:560px;margin-inline:auto}
+#head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;min-height:44px}
+#name{font-size:17px;font-weight:650;letter-spacing:-.01em}#name small{display:block;font-size:13px;font-weight:450;color:#b9b9c0;letter-spacing:0;margin-top:2px}
+button{font:inherit;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(26,26,30,.9);border-radius:11px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#zoom{padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}#zoom[aria-pressed=true]{background:#d97757;border-color:#d97757;color:#140a06}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+#grid button{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;color:#c9c9d0}#grid button[aria-pressed=true]{background:#d97757;border-color:#d97757;color:#140a06}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:32px;font-size:17px;line-height:1.5}
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url(/assets/geist-latin.woff2) format("woff2")}
+#top{position:fixed;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 26px calc(16px + env(safe-area-inset-left));background:linear-gradient(rgba(8,8,10,.62),transparent);pointer-events:none}
+#top a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:15px;font-weight:550;letter-spacing:-.01em}
+#top a.pill{padding:0 15px;min-height:38px;border-radius:999px;font-size:14px;background:rgba(26,26,30,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media(hover:hover){#top a:hover{text-decoration:underline;text-underline-offset:4px}#top a.pill:hover{text-decoration:none;background:rgba(52,52,58,.9)}}
+#top a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<header id="top"><a href="/" aria-label="Back to hiteshdua.com">Hitesh Dua</a><a class="pill" href="/guides/enhance-prompts">Get the 12 prompts</a></header>
+<h1>Twelve layers, one eye</h1>
+<noscript><p style="position:fixed;inset:40% 24px auto;color:#fff;font:18px system-ui;text-align:center">The eye is drawn live, so it needs JavaScript.</p></noscript>
+<canvas id="c" aria-label="A dragon's eye you can drag to turn"></canvas>
+<div id="ui"><div id="head"><div id="name" aria-live="polite">A gray ball<small>Tap a number to add a layer</small></div><button id="zoom" aria-pressed="false">Zoom in on the reflection</button></div><div id="grid" role="group" aria-label="The 12 layers"></div></div>
+<div id="err">This page needs WebGL2. Try it in an up-to-date Chrome, Safari or Edge.</div>
+<script id="lib" type="x">#version 300 es
+precision highp float;precision highp sampler2D;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec2 h22(vec2 p){float n=h2(p);return vec2(n,h2(p+n*31.7+17.3));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+vec3 heat(float t){t=max(t,0.);return vec3(2.6,.95,.16)*pow(vec3(t),vec3(1.15,2.3,4.2));}
+</script>
+<script id="scene" type="x">
+uniform vec2 R;uniform float T,L[13],lid,pup,swp,flare,zoom,dist;uniform vec3 ro,tgt,phone;uniform mat3 eyeM;uniform sampler2D fireT;out vec4 O;
+const float N=78.;const vec3 K=normalize(vec3(-.55,.82,.68)),DC=vec3(0,0,.34);const float DR=.765;
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 u=p-a,v=b-a;return length(u-v*clamp(dot(u,v)/dot(v,v),0.,1.))-r;}
+
+/* ---- layer 4: smooth union. lids and face blended from simple shapes ---- */
+float edge(vec3 p){vec2 q=p.xy/max(length(p),.001);q.y-=.13*q.x;float w=1.-q.x*q.x/.80,b=-.45*w,t=mix(b+.003,.52*w,lid);return max(q.y-t,b-q.y);}
+float base(vec3 p){
+  p.z+=(1.-L[4])*2.6;
+  float d=p.z-.28-.06*sin(p.x*1.7+p.y*1.1);
+  d=smin(d,length(p)-1.095,.55);
+  d=smin(d,cap(p,vec3(-1.55,.66,.60),vec3(1.8,1.26,.52),.31),.40);
+  d=smin(d,cap(p,vec3(-1.,-1.3,.16),vec3(2.,-1.05,.06),.44),.60);
+  d=smin(d,cap(p,vec3(-1.12,-.30,.42),vec3(-2.7,-.8,.46),.27),.50);
+  return smax(d,-edge(p)*.80,.11);
+}
+/* ---- layer 5: voronoi displacement. scales grow with distance from the eye ---- */
+struct V{float a,b;vec2 id,d;};
+vec2 dom(vec3 p){vec2 q=p.xy*vec2(1.,1.2);float r=max(length(q),.05);vec2 w=vec2(ns(p.xy*2.6+3.),ns(p.yx*2.6+11.))-.5;return vec2(atan(q.y,q.x)/6.28318*N,log(r)*N/6.28318*.90)+w*1.7*min(1.,.75/r);}
+V vor(vec2 x){vec2 n=floor(x),f=x-n;V v;v.a=v.b=9.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),c=n+g;c.x=mod(c.x,N);vec2 r=g+.5+.66*(h22(c)-.5)-f;float d=dot(r,r);if(d<v.a){v.b=v.a;v.a=d;v.id=c;v.d=r;}else if(d<v.b)v.b=d;}v.a=sqrt(v.a);v.b=sqrt(v.b);return v;}
+float hgt(V v){float e=smoothstep(.0,.19,v.b-v.a);return e*(.74+.20*(1.-v.a*v.a*1.5)-.30*v.d.y+.10*smoothstep(.20,.0,abs(v.d.x))*smoothstep(.5,.1,abs(v.d.y)));}
+float rad(vec3 p){return length(p.xy*vec2(1.,1.2));}
+float grown(float r){return smoothstep(0.,1.,(L[5]*8.-r+.1)/.6);}
+float horn(vec3 p){vec3 a=vec3(-1.55,.90,.72),v=vec3(3.35,.60,-.08);float k=clamp(floor(dot(p-a,v)/dot(v,v)*8.+.5),0.,8.);vec3 q=p-a-v*k/8.;q.y-=q.z*.45;float s=.75+.5*h2(vec2(k,4.));return(length(q/vec3(.15,.12,.27)/s)-1.)*.12*s;}
+float map(vec3 p){
+  float d=base(p);if(L[5]<.01||d>.16)return d;
+  float r=rad(p),g=grown(r);d-=g*hgt(vor(dom(p)))*r*.036;
+  return smin(d,horn(p)+(1.-g)*.4,.05);
+}
+vec3 nrm(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e));}
+float shade(vec3 p,vec3 l){if(L[4]<.5)return 1.;float s=1.,t=.05;for(int i=0;i<12;i++){float d=base(p+l*t);s=min(s,9.*d/t);t+=clamp(d,.05,.2);if(s<.01||t>2.2)break;}return clamp(s,0.,1.);}
+float win(vec3 r,float b){vec3 u=normalize(cross(vec3(0,1,0),K)),w=cross(K,u);float d=dot(r,K);if(d<.05)return 0.;vec2 q=abs(vec2(dot(r,u),dot(r,w))/d);return smoothstep(-b,b,.30-q.x)*smoothstep(-b,b,.42-q.y)*(1.-.75*(1.-min(smoothstep(0.,.02+b,q.x-.012),smoothstep(0.,.02+b,q.y-.012))));}
+
+/* ---- layer 12: ray-traced reflection. a phone, and the person holding it ---- */
+float el(vec2 p,vec2 r){float k=length(p/r);return k*(k-1.)/max(length(p/(r*r)),1e-4);}
+float sg(vec2 p,vec2 a,vec2 b){vec2 u=p-a,v=b-a;return length(u-v*clamp(dot(u,v)/dot(v,v),0.,1.));}
+float heart(vec2 p){p.x=abs(p.x);if(p.y+p.x>1.)return length(p-vec2(.25,.75))-.3536;vec2 q=p-.5*max(p.x+p.y,0.);return sqrt(min(dot(p-vec2(0,1),p-vec2(0,1)),dot(q,q)))*sign(p.x-p.y);}
+float person(vec2 m){float x=abs(m.x);
+  float d=el(m-vec2(0,.10),vec2(.285,.340)),t=atan(m.x,m.y-.1);d+=.010*sin(t*13.+1.)*smoothstep(.1,.34,m.y)+.006*sin(t*31.)*smoothstep(.1,.34,m.y);
+  d=smin(d,el(m+vec2(0,.19),vec2(.172,.185)),.13);d=smin(d,el(vec2(x-.268,m.y-.0),vec2(.036,.086)),.03);
+  d=smin(d,length(vec2(m.x,max(abs(m.y+.45)-.24,0.)))-.128,.10);d=smin(d,length(vec2(max(x-.15,0.),m.y+.63))-.080,.09);
+  d=smin(d,sg(vec2(x,m.y),vec2(.05,-.80),vec2(.56,-.95))-.17,.20);return smin(d,length(vec2(max(x-.54,0.),max(m.y+1.06,0.)))-.20,.14);}
+vec3 room(vec3 p,vec3 r){
+  if(L[12]<.01||r.z<.05)return vec3(0);vec3 h=p+r*(phone.z-p.z)/r.z;vec2 q=(h.xy-phone.xy)/vec2(1.05,2.05);
+  float box=smoothstep(.03,-.01,length(max(abs(q)-vec2(.86,.93),0.))-.07);if(box<=0.)return vec3(0);
+  vec2 s=q*vec2(1.05,2.05),g=abs(s-vec2(-.10,.70));float pane=smoothstep(.74,.70,g.x)*smoothstep(1.0,.96,g.y)*smoothstep(.018,.05,g.x)*smoothstep(.018,.05,g.y);
+  vec3 c=mix(vec3(.42,.46,.54)*(.55+.45*smoothstep(-2.,1.,s.y))+vec3(.9,.45,.16)*exp(-dot(s-vec2(.75,-1.1),s-vec2(.75,-1.1))*2.2),vec3(10.5,11.1,12.),pane);
+  float man=person(s-vec2(-.10,.34));
+  c=mix(c,vec3(.016,.018,.023)+vec3(1.7,1.8,1.95)*exp(-abs(man)*34.)*smoothstep(-.4,.5,s.y),smoothstep(.014,-.014,man));
+  vec2 i=s-vec2(.80,-.42);float w=abs(heart(i/.155+vec2(0,.5)))*.155;i.y+=.30;w=min(w,max(abs(length(i)-.074),-sg(i,vec2(.03,-.05),vec2(.12,-.14))+.02));w=min(w,sg(i,vec2(.045,-.058),vec2(.072,-.078)));
+  i.y+=.30;w=min(w,min(min(sg(i,vec2(-.08,.065),vec2(.085,.065)),sg(i,vec2(.085,.065),vec2(-.005,-.085))),min(sg(i,vec2(-.005,-.085),vec2(-.028,.0)),sg(i,vec2(-.028,.0),vec2(-.08,.065)))));
+  c+=13.*smoothstep(.022,.008,w);
+  float th=sg(s,vec2(1.02,-2.3),vec2(.78,-1.28))-.135;c=mix(c,vec3(.11,.062,.045)+vec3(1.1,.72,.55)*exp(-abs(th)*26.)*.5,smoothstep(.015,-.015,th));
+  return c*box*L[12];
+}
+vec3 fireAt(vec2 u){return heat(texture(fireT,u).z);}
+vec3 env(vec3 p,vec3 r,float b){vec3 c=vec3(.012,.015,.019)*(1.2+r.y);c+=vec3(7.5,7.9,8.4)*win(r,b)*(1.-.97*L[12]);c+=room(p,r);if(L[11]>.01&&r.z>0.)c+=L[11]*fireAt(vec2(.5+r.x*.55,clamp(.62+r.y*.75,0.,1.)))*.9;return c;}
+
+/* ---- layers 1 and 2: fiber weave, pupil reflex ---- */
+float slit(vec2 q){float a=mix(.30,mix(.62,.055,pup),L[2]),b=mix(.30,mix(.72,.90,pup),L[2]),c=(a*a+b*b)/(2.*a);return length(vec2(abs(q.x)+c-a,q.y))-c;}
+vec3 iris1(vec2 q,vec2 l,float pq){
+  float r=length(q),d=slit(q),t=clamp(d/(d+max(1.-r,0.)+.001),0.,1.),a=atan(q.y,q.x)/6.28318;
+  float top=0.;vec3 col=vec3(0);
+  for(int k=0;k<3;k++){float fk=float(k),n=96.+54.*fk,w=(fbm(vec2(a*26.+fk*9.,t*3.2+fk))-.5)*(3.2-.6*fk)+.6*sin(t*7.+fk*2.+a*18.849),x=a*n+w,i=floor(x),f=fract(x)-.5,s=h2(vec2(mod(i,n),fk*7.+1.)),h=(1.-3.6*f*f)*(.45+.55*s)+.10*fk,aa=smoothstep(.22,.95,n*pq/(6.283*max(r,.12)));h=mix(h,.62+.10*fk,aa);s=mix(s,.5,aa*.7);
+    if(h>top){top=h;float sl=dot(vec2(-q.y,q.x)/max(r,.01),l)*f*2.6;vec3 c=mix(vec3(.50,.045,.002),vec3(.86,.27,.014),smoothstep(.02,.30,t+.18*(s-.5)));c=mix(c,vec3(.92,.47,.040),smoothstep(.22,.60,t)*(.30+.65*s));c=mix(c,vec3(.020,.011,.004),smoothstep(.66,.98,t+.12*(s-.5)));col=c*(.16+1.05*h*h+sl*1.25)*(.52+.66*s);}}
+  vec2 g=vec2(a*17.,t*2.6),gi=floor(g);for(int j=0;j<2;j++){vec2 c=gi+vec2(0,j);c.x=mod(c.x,17.);vec2 o=h22(c+5.);if(o.x<.52){vec2 u=(g-gi-vec2(.5+.3*(o.y-.5),float(j)+.2))*vec2(2.7,1.25);col*=1.-.72*smoothstep(1.,.25,length(u)+.16*(ns(g*9.)-.5));}}
+  col*=smoothstep(-.004,.03,d)*(.55+.45*smoothstep(0.,.12,d));return col;
+}
+vec3 iris(vec2 q,vec2 l){float e=.66*dist/(min(R.x,R.y*.62)*zoom);if(length(q)>1.05)return vec3(0);return(iris1(q+e*vec2(-.13,-.38),l,e)+iris1(q+e*vec2(.38,-.13),l,e)+iris1(q+e*vec2(.13,.38),l,e)+iris1(q+e*vec2(-.38,.13),l,e))*.25;}
+vec4 ball(vec3 ro_,vec3 rd_,float t){
+  vec3 pw=ro_+rd_*t,o=eyeM*ro_,d=eyeM*rd_,p=o+d*t,n=p,l=eyeM*K;vec2 q=p.xy/.62;float inC=0.;
+  float sh=shade(pw*1.02,K);
+  if(L[3]>.01){vec3 u=o-DC;float b=dot(u,d),c=dot(u,u)-DR*DR,h=b*b-c;if(h>0.){float s=-b-sqrt(h);vec3 e=o+d*s;if(e.z>.775){vec3 m=(e-DC)/DR,f=refract(d,m,1./1.376);vec3 i=e+f*(.70-e.z)/f.z;q=mix(q,i.xy/.62,L[3]);n=normalize(mix(p,m,L[3]));p=mix(p,e,L[3]);inC=1.;}}}
+  vec3 clay=vec3(.19),dark=vec3(.040,.014,.007)*(.6+.8*fbm(p.xy*9.))+vec3(.16,.020,.006)*pow(max(1.-abs(fbm(p.xy*6.+4.)*2.-1.),0.),10.)*.5;
+  float r=length(q);vec3 a=mix(clay,mix(iris(q,l.xy),mix(clay,dark,smoothstep(.5,1.,L[4])),smoothstep(.97,1.03,r)),smoothstep(0.,.12,L[1]*1.7-length(p.xy)));
+  float cau=inC*L[3]*exp(-dot(q-vec2(.40,-.42),q-vec2(.40,-.42))*4.6)*2.1;
+  float dif=mix(max(dot(n,l),0.),.42+.58*max(dot(normalize(p*vec3(.6,.6,1.)),l),0.),L[1]);
+  vec3 c=a*(vec3(1.62,1.58,1.5)*dif*mix(sh,1.,.12)*(1.+cau)+vec3(.09,.11,.14));
+  c+=a*vec3(2.6,1.0,.25)*flare*L[11]*(.35+.4*max(-n.y,0.));
+  float e=edge(pw);if(L[4]>.5)c*=mix(1.,smoothstep(.02,-.17,e)*.85+.15,.85);
+  vec3 rf=transpose(eyeM)*reflect(d,n);float F=.03+.97*pow(1.-max(dot(n,-d),0.),5.);
+  c+=env(pw,rf,.02)*F*mix(.0,1.25,max(L[3],L[8]*.8))*mix(1.,max(sh,.55),L[4]);
+  if(L[4]<.99&&L[3]<.01)c+=pow(max(dot(reflect(d,n),l),0.),14.)*.10;
+  /* ---- layer 10: nictitating membrane ---- */
+  if(L[10]>.01){vec2 m=pw.xy;float f=mix(-1.25,1.2,swp)-.26*m.y*m.y,x=f-m.x;if(x>0.){float ve=pow(max(1.-abs(fbm(m*vec2(3.2,5.5)+2.)*2.-1.),0.),7.);vec3 k=vec3(.20,.21,.225)*(.35+1.5*max(dot(pw,K),0.)*sh)+vec3(.32,.035,.02)*ve;float al=L[10]*(.80-.32*exp(-x*3.))*smoothstep(0.,.03,x);c=mix(c,k,al);c+=vec3(.35)*exp(-abs(x-.02)*70.)*sh+vec3(2.2)*win(reflect(rd_,pw),.10)*al;}}
+  /* ---- layer 8, part two: the tear line ---- */
+  if(L[8]>.01){float s=smoothstep(.030,.0,abs(e+.020));c+=L[8]*s*(vec3(.10,.09,.085)+vec3(1.9)*pow(max(dot(normalize(pw+vec3(0,-.35,0)),K),0.),3.)*(.35+.65*ns(pw.xy*24.)))*step(pw.y,.13*pw.x+.05);}
+  return vec4(c,t);
+}
+vec3 skin(vec3 p,vec3 rd,float t){
+  vec3 n=nrm(p,.0016*t/zoom*.6+.0008);if(L[5]>.5){vec2 mq=p.xy*46.;float m0=fbm(mq);n=normalize(n+.16*vec3(m0-fbm(mq+vec2(.6,0)),m0-fbm(mq+vec2(0,.6)),0.)*6.*.35);}float r=rad(p),g=grown(r),e=max(edge(p),0.),ho=1.-smoothstep(.0,.05,horn(p));V v=vor(dom(p));float hh=hgt(v),i1=h2(v.id+3.1),i2=h2(v.id+9.7);
+  /* ---- layer 6: albedo variation ---- */
+  float pa=fbm(p.xy*1.15+5.);vec3 a=mix(vec3(.026,.031,.036),vec3(.010,.050,.062),smoothstep(.30,.72,pa+.34*(i1-.5)));a=mix(a,vec3(.050,.011,.007),smoothstep(.78,.97,i2)*smoothstep(.42,.64,fbm(p.xy*1.7+19.)));a=mix(a,vec3(.060,.045,.026),.55*smoothstep(.55,.9,i1)*smoothstep(.5,.3,pa));a=mix(a,vec3(.205,.088,.024),exp(-e*5.2)*.90);a=mix(a,vec3(.12,.085,.045),ho*g);
+  a*=.62+.72*i2;a*=mix(1.,.08+.92*smoothstep(.02,.20,v.b-v.a),g*(1.-ho));a+=vec3(.030,.027,.021)*smoothstep(.86,1.08,hh)*g;a*=.55+.9*fbm(p.xy*17.);
+  vec3 alb=mix(vec3(.20),a,smoothstep(0.,1.,(L[6]*8.-r+.1)/.5));
+  float sh=shade(p+n*.03,K),ao=clamp(.45+1.6*base(p+n*.24),.12,1.)*mix(1.,.45+.55*smoothstep(0.,.30,v.b-v.a),g),nk=dot(n,K);
+  /* ---- layer 7: subsurface scattering ---- */
+  vec3 w=mix(vec3(0),vec3(.32,.10,.04),L[7]),dif=max((nk+w)/(1.+w),0.)*mix(vec3(sh),pow(vec3(sh),vec3(.55,.85,1.)),L[7]);
+  vec3 c=alb*(vec3(1.9,1.85,1.75)*dif+vec3(.07,.09,.12)*ao*(1.2+n.y)+vec3(.13,.18,.25)*max(dot(n,normalize(vec3(.9,.25,.25))),0.)*ao);
+  float ve=1.-.62*pow(max(1.-abs(fbm(p.xy*7.+1.)*2.-1.),0.),6.);
+  c+=L[7]*vec3(1.55,.46,.09)*exp(-e*vec3(8.5,19.,38.))*(.10+.90*smoothstep(-.5,1.05,p.x))*ve*(.35+.65*smoothstep(.0,.3,v.b-v.a))*.27;
+  vec3 h=normalize(K-rd),rf=reflect(rd,n);float nv=max(dot(n,-rd),0.),fr=pow(1.-nv,5.)*smoothstep(.05,.35,nv);
+  c+=vec3(.55)*pow(max(dot(n,h),0.),mix(9.,20.,g))*.075*sh*mix(1.,smoothstep(.03,.2,v.b-v.a),g);
+  /* ---- layer 8: clearcoat ---- */
+  c+=L[8]*(vec3(8.5,8.9,9.4)*(win(rf,.20)*.052+pow(max(dot(rf,K),0.),26.)*.030)*sh*(1.+16.*fr)*mix(1.,smoothstep(.05,.24,v.b-v.a),g)+vec3(.10,.13,.17)*(fr+.05)*ao);
+  /* ---- layer 11: firelight from below ---- */
+  vec3 fl=normalize(vec3(.12,-.72,.62));float fd=mix(.25,1.25,smoothstep(1.7,-1.5,p.y));c+=L[11]*flare*fd*(alb*vec3(5.2,1.5,.26)*max(dot(n,fl)*.8+.2,0.)*ao+L[8]*vec3(3.4,1.15,.20)*pow(max(dot(rf,fl),0.),7.)*.30);
+  return c;
+}
+void main(){
+  vec2 u=(gl_FragCoord.xy-.5*R)/min(R.x,R.y*.62)*2.;u.y-=.16;vec3 f=normalize(tgt-ro),x=normalize(cross(f,vec3(0,1,0))),y=cross(x,f),rd=normalize(f+(u.x*x+u.y*y)*.235/zoom);
+  vec3 c=vec3(0);float t=1e3,b=dot(ro,rd),h=b*b-dot(ro,ro)+1.,te=h>0.?-b-sqrt(h):1e3;
+  /* the floor */
+  float tf=(-1.-ro.y)/rd.y;vec3 bg=mix(vec3(.009,.0095,.011),vec3(.024,.025,.028),smoothstep(-.6,.5,rd.y*4.+.35));if(tf>0.&&tf<60.){vec3 p=ro+rd*tf;vec2 g=abs(fract(p.xz*1.25)-.5),w=fwidth(p.xz*1.25);float ln=max(smoothstep(w.x*1.6,0.,.5-g.x),smoothstep(w.y*1.6,0.,.5-g.y)),s=smoothstep(.1,1.9,length(p.xz-vec2(.45,-.35)));bg=mix(mix(vec3(.017,.0175,.019),vec3(.062,.064,.069),ln*.8)*mix(.22,1.,s),bg,smoothstep(2.5,13.,length(p.xz)));}
+  c=bg;t=min(t,min(tf>0.?tf:1e3,30.));
+  float ts=1e3;if(L[4]>.01){float s=max(dist-2.3,.02);for(int i=0;i<96;i++){float d=map(ro+rd*s);if(d<.0009*s/sqrt(zoom)){ts=s;break;}s+=d*.74;if(s>dist+7.)break;}}
+  if(te<ts){vec4 e=ball(ro,rd,te);c=e.xyz;t=te;}else if(ts<1e2){c=skin(ro+rd*ts,rd,ts);t=ts;}
+  /* ---- layer 9, part one: how far out of focus is this pixel ---- */
+  float fo=mix(dist-1.55,dist-.98,smoothstep(.1,1.,L[9])),coc=L[9]>.001?clamp(abs(t-fo)*.95-.17,0.,1.)*smoothstep(0.,.1,L[9])/sqrt(zoom):0.;
+  O=vec4(sqrt(c/(1.+c)),coc);
+}
+</script>
+<script id="post" type="x">
+uniform sampler2D S,fireT;uniform vec2 R;uniform float T,L[13],flare,zoom;out vec4 O;
+vec3 dec(vec3 e){e=min(e*e,.985);return e/(1.-e);}
+/* smooth the stair steps along hard edges */
+vec3 smoothed(vec2 u){vec2 p=1./vec2(textureSize(S,0));const vec3 k=vec3(.3,.59,.11);
+#define G(x,y) textureLod(S,u+vec2(x,y)*p,0.).xyz
+  vec3 m=G(0.,0.);float a=dot(G(-1.,-1.),k),b=dot(G(1.,-1.),k),c=dot(G(-1.,1.),k),d=dot(G(1.,1.),k),e=dot(m,k),lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d)));
+  vec2 v=vec2((c+d)-(a+b),(a+c)-(b+d));v=clamp(v/(min(abs(v.x),abs(v.y))+max((a+b+c+d)*.03,.008)),-6.,6.);
+  vec3 A=.5*(G(v.x*-.1667,v.y*-.1667)+G(v.x*.1667,v.y*.1667)),B=A*.5+.25*(G(v.x*-.5,v.y*-.5)+G(v.x*.5,v.y*.5));float l=dot(B,k);return l<lo||l>hi?A:B;}
+void main(){
+  vec2 u=gl_FragCoord.xy/R,px=vec2(R.y/R.x,1.);vec4 s=textureLod(S,u,0.);vec3 c=dec(smoothed(u));float w=1.;
+  /* ---- layer 9, part two: depth of field ---- */
+  if(L[9]>.001){float j=h2(gl_FragCoord.xy)*6.283,q0=s.w;for(int i=1;i<30;i++){float f=float(i),r=sqrt(f/30.)*.0088,a=f*2.39996+j;vec4 q=textureLod(S,u+vec2(cos(a),sin(a))*r*px,min(1.6,q0*2.2));float k=smoothstep(r-.003,r+.001,max(q.w,min(s.w,q.w+.15))*.0088);c+=dec(q.xyz)*k;w+=k;}c/=w;}
+  for(float i=2.;i<6.;i++)c+=max(dec(textureLod(S,u,i).xyz)-.75,0.)*.055;
+  /* ---- layer 11: the fire itself, out of focus in front of the lens ---- */
+  if(L[11]>.01){vec3 f=vec3(0);for(int i=0;i<10;i++){float a=float(i)*2.39996,r=sqrt(float(i)/10.)*.022;f+=heat(texture(fireT,u+vec2(cos(a),sin(a))*r*px).z);}f/=10.;c=c*(1.-.35*clamp(f.x,0.,1.)*L[11])+f*.95*L[11]/sqrt(zoom);
+    for(int i=0;i<26;i++){float k=float(i),sp=.16+.22*h2(vec2(k,1.)),l=fract(T*sp+h2(vec2(k,2.)));vec2 e=vec2(h2(vec2(k,floor(T*sp+h2(vec2(k,2.)))))+.05*sin(T*2.+k)*l,l*1.05-.02);float z=.0012+.0045*h2(vec2(k,3.));c+=vec3(3.2,1.05,.16)*smoothstep(z,z*.4,length((u-e)/px))*(1.-l)*L[11]*(.25+flare);}}
+  c*=1.12;c*=1.-.42*dot((u-.5)*vec2(.95,1.05),(u-.5)*vec2(.95,1.05))*2.;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.028;O=vec4(c,1);
+}
+</script>
+<script id="flow" type="x">
+/* a small 2D fluid: x,y = velocity, z = temperature */
+uniform sampler2D V;uniform vec2 G;uniform float T,push;out vec4 O;
+void main(){vec2 u=gl_FragCoord.xy/G,d=1./G;vec4 v=texture(V,u);vec4 q=texture(V,u-v.xy*d*1.0);
+  float cu=(texture(V,u+vec2(d.x,0)).y-texture(V,u-vec2(d.x,0)).y)-(texture(V,u+vec2(0,d.y)).x-texture(V,u-vec2(0,d.y)).x);
+  float cR=abs(texture(V,u+vec2(2.*d.x,0)).y-v.y),cL=abs(texture(V,u-vec2(2.*d.x,0)).y-v.y),cT=abs(texture(V,u+vec2(0,2.*d.y)).x-v.x),cB=abs(texture(V,u-vec2(0,2.*d.y)).x-v.x);vec2 g=vec2(cR-cL,cT-cB);g/=length(g)+1e-3;
+  q.xy+=.26*vec2(g.y,-g.x)*cu;q.y+=q.z*.052;q.x+=q.z*(fbm(vec2(u.x*6.,u.y*8.-T*1.7))-.47)*.42;q.xy*=.955;q.z=max(q.z*.967-.0115-.020*smoothstep(.18,.52,u.y),0.);
+  float b=smoothstep(.045,.0,u.y)*smoothstep(.42,.72,fbm(vec2(u.x*9.+T*.6,T*2.3))+.13*push)*push;q.z=max(q.z,b);q.y+=b*.20;q.x+=b*(ns(vec2(u.x*9.,T*3.))-.5)*1.3;
+  float w=smoothstep(0.,.04,u.x)*smoothstep(1.,.96,u.x);q.x*=w;O=vec4(q.xyz,1);}
+</script>
+<script id="press" type="x">
+uniform sampler2D V,P;uniform vec2 G;out vec4 O;
+void main(){ivec2 i=ivec2(gl_FragCoord.xy),m=ivec2(G)-1;
+#define F(s,x,y) texelFetch(s,clamp(i+ivec2(x,y),ivec2(0),m),0)
+float d=.5*(F(V,1,0).x-F(V,-1,0).x+F(V,0,1).y-F(V,0,-1).y);O=vec4((F(P,1,0).x+F(P,-1,0).x+F(P,0,1).x+F(P,0,-1).x-d)*.25,0,0,1);}
+</script>
+<script id="proj" type="x">
+uniform sampler2D V,P;uniform vec2 G;out vec4 O;
+void main(){ivec2 i=ivec2(gl_FragCoord.xy),m=ivec2(G)-1;
+#define F(s,x,y) texelFetch(s,clamp(i+ivec2(x,y),ivec2(0),m),0)
+vec4 v=F(V,0,0);v.xy-=.5*vec2(F(P,1,0).x-F(P,-1,0).x,F(P,0,1).x-F(P,0,-1).x);O=v;}
+</script>
+<script>
+const LAYERS=[['Fiber weave','Thousands of strands, three layers deep'],['Pupil reflex','A slit that shrinks in bright light'],['Refraction','A clear dome that bends the light'],['Smooth union','Lids and a face, with no seams'],['Voronoi displacement','Scales, growing out from the eye'],['Albedo variation','Every scale gets its own shade'],['Subsurface scattering','Light glowing through thin skin'],['Clearcoat','A thin wet layer on top'],['Depth of field','A macro lens, focused on the eye'],['Nictitating membrane','A see-through third eyelid'],['Fluid simulation','Fire that rises, curls and cools'],['Ray-traced reflection',"There's someone in the eye"]];
+const $=s=>document.querySelector(s),cv=$('#c'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}),Q=new URLSearchParams(location.search);
+if(!gl)$('#err').style.display='grid';else start();
+function start(){
+  const float=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'),vs='#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}';
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const prog=id=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,$('#lib').textContent+$('#'+id).textContent));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};return{p,u:n=>u[n]===undefined?u[n]=gl.getUniformLocation(p,n):u[n]}};
+  const P={scene:prog('scene'),post:prog('post'),flow:prog('flow'),press:prog('press'),proj:prog('proj')};
+  const tex=(w,h,hf)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,hf?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,hf?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}};
+  const GW=112,GH=192;let V=[tex(GW,GH,!!float),tex(GW,GH,!!float)],Z=[tex(GW,GH,!!float),tex(GW,GH,!!float)],S=null,scale=+(Q.get('scale')||.55);
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const draw=(p,to,w,h,tx,set)=>{gl.useProgram(p.p);gl.bindFramebuffer(gl.FRAMEBUFFER,to);gl.viewport(0,0,w,h);let i=0;for(const k in tx){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[k]);gl.uniform1i(p.u(k),i++)}set(p.u);gl.drawArrays(gl.TRIANGLES,0,3)};
+  const goal=new Float32Array(13),L=new Float32Array(13);let yaw=0,pitch=0,vy=0,vp=0,zt=0,z=0,T=0,last=0,sac=[0,0],sacT=0,look=[0,0],pu=.35,pv=0,fl=0,auto=Q.has('t')?99:0,hand=false;
+  const grid=$('#grid'),name=$('#name'),say=(a,b)=>{name.firstChild.data=a;name.lastChild.textContent=b};
+  LAYERS.forEach((l,i)=>{const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label',l[0]);b.setAttribute('aria-pressed','false');b.onclick=()=>{hand=true;set(i+1,!goal[i+1])};grid.append(b)});
+  const set=(i,on)=>{goal[i]=+on;grid.children[i-1].setAttribute('aria-pressed',on);say(LAYERS[i-1][0]+(on?'':': off'),LAYERS[i-1][1]);if(i==12&&!on)zoomTo(0)};
+  const zoomTo=v=>{zt=v;$('#zoom').setAttribute('aria-pressed',!!v);if(v){for(const i of[1,2,3,12])if(!goal[i])set(i,true);say('Zooming in','That silhouette is where you are')}};$('#zoom').onclick=()=>{hand=true;zoomTo(zt?0:1)};
+  let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;vy=-(e.clientX-drag[0])*.004;vp=(e.clientY-drag[1])*.004;yaw+=vy;pitch+=vp;drag=[e.clientX,e.clientY]};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+  const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},rot=(y,p)=>{const c=Math.cos(y),s=Math.sin(y),a=Math.cos(p),b=Math.sin(p);return[c,s*b,s*a, 0,a,-b, -s,c*b,c*a]},ease=x=>x<0?0:x>1?1:x*x*(3-2*x),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let slow=0,fast=0;
+  function step(dt){
+    T+=dt;if(!hand&&auto<12){auto+=dt/1.7;const k=Math.floor(auto);if(k>=1&&k<=12&&!goal[k])set(k,true);if(auto>=12){auto=99}}
+    for(let i=1;i<13;i++){const k=i==5||i==6?.9:1.5;L[i]+=Math.max(-dt*k*2,Math.min(dt*k,goal[i]-L[i]))}
+    if(!drag){yaw+=vy;pitch+=vp;vy*=.9;vp*=.9;yaw*=1-dt*.35;pitch*=1-dt*.35}yaw=Math.max(-.6,Math.min(.6,yaw));pitch=Math.max(-.38,Math.min(.38,pitch));
+    z+=(zt-z)*(1-Math.exp(-dt*2.6));
+    if(T>sacT){sacT=T+.5+1.9*Math.random();sac=[(Math.random()-.5)*.34,(Math.random()-.5)*.16];if(Math.random()<.35)sac=[0,0]}for(const i of[0,1])look[i]+=(sac[i]*L[10]*(1-z)-look[i])*(1-Math.exp(-dt*32));
+    const beat=T%7,on=goal[11]&&beat<3.4?1:.25;fl+=((goal[11]?on:0)*(.8+.35*Math.sin(T*23)*Math.sin(T*7.3))-fl)*(1-Math.exp(-dt*7));
+    const want=zt?0:Math.min(1,.42+.22*Math.sin(T*1.1)+.55*fl);pv+=((want-pu)*90-pv*9)*dt;pu+=pv*dt;
+  }
+  function sim(){
+    if(float&&L[11]>.01){const G=p=>gl.uniform2f(p('G'),GW,GH);draw(P.flow,V[1].f,GW,GH,{V:V[0].t},u=>{G(u);gl.uniform1f(u('T'),T);gl.uniform1f(u('push'),Math.min(1,.35+fl))});V.reverse();for(let i=0;i<14;i++){draw(P.press,Z[1].f,GW,GH,{V:V[0].t,P:Z[0].t},G);Z.reverse()}draw(P.proj,V[1].f,GW,GH,{V:V[0].t,P:Z[0].t},G);V.reverse()}
+  }
+  function frame(){
+    const W=cv.width,H=cv.height,w=Math.max(2,Math.round(W*scale)),h=Math.max(2,Math.round(H*scale));if(!S||S.w!=w||S.h!=h){if(S){gl.deleteTexture(S.t);gl.deleteFramebuffer(S.f)}S=tex(w,h,false);gl.bindTexture(gl.TEXTURE_2D,S.t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D)}
+    if(!window.LIVE||!Q.has('t'))sim();
+    const dr=calm?0:.05*(1-z),ya=yaw+dr*Math.sin(T*.42),pi=pitch+dr*.6*Math.sin(T*.31+1),D=6.6,ro=[Math.sin(ya)*Math.cos(pi)*D,Math.sin(pi)*D,Math.cos(ya)*Math.cos(pi)*D],ph=[ro[0]-1.5,ro[1]+1.9,ro[2]+.4];
+    const dc=[0,0,.34],a=norm(ro.map((v,i)=>v-dc[i])),b=norm(ph.map((v,i)=>v-dc[i]));let m=norm(a.map((v,i)=>v+b[i])),hit;for(let j=0;j<6;j++){hit=m.map((v,i)=>dc[i]+v*.765);const p=norm(ro.map((v,i)=>v-hit[i])),q=norm(ph.map((v,i)=>v-hit[i]));m=norm(p.map((v,i)=>v+q[i]))}const k=ease(z),tg=hit.map(v=>v*k),zm=Math.exp(k*2.75);
+    const bl=x=>{const q=(T%x)/x*x;return q<.10?1-q/.10:q<.16?0:q<.36?(q-.16)/.2:1},lid=L[4]>.9?ease(bl(5.3)*(z>.05?1:1)+(z>.05?z:0)):1,sq=(T+2.4)%5.3,sw=L[10]>.5&&z<.3?(sq<.22?ease(sq/.22):sq<.62?ease((.62-sq)/.4):0):0;
+    const com=u=>{gl.uniform1fv(u('L'),L);gl.uniform1f(u('T'),T);gl.uniform1f(u('flare'),fl);gl.uniform1f(u('zoom'),zm)};
+    draw(P.scene,S.f,w,h,{fireT:V[0].t},u=>{com(u);gl.uniform2f(u('R'),w,h);gl.uniform3fv(u('ro'),ro);gl.uniform3fv(u('tgt'),tg);gl.uniform3fv(u('phone'),ph);gl.uniformMatrix3fv(u('eyeM'),false,rot(-look[0],-look[1]));gl.uniform1f(u('lid'),lid);gl.uniform1f(u('pup'),Math.max(0,Math.min(1,pu)));gl.uniform1f(u('swp'),sw);gl.uniform1f(u('dist'),D)});
+    gl.bindTexture(gl.TEXTURE_2D,S.t);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.t);gl.generateMipmap(gl.TEXTURE_2D);draw(P.post,null,W,H,{S:S.t,fireT:V[0].t},u=>{com(u);gl.uniform2f(u('R'),W,H)});
+  }
+  const fit=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r)};fit();addEventListener('resize',fit);
+  window.LIVE={jump(layers,t,o={}){hand=true;for(let i=1;i<13;i++){goal[i]=L[i]=layers.includes(i)?1:0}if(o.part)for(const k in o.part)L[k]=goal[k]=o.part[k];if(o.fire){T=t-1.6;for(let i=0;i<96;i++){step(1/60);sim()}}T=t;zt=z=o.zoom||0;yaw=o.yaw||0;pitch=o.pitch||0;if(o.look)look=o.look;if(o.pup!=null)pu=o.pup;frame()},step,frame};
+  if(Q.has('t'))return;
+  requestAnimationFrame(function go(n){const dt=Math.min(.05,(n-last)/1000||.016);if(last&&!document.hidden){if(n-last>26){if(++slow>12&&scale>.24){scale*=.86;slow=0}}else{slow=Math.max(0,slow-1);if(n-last<14&&++fast>240&&scale<.75){scale*=1.08;fast=0}}}last=n;step(dt);frame();requestAnimationFrame(go)});
+}
+</script>
+</body>
+</html>
