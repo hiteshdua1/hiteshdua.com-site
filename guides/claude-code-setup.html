@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/analytics.js"></script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.className+=' hd-js'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Code setup for 2027, in one prompt | Hitesh Dua</title>
+<meta name="description" content="One prompt to copy that sets up Claude Code for 2027: auto mode, plain instructions, deny rules, and a stop hook that runs your tests before Claude can finish.">
+<link rel="canonical" href="https://hiteshdua.com/guides/claude-code-setup">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d8f1c212a">
+<link rel="modulepreload" href="/assets/hairline.js">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="Stop pressing yes: set up Claude Code for 2027">
+<meta property="og:description" content="One prompt to copy that sets up Claude Code for 2027: auto mode, plain instructions, deny rules, and a stop hook that runs your tests before Claude can finish.">
+<meta property="og:url" content="https://hiteshdua.com/guides/claude-code-setup">
+<meta property="og:image" content="https://hiteshdua.com/assets/og-claude-code-setup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orange keycaps that spell SETUP above a dark keyboard, with the words Stop pressing yes">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<style>
+/* A guide page: the site's own tokens, scoped under .gd so nothing here touches the top bar or footer. */
+.gd .hd-title { max-width: 16ch; }
+.gd .hd-sub { max-width: 56ch; }
+.gd-body { padding-top: clamp(36px, 6vw, 56px); }
+.gd-body h2 { margin: clamp(44px, 7vw, 64px) 0 12px; font-size: clamp(22px, 2.8vw, 28px); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 72px; }
+.gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 15.5px; line-height: 1.65; color: var(--hd-ink-2); text-wrap: pretty; }
+.gd-body p { margin: 12px 0; }
+.gd-body strong, .gd-body b { font-weight: 500; color: var(--hd-ink); }
+.gd-body a { color: var(--hd-ink); text-decoration: underline; text-decoration-color: var(--hd-faint); text-underline-offset: 4px; }
+@media (hover: hover) { .gd-body a:hover { text-decoration-color: currentColor; } }
+.gd-body ul, .gd-body ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 22px; }
+.gd-body li::marker { color: var(--hd-faint); }
+
+/* contents */
+.gd-toc { padding: 18px 20px 20px; }
+.gd-toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; margin: 10px 0 0; counter-reset: gd; padding-left: 0; list-style: none; }
+.gd-toc li { counter-increment: gd; font-size: 14.5px; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); margin-right: 10px; font: 400 11.5px/1 var(--hd-mono); color: var(--hd-faint); }
+.gd-toc a { text-decoration-color: transparent; }
+
+/* tables */
+.gd-table { margin: 18px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gd-table table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.gd-table th, .gd-table td { padding: 12px 16px; text-align: left; vertical-align: top; }
+.gd-table thead th { font: 400 11.5px/1.4 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-table tbody tr { border-top: 1px solid var(--hd-line); }
+.gd-table tbody th { width: 28%; font-weight: 500; color: var(--hd-ink); }
+.gd-table td { font-size: 14.5px; }
+
+/* one prompt */
+.gd-body .gd-num { margin: clamp(48px, 7.5vw, 72px) 0 0; font: 400 12px/1 var(--hd-mono); letter-spacing: 0.08em; color: var(--hd-faint); }
+.gd-body .gd-num + h2 { margin-top: 8px; }
+.gd-meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; margin: 6px 0 !important; }
+.gd-meta span { font: 400 11.5px/2.15 var(--hd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--hd-muted); }
+.gd-prompt { margin: 16px 0 14px; padding: 14px 18px 18px; }
+.gd-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-prompt-top .hd-label { margin: 0; }
+.gd-copy { appearance: none; border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: var(--hd-surface);
+  box-shadow: var(--hd-card); font: 500 12.5px/1 var(--hd-mono); color: var(--hd-ink); }
+@media (hover: hover) { .gd-copy:hover { background: var(--hd-ring); } }
+.gd-copy.is-done { color: var(--hd-muted); }
+.gd-body .gd-prompt-text { margin: 12px 0 0; font: 400 14px/1.7 var(--hd-mono); color: var(--hd-ink); white-space: pre-wrap; word-break: break-word; }
+.gd-fill { padding: 1px 4px; border-radius: 5px; background: var(--hd-ring); color: var(--hd-ink); }
+.gd-body .gd-then { margin: -2px 0 10px; }
+.gd-tip { padding-left: 14px; border-left: 2px solid var(--hd-line); }
+
+/* this table fits a phone without scrolling */
+.gd-table.is-fit table { min-width: 0; }
+.gd-table.is-fit tbody th { width: 34%; }
+@media (max-width: 520px) { .gd-table.is-fit th, .gd-table.is-fit td { padding: 11px 12px; } }
+
+/* only the prompts are numbered */
+.gd-toc li.is-plain { counter-increment: none; }
+.gd-toc li.is-plain::before { content: "–"; display: inline-block; width: 1.2em; }
+
+/* pictures */
+.gd-pic { margin: 18px 0 16px; }
+.gd-pic img { display: block; width: 100%; height: auto; border-radius: 14px; background: #0b0b0d; }
+
+/* the prompt is long: show the top of it, and the rest on a tap */
+.gd button.hd-btn { appearance: none; border: 0; min-width: 142px; }
+.gd-copy { min-width: 74px; }
+.gd-open { display: none; }
+.hd-js .gd-open { display: block; appearance: none; border: 0; width: 100%; margin-top: 12px; padding: 12px; border-radius: 9px; background: var(--hd-ring); font: 500 13.5px/1 var(--hd-sans); color: var(--hd-ink); cursor: pointer; }
+.hd-js .gd-prompt:not(.is-open) .gd-prompt-text { max-height: 330px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.gd-url { font: 400 0.92em/1.5 var(--hd-mono); color: var(--hd-ink); word-break: break-word; }
+
+/* sources and the closing card */
+.gd-src li, .gd-src p { font-size: 14px; }
+.gd-end { margin-top: clamp(44px, 7vw, 64px); padding: 20px 20px 22px; }
+.gd-end-h { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; color: var(--hd-ink); }
+.gd-end-p { margin: 6px 0 0; font-size: 14.5px; color: var(--hd-muted); }
+.gd-print { display: none; }
+
+/* the PDF is this page, printed */
+@media print {
+  .hd-js .gd-open { display: none !important; }
+  .gd-body section[aria-labelledby^="k"]:has(.gd-num) { display: grid; grid-template-columns: minmax(0, 1fr) 41%; grid-auto-rows: max-content; column-gap: 20px; }
+  .gd-body section[aria-labelledby^="k"] > :not(.gd-pic) { grid-column: 1; }
+  .gd-body section[aria-labelledby^="k"] > .gd-pic { grid-column: 2; grid-row: 1 / span 7; margin-top: 24px; }
+  .gd-body section[aria-labelledby^="k"] > .gd-pic img { width: 100%; }
+  .hd-js .gd-prompt:not(.is-open) .gd-prompt-text { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .gd .hd-actions, .gd-toc, .gd-end, .gd-copy { display: none !important; }
+  .gd .hd-hero { padding-top: 0; justify-items: start; text-align: left; }
+  .gd .hd-title { max-width: none; font-size: 30px; }
+  .gd .hd-sub { max-width: none; }
+  .gd-print { display: block; margin: 0 0 4px; font: 400 10px/1.4 var(--hd-mono); letter-spacing: 0.04em; color: var(--hd-muted); }
+  .gd-body { padding-top: 14px; }
+  .gd-body h2 { margin-top: 22px; font-size: 19px; break-after: avoid; }
+  .gd-body .gd-num { margin-top: 24px; font-size: 10px; break-after: avoid; }
+  .gd-body section[aria-labelledby^="k"] { break-inside: avoid; }
+  .gd-body p, .gd-body li, .gd-body td, .gd-body th { font-size: 11.5px; line-height: 1.55; }
+  .gd-meta span { font-size: 9.5px; line-height: 1.9; }
+  .gd-prompt { box-shadow: 0 0 0 1px #0000001f; padding: 10px 12px 12px; }
+  .gd-body .gd-prompt-text { font-size: 10.5px; line-height: 1.55; }
+  .gd-fill { background: #0000000d; }
+  .gd-pic { margin: 7px 0; break-inside: avoid; }
+  .gd-body p:has(+ .gd-table) { break-after: avoid; }
+  .gd-pic img { width: 52%; border-radius: 6px; }
+  .gd-table { overflow: visible; break-inside: avoid; box-shadow: 0 0 0 1px #0000001f; }
+  .gd-table table { min-width: 0; }
+  .gd-table th, .gd-table td { padding: 7px 10px; }
+  .gd-table td { font-size: 11px; }
+  .gd-src li, .gd-src p { font-size: 10px; }
+  .gd-body a { text-decoration: none; }
+  .gd-src a::after { content: " (" attr(href) ")"; color: var(--hd-muted); word-break: break-all; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://hiteshdua.com/guides/claude-code-setup#article","headline":"Stop pressing yes: set up Claude Code for 2027, in one prompt","description":"One prompt to copy that sets up Claude Code for 2027: auto mode, plain instructions, deny rules, and a stop hook that runs your tests before Claude can finish.","url":"https://hiteshdua.com/guides/claude-code-setup","mainEntityOfPage":"https://hiteshdua.com/guides/claude-code-setup","inLanguage":"en","datePublished":"2027-01-02","dateModified":"2027-01-02","image":"https://hiteshdua.com/assets/og-claude-code-setup.jpg","about":{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication"},"isBasedOn":"https://claude.dev/blog/rethinking-claude-code-best-practices","author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"},"publisher":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hiteshdua.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://hiteshdua.com/guides/"},{"@type":"ListItem","position":3,"name":"Set up Claude Code for 2027","item":"https://hiteshdua.com/guides/claude-code-setup"}]}]}</script>
+</head>
+<body class="hd" style="--hd-col:calc(760px + 2 * var(--hd-gutter))">
+<a class="hd-skip hd-chrome" href="#main">Skip to content</a>
+<header class="hd-chrome hd-top">
+  <a class="hd-name" href="/">Hitesh Dua</a>
+  <nav aria-label="Site">
+    <a class="hd-link" href="/projects/">Projects</a>
+    <a class="hd-link" href="/papers/">Papers</a>
+    <a class="hd-link" href="/guides/" aria-current="true">Guides</a>
+    <a class="hd-link is-wide" href="/#tools">Tools</a>
+    <a class="hd-link" href="/about">About</a>
+    <a class="hd-link is-wide" href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a>
+    <button class="hd-theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <mask id="hd-cut"><rect width="24" height="24" fill="#fff"/><circle class="hd-cut" cx="14.3" cy="9.8" r="4.4" fill="#000"/></mask>
+        <circle class="hd-orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#hd-cut)"/>
+        <path class="hd-rays" d="M12 2.75v1.9M12 19.35v1.9M2.75 12h1.9M19.35 12h1.9M5.46 5.46l1.34 1.34M17.2 17.2l1.34 1.34M5.46 18.54l1.34-1.34M17.2 6.8l1.34-1.34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="gd">
+  <section class="hd-wrap hd-hero hd-rise" aria-labelledby="gd-title">
+    <p class="hd-label" style="--i:0">Guide · 1 prompt · Jan 2, 2027</p>
+    <h1 class="hd-title" id="gd-title" style="--i:1">Stop pressing <em>yes</em></h1>
+    <p class="hd-sub" style="--i:2">One prompt sets up Claude Code for 2027: all five keys from the reel. Paste it once per project. Claude shows you each change first.</p>
+    <div class="hd-actions" style="--i:3"><button class="hd-btn is-primary" type="button" data-copy aria-live="polite">Copy the prompt</button><a class="hd-btn" href="/assets/claude-code-setup.pdf" download>Download the PDF</a></div>
+  </section>
+<article class="hd-wrap gd-body">
+  <p class="gd-print">hiteshdua.com/guides/claude-code-setup · Hitesh Dua, @pragmaticcoder.ai · Jan 2, 2027</p>
+  <figure class="gd-pic"><img src="/guides/setup/setup.webp" width="1200" height="675" alt="Orange keycaps that spell SETUP above a dark keyboard. Under them, five smaller ones: auto, why, deny, exit 2 and command" decoding="async"></figure>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to use it</h2>
+    <ol>
+      <li><strong>Open Claude Code on your computer,</strong> in the main folder of your project. From a subfolder, some of this won’t load.</li>
+      <li><strong>Copy the prompt and paste it in.</strong> Claude goes through five parts, one at a time.</li>
+      <li><strong>Read each change, then say yes or no.</strong> The prompt tells Claude to wait for your answer before it touches a file.</li>
+    </ol>
+    <p class="gd-tip"><strong>On your phone right now?</strong> Open <span class="gd-url">hiteshdua.com/guides/claude-code-setup</span> on your computer and copy it there.</p>
+  </section>
+
+  <section aria-labelledby="prompt">
+    <h2 id="prompt">The prompt</h2>
+    <div class="hd-card gd-prompt"><div class="gd-prompt-top"><p class="hd-label">Prompt</p><button class="gd-copy" type="button" data-copy aria-live="polite">Copy</button></div>
+<pre class="gd-prompt-text" id="setup-prompt">Set up this project so I don't have to watch every step. Do the five parts below in order. Before you change a file, show me the change and wait for my yes. If a file already exists, merge into it and keep what's there.
+
+1. YES: AUTO MODE
+Look at permissions.defaultMode in ~/.claude/settings.json. If it's set to anything other than "auto", offer to change it. It has to be in that file, because Claude Code ignores "auto" in project settings. Then tell me how to see and switch the mode with Shift+Tab.
+
+2. CAPS LOCK: PLAIN INSTRUCTIONS
+Read CLAUDE.md and the skills in .claude/skills. List every line that shouts (IMPORTANT, ALWAYS, NEVER, MUST) and every line that tells you to do something you'd do anyway. For each one, suggest deleting it or rewriting it as one calm sentence that gives the reason. Keep every rule about safety, customers, money or data. If you can't tell why a rule exists, ask me.
+
+3. UNDO: DENY RULES
+Add these to permissions.deny in .claude/settings.json:
+  "Bash(git * --hard*)"
+  "Bash(git clean *)"
+  "Bash(git restore *)"
+  "Bash(git checkout -- *)"
+  "Bash(git stash drop *)"
+  "Read(.env)"
+  "Read(.env.local)"
+Then run: git ls-files --others --ignored --exclude-standard --directory
+Suggest a Read rule for every file in that list whose name looks like it holds secrets. Go by the name and don't open the file.
+Last, ask me which other commands in this project can't be taken back, such as a production deploy or a database reset, and add those.
+
+4. RETURN: STOP HOOK
+Find the command that runs this project's tests. If there are no tests, tell me and skip this part. Otherwise create .claude/hooks/on-stop.sh with the script below. If the command isn't npm test, change it.
+
+#!/bin/bash
+# Runs when Claude says it's done. Exit 0 lets it stop. Exit 2 sends it back to work.
+input=$(cat)
+cd "$CLAUDE_PROJECT_DIR" || exit 2
+tmp="${TMPDIR:-/tmp}/on-stop-$(pwd | cksum | cut -d' ' -f1)"
+
+# A fresh turn starts the count again
+echo "$input" | grep -q '"stop_hook_active": *true' || rm -f "$tmp.tries"
+
+if npm test &gt; "$tmp.log" 2&gt;&amp;1 &lt; /dev/null; then
+  rm -f "$tmp.tries"
+  exit 0
+fi
+
+# Still failing after three tries: let Claude stop, and tell me
+echo x &gt;&gt; "$tmp.tries"
+if [ "$(wc -l &lt; "$tmp.tries")" -gt 3 ]; then
+  rm -f "$tmp.tries"
+  echo '{"systemMessage": "Tests are still failing after three tries. Your turn."}'
+  exit 0
+fi
+
+# Show Claude what failed and send it back
+echo "The tests fail. Fix the cause before you finish. If a test itself is wrong, say so instead of changing it." &gt;&amp;2
+tail -n 60 "$tmp.log" &gt;&amp;2
+echo "Tests failed"
+exit 2
+
+Connect it in .claude/settings.json:
+
+"hooks": {
+  "Stop": [{
+    "hooks": [{
+      "type": "command",
+      "command": "bash",
+      "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"]
+    }]
+  }]
+}
+
+Then prove it works. Make one test fail on purpose, run the script yourself with CLAUDE_PROJECT_DIR set to this folder, and show me that it exits with 2. Put the test back and show me that it exits with 0.
+
+5. COMMAND: ONE SESSION STARTS THE OTHERS
+Write me a short brief I can paste whenever I start a bigger job. Fill it in for this project, with these lines:
+  Goal: what should be true at the end, and why it matters.
+  Done when: every test passes, plus one thing I can check myself.
+  How: split the independent parts into separate sessions, three at a time at most.
+  Bring back: one pull request per part, with what changed and how you checked it.
+If I use cloud threads in Projects, they don't read .claude/settings.json, so my deny rules and my hook won't run there. For that case, suggest a short "Before you finish" section for CLAUDE.md that says to run the tests and leave secrets alone. Cloud threads do read CLAUDE.md.
+
+WHEN ALL FIVE ARE DONE
+Show me a short table: what changed, in which file, and how I can test it. Offer to add "Edit(/.claude/hooks/**)" and "Edit(/.claude/settings*.json)" to the deny rules, so a later session can't loosen this setup. Then remind me to run /hooks to check that the hook is loaded, and /doctor prompt-audit for a second look at my instructions.</pre>
+      <button class="gd-open" type="button" aria-expanded="false" aria-controls="setup-prompt">Show the whole prompt</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="k1">
+    <p class="gd-num">01</p>
+    <h2 id="k1">Yes: auto mode</h2>
+    <p class="gd-meta"><span>In the reel</span>“Stop pressing it. That’s auto mode’s job now.”</p>
+    <p class="gd-meta"><span>You get</span>A second model checks a command before it runs, so you don’t have to approve them one by one.</p>
+    <p class="gd-meta"><span>Lives in</span><span class="gd-url" style="text-transform:none;letter-spacing:0;color:var(--hd-ink-2);line-height:1.8">~/.claude/settings.json</span></p>
+    <figure class="gd-pic"><img src="/guides/setup/yes.webp" width="1200" height="675" alt="A card that says Claude wants to run npm test, already ticked off in green, above a keyboard whose Y key is orange and says auto" loading="lazy" decoding="async"></figure>
+    <p class="gd-tip"><strong>Why:</strong> Anthropic showed 1,053 paid testers one planted, clearly dangerous command each. About 14% caught it. Auto mode blocked 89% of the same commands. That’s much better than people did, and still not a guarantee.</p>
+  </section>
+  <section aria-labelledby="k2">
+    <p class="gd-num">02</p>
+    <h2 id="k2">Caps lock: plain instructions</h2>
+    <p class="gd-meta"><span>In the reel</span>“So say it plainly, and say why.”</p>
+    <p class="gd-meta"><span>You get</span>Claude lists the lines that shout in your CLAUDE.md and suggests a calm version of each one, with the reason in it.</p>
+    <p class="gd-meta"><span>Lives in</span><span class="gd-url" style="text-transform:none;letter-spacing:0;color:var(--hd-ink-2);line-height:1.8">CLAUDE.md</span></p>
+    <figure class="gd-pic"><img src="/guides/setup/caps.webp" width="1200" height="675" alt="Red keycaps that spell IMPORTANT, ALWAYS and NEVER in the dark" loading="lazy" decoding="async"></figure>
+    <p class="gd-tip"><strong>Why:</strong> newer models take capital letters too far and apply the rule where it doesn’t belong. Anthropic cut over 80% of Claude Code’s own instructions, and it did no worse on their coding tests.</p>
+  </section>
+  <section aria-labelledby="k3">
+    <p class="gd-num">03</p>
+    <h2 id="k3">Undo: deny rules</h2>
+    <p class="gd-meta"><span>In the reel</span>“If Claude gets this wrong, can you take it back?”</p>
+    <p class="gd-meta"><span>You get</span>Commands you can’t take back are blocked before any model gets a vote. So is reading the files that hold your passwords.</p>
+    <p class="gd-meta"><span>Lives in</span><span class="gd-url" style="text-transform:none;letter-spacing:0;color:var(--hd-ink-2);line-height:1.8">.claude/settings.json</span></p>
+    <figure class="gd-pic"><img src="/guides/setup/undo.webp" width="1200" height="675" alt="A card that says Blocked, cat .env, bouncing off a list of deny rules on a glass case over the keyboard" loading="lazy" decoding="async"></figure>
+    <p class="gd-tip"><strong>The catch:</strong> a deny rule looks at the text of a command. The same thing written another way can get past it. Auto mode is the second net for those.</p>
+  </section>
+  <section aria-labelledby="k4">
+    <p class="gd-num">04</p>
+    <h2 id="k4">Return: a stop hook</h2>
+    <p class="gd-meta"><span>In the reel</span>“Exit 2, and it gets sent back to fix it.”</p>
+    <p class="gd-meta"><span>You get</span>When Claude says it’s done, your tests run. If they fail, it goes back to work. After three failed tries, it stops and tells you.</p>
+    <p class="gd-meta"><span>Lives in</span><span class="gd-url" style="text-transform:none;letter-spacing:0;color:var(--hd-ink-2);line-height:1.8">.claude/hooks/on-stop.sh</span></p>
+    <figure class="gd-pic"><img src="/guides/setup/return.webp" width="1200" height="675" alt="A green return key that says exit 2, throwing an orange Claude key back over three red test keys" loading="lazy" decoding="async"></figure>
+    <p class="gd-tip"><strong>Slow tests?</strong> Claude Code cancels a hook after ten minutes, and then Claude can just stop. Ask for a quicker check.</p>
+  </section>
+  <section aria-labelledby="k5">
+    <p class="gd-num">05</p>
+    <h2 id="k5">Command: one session starts the others</h2>
+    <p class="gd-meta"><span>In the reel</span>“You tell one session what you need. It starts the others.”</p>
+    <p class="gd-meta"><span>You get</span>A short brief, filled in for your project. It splits a big job into parts and asks for one pull request per part.</p>
+    <p class="gd-meta"><span>Lives in</span>Your notes. Paste it when a big job starts.</p>
+    <figure class="gd-pic"><img src="/guides/setup/command.webp" width="1200" height="675" alt="A cream keyboard from above with a dozen orange keys working at the same time" loading="lazy" decoding="async"></figure>
+    <p class="gd-tip"><strong>Using Projects?</strong> Its cloud threads read your CLAUDE.md but not .claude/settings.json, so keys three and four don’t run there. The prompt covers that case.</p>
+  </section>
+
+  <section aria-labelledby="know">
+    <h2 id="know">Good to know</h2>
+    <ul>
+      <li><strong>None of this replaces a backup.</strong> Commit your work and push it before you start.</li>
+      <li><strong>Update Claude Code first.</strong> Older versions don’t know all of these settings.</li>
+      <li><strong>The stop hook is a Bash script,</strong> for Mac and Linux. On Windows, ask Claude to rewrite it in PowerShell.</li>
+    </ul>
+  </section>
+
+  <section class="gd-src" aria-labelledby="source">
+    <h2 id="source">Where this comes from</h2>
+    <p>The ideas are from <a href="https://claude.dev/blog/rethinking-claude-code-best-practices">Rethinking Claude Code best practices</a> by Lydia Hallie of the Claude Code team, published on December 16, 2026. The 80% cut is from <a href="https://claude.dev/blog/unhobbling-agent-harnesses">Unhobbling agent harnesses</a> by Lance Martin. The five keys, the prompt and the words “for 2027” are mine, not Anthropic’s.</p>
+    <p>The settings were checked against the Claude Code docs on <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a> and <a href="https://code.claude.com/docs/en/hooks">hooks</a> on January 2, 2027. The stop hook was run with passing and failing tests before it went up here. The whole prompt hasn’t been tried on every kind of project, so read each change before you say yes.</p>
+  </section>
+
+  <aside class="hd-card gd-end" aria-label="More from Hitesh">
+    <p class="hd-label">From the reel</p>
+    <p class="gd-end-h">This prompt goes with the “Stop pressing yes” reel on <a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">@pragmaticcoder.ai</a>.</p>
+    <p class="gd-end-p">Follow along for one Claude trick a day.</p>
+  </aside>
+</article>
+<script>
+(function () {
+  var box = document.querySelector('.gd-prompt'), text = box.querySelector('.gd-prompt-text'), more = box.querySelector('.gd-open');
+  function open(on) { box.classList.toggle('is-open', on); more.setAttribute('aria-expanded', String(on)); more.textContent = on ? 'Show less' : 'Show the whole prompt'; }
+  more.addEventListener('click', function () { var on = !box.classList.contains('is-open'); open(on); if (!on) box.scrollIntoView({ block: 'nearest' }); });
+  // Instagram's own browser can refuse the modern way to copy, so there is an older one behind it
+  function older() {
+    var a = document.createElement('textarea'), ok = false; a.value = text.textContent; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, a.value.length); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent, timer;
+    function say(t, done) { b.textContent = t; b.classList.toggle('is-done', done); clearTimeout(timer); timer = setTimeout(function () { b.textContent = label; b.classList.remove('is-done'); }, 2000); }
+    function fallback() {
+      if (older()) return say('Copied', true);
+      open(true); var r = document.createRange(), s = getSelection(); r.selectNodeContents(text); s.removeAllRanges(); s.addRange(r); text.scrollIntoView({ block: 'start' }); say('Press and hold to copy', false);
+    }
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.textContent).then(function () { say('Copied', true); }, fallback); else fallback();
+    });
+  });
+})();
+</script>
+</main>
+<aside class="hd-chrome hd-wrap hd-series" aria-label="More from Hitesh Dua">
+  <section class="hd-card" aria-labelledby="hd-by-h">
+    <p class="hd-label">Made by</p>
+    <h2 class="hd-card-h" id="hd-by-h">Hitesh Dua</h2>
+    <p class="hd-card-p">I ship AI agents that run in production, and picture the research behind them. I’m based near Charlotte, North Carolina.</p>
+    <div class="hd-actions"><a class="hd-btn" href="/about">About me</a><a class="hd-btn" href="/projects/">See my projects</a></div>
+  </section>
+  <nav class="hd-pager" aria-label="More guides">
+    <a href="/guides/enhance-prompts"><span class="hd-label">Guide</span><b>Build your own dragon’s eye</b></a>
+    <a href="/guides/drift-game-prompts"><span class="hd-label">Guide</span><b>Build your own drift game</b></a>
+  </nav>
+</aside>
+<footer class="hd-chrome hd-wrap"><div class="hd-foot">
+  <p>© 2027 Hitesh Dua<br>Cornelius, near Charlotte, North Carolina</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/papers/">Papers</a><a href="/guides/">Guides</a><a href="/#tools">Tools</a><a href="/about">About</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/pragmaticcoder.ai/" rel="me">Instagram</a><a href="https://www.youtube.com/@pragmaticcoder-ai" rel="me">YouTube</a><a href="https://www.linkedin.com/in/hiteshdua1/" rel="me">LinkedIn</a><a href="https://github.com/hiteshdua1" rel="me">GitHub</a></nav>
+</div></footer>
+<script type="module" src="/assets/site.js?v=6c9a8e691f704444bb9d"></script>
+</body>
+</html>
